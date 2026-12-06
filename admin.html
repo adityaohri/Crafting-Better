@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Orders · Crafting Better</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = { theme: { extend: {
+      fontFamily: { serif: ['Newsreader', 'Georgia', 'serif'], sans: ['Inter', 'system-ui', 'sans-serif'] },
+      colors: { paper: '#FBFAF6', cream: '#F2EFE6', ink: '#1C1917', muted: '#6B6560', line: '#E7E3D8', gold: '#D4AF37', golddeep: '#9A7B1C' } } } };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #FBFAF6; color: #1C1917; -webkit-font-smoothing: antialiased; }
+    .chip { white-space: nowrap; border: 1px solid #E7E3D8; border-radius: 9999px; padding: 7px 14px; font-size: 14px; background: #fff; transition: background .15s, color .15s, border-color .15s; }
+    .chip:hover { border-color: #1C1917; }
+    .chip[aria-selected="true"] { background: #1C1917; border-color: #1C1917; color: #fff; }
+    .chip span { margin-left: 6px; opacity: .55; font-size: 12px; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 9999px; padding: 4px 10px; font-size: 13px; font-weight: 500; white-space: nowrap; }
+    .pill::before { content: ''; height: 7px; width: 7px; border-radius: 9999px; background: currentColor; }
+    .st-paid { background: #FBF3D9; color: #8A6A10; }
+    .st-packed { background: #E8EEF7; color: #2F5487; }
+    .st-shipped { background: #E5F2EA; color: #2E6B45; }
+    .st-delivered { background: #EFEDE8; color: #57524C; }
+    .st-cancelled { background: #F7E7E4; color: #9A3B2C; }
+    .row { cursor: pointer; transition: background .12s; }
+    .row:hover { background: #F7F5EF; }
+    .row[aria-current="true"] { background: #F2EFE6; }
+    .field label { display: block; font-size: 13px; color: #6B6560; margin-bottom: 6px; }
+    .field input, .field select { width: 100%; height: 46px; border: 1px solid #E7E3D8; border-radius: 12px; background: #fff; padding: 0 14px; font-size: 15px; }
+    .field input:focus, .field select:focus, #q:focus { outline: none; border-color: #1C1917; box-shadow: 0 0 0 3px rgba(212,175,55,.3); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0 20px; border-radius: 9999px; font-size: 15px; font-weight: 500; transition: background .15s, color .15s; }
+    .btn-ink { background: #1C1917; color: #fff; } .btn-ink:hover { background: #D4AF37; color: #1C1917; }
+    .btn-line { border: 1px solid #E7E3D8; background: #fff; } .btn-line:hover { border-color: #1C1917; }
+    .btn:disabled { opacity: .5; pointer-events: none; }
+    #panel { transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+    .steps li { position: relative; padding-left: 26px; }
+    .steps li::before { content: ''; position: absolute; left: 4px; top: 6px; height: 10px; width: 10px; border-radius: 9999px; background: #E7E3D8; }
+    .steps li.done::before { background: #9A7B1C; }
+    .steps li:not(:last-child)::after { content: ''; position: absolute; left: 8.5px; top: 18px; bottom: -14px; width: 1px; background: #E7E3D8; }
+    .spinner { display: inline-block; height: 16px; width: 16px; border: 2px solid rgba(255,255,255,.4); border-top-color: currentColor; border-radius: 9999px; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- Signed out -->
+  <main id="signin" class="hidden min-h-screen items-center justify-center bg-cream px-5">
+    <div class="w-full max-w-sm rounded-3xl bg-paper p-8 text-center shadow-[0_20px_60px_-30px_rgba(28,25,23,.4)]">
+      <img src="/logo.png" alt="" class="mx-auto h-16 w-auto" />
+      <h1 class="mt-5 font-serif text-[32px] leading-tight">Orders</h1>
+      <p class="mt-2 text-[15px] text-muted">For the Crafting Better team only.</p>
+      <button id="google" type="button" class="btn btn-line mt-7 w-full">
+        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+        Sign in with Google
+      </button>
+      <p id="signin-msg" class="mt-4 hidden text-[14px] text-[#9A3B2C]"></p>
+    </div>
+  </main>
+
+  <!-- Signed in -->
+  <div id="app" class="hidden">
+    <header class="sticky top-0 z-30 border-b border-line bg-cream/90 backdrop-blur">
+      <div class="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 md:px-8">
+        <a href="/" class="flex items-center gap-2.5"><img src="/logo.png" alt="" class="h-8 w-auto" /><span class="font-serif text-[20px]">Crafting Better</span><span class="text-muted">/</span><span class="text-[15px] text-muted">Orders</span></a>
+        <div class="flex items-center gap-4"><span id="who" class="hidden text-[14px] text-muted md:inline"></span><button id="signout" type="button" class="text-[14px] text-ink underline decoration-gold decoration-2 underline-offset-4">Sign out</button></div>
+      </div>
+    </header>
+    <div id="demo-note" class="hidden bg-[#FBF3D9] px-5 py-2 text-center text-[13px] text-[#8A6A10]">Design preview with made-up sample orders. Nothing here is real, and no emails are sent.</div>
+
+    <main class="mx-auto max-w-[1440px] px-5 pb-24 pt-10 md:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div><h1 class="font-serif text-[40px] leading-none tracking-[-0.015em] md:text-[48px]">Orders</h1><p id="updated" class="mt-2 text-[14px] text-muted"></p></div>
+        <button id="refresh" type="button" class="btn btn-line h-10 px-4 text-[14px]">Refresh</button>
+      </div>
+
+      <div id="stats" class="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4"></div>
+
+      <div class="mt-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div id="chips" class="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:px-0" role="tablist"></div>
+        <input id="q" type="search" placeholder="Search name, email, phone or order ID" class="h-11 w-full rounded-full border border-line bg-white px-5 text-[15px] md:w-[340px]" />
+      </div>
+
+      <div class="mt-6 overflow-hidden rounded-2xl border border-line bg-white">
+        <table class="hidden w-full text-left md:table">
+          <thead class="border-b border-line bg-paper text-[13px] text-muted"><tr>
+            <th class="px-5 py-3 font-normal">Date</th><th class="px-5 py-3 font-normal">Customer</th><th class="px-5 py-3 font-normal">Items</th><th class="px-5 py-3 text-right font-normal">Total</th><th class="px-5 py-3 font-normal">Status</th>
+          </tr></thead>
+          <tbody id="rows" class="divide-y divide-line text-[15px]"></tbody>
+        </table>
+        <div id="cards" class="divide-y divide-line md:hidden"></div>
+        <p id="empty" class="hidden px-5 py-16 text-center text-muted">No orders here.</p>
+      </div>
+    </main>
+
+    <!-- Order details panel -->
+    <div id="shade" class="fixed inset-0 z-40 hidden bg-ink/40"></div>
+    <aside id="panel" class="fixed inset-y-0 right-0 z-50 flex w-full max-w-[520px] translate-x-full flex-col bg-paper shadow-[-20px_0_60px_-30px_rgba(28,25,23,.5)]" aria-label="Order details" aria-hidden="true"></aside>
+
+    <!-- Confirm shipping -->
+    <div id="ship" class="fixed inset-0 z-[60] hidden items-center justify-center bg-ink/50 p-4" role="dialog" aria-modal="true" aria-labelledby="ship-title">
+      <form id="ship-form" class="w-full max-w-md rounded-3xl bg-paper p-7">
+        <h2 id="ship-title" class="font-serif text-[28px] leading-tight">Mark as shipped</h2>
+        <p class="mt-2 text-[15px] text-muted">We will email <strong id="ship-to" class="font-medium text-ink"></strong> that the order is on its way.</p>
+        <div class="mt-6 space-y-4">
+          <div class="field"><label for="courier">Courier <span class="text-muted">(optional)</span></label><input id="courier" list="couriers" placeholder="For example India Post or Delhivery" /><datalist id="couriers"><option>India Post</option><option>Delhivery</option><option>DTDC</option><option>Blue Dart</option><option>Shiprocket</option></datalist></div>
+          <div class="field"><label for="tracking">Tracking number <span class="text-muted">(optional)</span></label><input id="tracking" autocomplete="off" /></div>
+        </div>
+        <div class="mt-7 flex gap-3"><button type="button" id="ship-cancel" class="btn btn-line flex-1">Cancel</button><button type="submit" id="ship-go" class="btn btn-ink flex-1">Send email</button></div>
+      </form>
+    </div>
+
+    <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 z-[70] -translate-x-1/2 translate-y-4 rounded-full bg-ink px-5 py-3 text-[14px] text-white opacity-0 transition"></div>
+  </div>
+
+  <script type="module">
+    // ---------- Settings ----------
+    // Filled in once the Firebase web app is registered (see the deploy notes).
+    const FIREBASE_CONFIG = null;
+    const API = 'https://us-central1-crafting-better.cloudfunctions.net/adminOrders';
+    const STATUSES = [
+      ['paid', 'Paid', 'Payment received, not packed yet'],
+      ['packed', 'Packed', 'Packed and ready to send'],
+      ['shipped', 'Shipped', 'Sent; the customer has been emailed'],
+      ['delivered', 'Delivered', 'Reached the customer'],
+      ['cancelled', 'Cancelled', 'Refunded or not going ahead'],
+    ];
+    const LABEL = Object.fromEntries(STATUSES.map(s => [s[0], s[1]]));
+    const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
+    const DEMO = isLocal && new URLSearchParams(location.search).has('demo');
+
+    const $ = s => document.querySelector(s);
+    const esc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const inr = n => '₹' + Number(n || 0).toLocaleString('en-IN');
+    const day = iso => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
+    const time = iso => new Date(iso).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' });
+    const norm = s => (s === 'captured' || !s) ? 'paid' : s;
+    const pill = s => `<span class="pill st-${s}">${LABEL[s] || s}</span>`;
+    const itemsText = o => (o.items || []).map(i => `${i.name}${(i.qty || 1) > 1 ? ' × ' + i.qty : ''}`).join(', ');
+
+    let denied = '', orders = [], filter = 'todo', query = '', openId = null, api = null;
+
+    function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.remove('opacity-0', 'translate-y-4'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.add('opacity-0', 'translate-y-4'), 2600); }
+
+    // ---------- Drawing ----------
+    function draw() {
+      const all = orders.map(o => ({ ...o, status: norm(o.status) }));
+      const month = new Date().toISOString().slice(0, 7);
+      const toDo = all.filter(o => o.status === 'paid' || o.status === 'packed');
+      const stat = (label, value, note) => `<div class="rounded-2xl bg-cream p-5"><p class="text-[13px] text-muted">${label}</p><p class="mt-1 font-serif text-[34px] leading-none">${value}</p>${note ? `<p class="mt-2 text-[13px] text-muted">${note}</p>` : ''}</div>`;
+      $('#stats').innerHTML =
+        stat('To send', toDo.length, toDo.length ? 'Paid or packed, not shipped' : 'All caught up') +
+        stat('Shipped, on the way', all.filter(o => o.status === 'shipped').length) +
+        stat('Sales this month', inr(all.filter(o => o.status !== 'cancelled' && (o.createdAt || '').slice(0, 7) === month).reduce((s, o) => s + (o.amounts?.totalINR || 0), 0))) +
+        stat('All orders', all.length);
+
+      const groups = [['todo', 'To send', o => o.status === 'paid' || o.status === 'packed'], ['all', 'All', () => true]].concat(STATUSES.map(([k, l]) => [k, l, o => o.status === k]));
+      $('#chips').innerHTML = groups.map(([k, l, f]) => `<button type="button" role="tab" class="chip" data-f="${k}" aria-selected="${k === filter}">${l}<span>${all.filter(f).length}</span></button>`).join('');
+      const test = groups.find(g => g[0] === filter)[2];
+      const q = query.toLowerCase();
+      const list = all.filter(test).filter(o => !q || [o.id, o.customer?.name, o.customer?.email, o.customer?.phone].join(' ').toLowerCase().includes(q));
+
+      $('#rows').innerHTML = list.map(o => `<tr class="row" data-id="${esc(o.id)}" aria-current="${o.id === openId}">
+        <td class="whitespace-nowrap px-5 py-4 align-top"><p>${day(o.createdAt)}</p><p class="text-[13px] text-muted">${time(o.createdAt)}</p></td>
+        <td class="px-5 py-4 align-top"><p>${esc(o.customer?.name || '—')}</p><p class="text-[13px] text-muted">${esc(o.customer?.email || '')}</p></td>
+        <td class="max-w-[420px] px-5 py-4 align-top"><p class="line-clamp-2">${esc(itemsText(o))}</p></td>
+        <td class="whitespace-nowrap px-5 py-4 text-right align-top">${inr(o.amounts?.totalINR)}</td>
+        <td class="px-5 py-4 align-top">${pill(o.status)}</td></tr>`).join('');
+      $('#cards').innerHTML = list.map(o => `<button type="button" class="row block w-full px-5 py-4 text-left" data-id="${esc(o.id)}">
+        <span class="flex items-start justify-between gap-3"><span class="font-medium">${esc(o.customer?.name || '—')}</span>${pill(o.status)}</span>
+        <span class="mt-1 block text-[14px] text-muted">${esc(itemsText(o))}</span>
+        <span class="mt-2 flex justify-between text-[13px] text-muted"><span>${day(o.createdAt)}</span><span class="text-ink">${inr(o.amounts?.totalINR)}</span></span></button>`).join('');
+      $('#empty').classList.toggle('hidden', list.length > 0);
+      if (openId) drawPanel();
+    }
+
+    function drawPanel() {
+      const o = orders.find(x => x.id === openId); if (!o) return closePanel();
+      const s = norm(o.status), c = o.customer || {}, a = o.amounts || {};
+      const idx = STATUSES.findIndex(x => x[0] === s);
+      const when = k => (o.statusDates || {})[k] || (k === 'paid' ? o.createdAt : null);
+      const phone = String(c.phone || '').replace(/\D/g, '').replace(/^(?=\d{10}$)/, '91');
+      $('#panel').innerHTML = `
+        <div class="flex items-start justify-between gap-4 border-b border-line px-6 py-5">
+          <div><p class="text-[13px] text-muted">${day(o.createdAt)} at ${time(o.createdAt)}</p><h2 class="mt-1 font-serif text-[28px] leading-tight">${esc(c.name || 'Order')}</h2></div>
+          <button type="button" data-close class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[24px] hover:bg-cream" aria-label="Close">&times;</button>
+        </div>
+        <div class="flex-1 space-y-8 overflow-y-auto px-6 py-6">
+          <section>
+            <div class="field"><label for="status">Status</label>
+              <select id="status">${STATUSES.map(([k, l]) => `<option value="${k}" ${k === s ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+            <ol class="steps mt-5 space-y-3.5 text-[14px]">${STATUSES.slice(0, 4).map(([k, l], i) => `<li class="${i <= idx && s !== 'cancelled' ? 'done' : ''}"><span class="${i <= idx ? 'text-ink' : 'text-muted'}">${l}</span>${when(k) ? `<span class="text-muted"> · ${day(when(k))}</span>` : ''}${k === 'shipped' && o.shipping?.emailSentAt ? `<span class="block text-[13px] text-golddeep">Email sent to the customer${o.shipping.courier ? ' · ' + esc(o.shipping.courier) : ''}${o.shipping.tracking ? ' · ' + esc(o.shipping.tracking) : ''}</span>` : ''}</li>`).join('')}</ol>
+            ${s === 'shipped' && !o.shipping?.emailSentAt ? `<button type="button" data-resend class="btn btn-ink mt-5 h-10 px-4 text-[14px]">Send shipped email</button>` : ''}
+          </section>
+          <section>
+            <h3 class="text-[12px] uppercase tracking-[.12em] text-muted">Items</h3>
+            <div class="mt-2 divide-y divide-line">${(o.items || []).map(i => `<div class="flex justify-between gap-4 py-3 text-[15px]"><span>${esc(i.name)} <span class="text-muted">× ${esc(i.qty || 1)}</span></span><span class="whitespace-nowrap">${inr(i.lineTotalINR ?? (i.unitPriceINR || 0) * (i.qty || 1))}</span></div>`).join('') || '<p class="py-3 text-muted">No item details saved.</p>'}</div>
+            <div class="space-y-1.5 border-t border-line pt-3 text-[14px] text-muted"><div class="flex justify-between"><span>Subtotal</span><span>${inr(a.subtotalINR)}</span></div><div class="flex justify-between"><span>Delivery</span><span>${inr(a.shippingINR)}</span></div><div class="flex justify-between pt-1 text-[16px] text-ink"><span>Total paid</span><span>${inr(a.paidINR ?? a.totalINR)}</span></div></div>
+          </section>
+          <section>
+            <h3 class="text-[12px] uppercase tracking-[.12em] text-muted">Deliver to</h3>
+            <p class="mt-2 whitespace-pre-line text-[15px] leading-relaxed">${esc(c.name)}\n${esc(c.address || '—')}</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button type="button" data-copy class="btn btn-line h-9 px-4 text-[13px]">Copy address</button>
+              ${c.phone ? `<a href="tel:${esc(c.phone)}" class="btn btn-line h-9 px-4 text-[13px]">Call ${esc(c.phone)}</a>` : ''}
+              ${phone ? `<a href="https://wa.me/${phone}" target="_blank" rel="noopener" class="btn btn-line h-9 px-4 text-[13px]">WhatsApp</a>` : ''}
+              ${c.email ? `<a href="mailto:${esc(c.email)}" class="btn btn-line h-9 px-4 text-[13px]">Email</a>` : ''}
+            </div>
+          </section>
+          <section class="text-[13px] text-muted"><p>Order ID ${esc(o.id)}</p><p>Payment ID ${esc(o.paymentId || '—')}</p></section>
+        </div>`;
+    }
+
+    function openPanel(id) { openId = id; drawPanel(); $('#panel').style.transform = 'translateX(0)'; $('#panel').setAttribute('aria-hidden', 'false'); $('#shade').classList.remove('hidden'); draw(); }
+    function closePanel() { openId = null; $('#panel').style.transform = ''; $('#panel').setAttribute('aria-hidden', 'true'); $('#shade').classList.add('hidden'); draw(); }
+
+    // ---------- Changing status ----------
+    async function setStatus(o, status, extra = {}) {
+      let r;
+      try { r = await api('update', { orderId: o.id, status, ...extra }); }
+      catch (err) { if (err.order) { orders[orders.findIndex(x => x.id === o.id)] = err.order; draw(); } throw err; }
+      const i = orders.findIndex(x => x.id === o.id); orders[i] = r.order; draw();
+      toast(status === 'shipped' && r.emailSent ? `Marked as shipped. Email sent to ${o.customer?.email}.` : `Marked as ${LABEL[status].toLowerCase()}.`);
+    }
+    let pending = null;
+    function askShip(o) {
+      pending = o; $('#ship-to').textContent = o.customer?.email || 'the customer';
+      $('#courier').value = o.shipping?.courier || ''; $('#tracking').value = o.shipping?.tracking || '';
+      $('#ship').classList.remove('hidden'); $('#ship').classList.add('flex'); setTimeout(() => $('#courier').focus(), 50);
+    }
+    function closeShip() { $('#ship').classList.add('hidden'); $('#ship').classList.remove('flex'); if (openId) drawPanel(); pending = null; }
+    $('#ship-cancel').onclick = closeShip;
+    $('#ship-form').onsubmit = async e => {
+      e.preventDefault(); const b = $('#ship-go'); b.disabled = true; b.innerHTML = '<span class="spinner"></span> Sending';
+      try { await setStatus(pending, 'shipped', { courier: $('#courier').value.trim(), tracking: $('#tracking').value.trim() }); closeShip(); }
+      catch (err) { toast(err.message); }
+      finally { b.disabled = false; b.textContent = 'Send email'; }
+    };
+
+    document.addEventListener('change', async e => {
+      if (e.target.id !== 'status') return;
+      const o = orders.find(x => x.id === openId), v = e.target.value;
+      if (v === 'shipped' && !o.shipping?.emailSentAt) return askShip(o);
+      try { await setStatus(o, v); } catch (err) { toast(err.message); drawPanel(); }
+    });
+    document.addEventListener('click', e => {
+      const r = e.target.closest('[data-id]'); if (r) return openPanel(r.dataset.id);
+      if (e.target.closest('[data-close]') || e.target.id === 'shade') return closePanel();
+      const f = e.target.closest('[data-f]'); if (f) { filter = f.dataset.f; draw(); }
+      if (e.target.closest('[data-resend]')) return askShip(orders.find(x => x.id === openId));
+      if (e.target.closest('[data-copy]')) { const c = orders.find(x => x.id === openId).customer || {}; navigator.clipboard.writeText(`${c.name}\n${c.address}\n${c.phone || ''}`.trim()).then(() => toast('Address copied')); }
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#ship').classList.contains('hidden')) closeShip(); else if (openId) closePanel(); } });
+    $('#q').addEventListener('input', e => { query = e.target.value.trim(); draw(); });
+
+    async function load() {
+      $('#refresh').disabled = true;
+      try { orders = (await api('list')).orders; $('#updated').textContent = 'Updated ' + time(new Date().toISOString()); draw(); }
+      catch (err) { toast(err.message); }
+      finally { $('#refresh').disabled = false; }
+    }
+    $('#refresh').onclick = load;
+
+    function showApp(email) { $('#signin').classList.add('hidden'); $('#signin').classList.remove('flex'); $('#app').classList.remove('hidden'); $('#who').textContent = email; load(); }
+    function showSignin(msg) { $('#app').classList.add('hidden'); $('#signin').classList.remove('hidden'); $('#signin').classList.add('flex'); const m = $('#signin-msg'); m.textContent = msg || ''; m.classList.toggle('hidden', !msg); }
+
+    // ---------- Design preview with made-up orders (this computer only) ----------
+    if (DEMO) {
+      $('#demo-note').classList.remove('hidden');
+      const d = n => new Date(Date.now() - n * 864e5).toISOString();
+      const mk = (id, n, name, email, phone, addr, items, ship, status, extra = {}) => {
+        const sub = items.reduce((s, i) => s + i.unitPriceINR * i.qty, 0);
+        return { id, paymentId: 'pay_SAMPLE' + id.slice(-4), createdAt: d(n), status, customer: { name, email, phone, address: addr },
+          items: items.map(i => ({ ...i, lineTotalINR: i.unitPriceINR * i.qty })), amounts: { subtotalINR: sub, shippingINR: ship, totalINR: sub + ship, paidINR: sub + ship }, statusDates: { paid: d(n) }, ...extra };
+      };
+      orders = [
+        mk('order_SAMPLE0001', 0.2, 'Sample Customer A', 'sample.a@example.com', '9800000001', 'House 1, Sample Street\nJaipur, Rajasthan 302001', [{ name: 'Pachranga Beanie', qty: 1, unitPriceINR: 1050 }], 90, 'captured'),
+        mk('order_SAMPLE0002', 1.4, 'Sample Customer B', 'sample.b@example.com', '9800000002', 'Flat 2, Example Apartments\nAjmer, Rajasthan 305001', [{ name: 'Peacock Embroidered Bookmark', qty: 2, unitPriceINR: 200 }, { name: 'Proud Mayoite Keychain', qty: 1, unitPriceINR: 300 }], 70, 'packed', { statusDates: { paid: d(1.4), packed: d(0.5) } }),
+        mk('order_SAMPLE0003', 4, 'Sample Customer C', 'sample.c@example.com', '9800000003', '3 Placeholder Road\nNew Delhi 110001', [{ name: 'Mayo Hand-Crossstitched T-Shirt (Size M)', qty: 1, unitPriceINR: 800 }], 70, 'shipped', { statusDates: { paid: d(4), packed: d(3), shipped: d(2) }, shipping: { courier: 'India Post', tracking: 'SAMPLE123IN', emailSentAt: d(2) } }),
+        mk('order_SAMPLE0004', 12, 'Sample Customer D', 'sample.d@example.com', '9800000004', '4 Test Lane\nBengaluru, Karnataka 560001', [{ name: 'Pachranga Crochet Muffler', qty: 1, unitPriceINR: 1500 }, { name: 'Mayo Heritage Diary', qty: 1, unitPriceINR: 650 }], 90, 'delivered', { statusDates: { paid: d(12), packed: d(11), shipped: d(10), delivered: d(6) }, shipping: { courier: 'Delhivery', emailSentAt: d(10) } }),
+        mk('order_SAMPLE0005', 20, 'Sample Customer E', 'sample.e@example.com', '9800000005', '5 Example Nagar\nMumbai 400001', [{ name: 'Clocktower Embroidered Notebook', qty: 1, unitPriceINR: 500 }], 70, 'cancelled', { statusDates: { paid: d(20), cancelled: d(19) } }),
+      ];
+      api = async (action, body) => {
+        await new Promise(r => setTimeout(r, 400));
+        if (action === 'list') return { orders };
+        const o = orders.find(x => x.id === body.orderId), now = new Date().toISOString();
+        const n = { ...o, status: body.status, statusDates: { ...o.statusDates, [body.status]: now } };
+        let emailSent = false;
+        if (body.status === 'shipped' && !o.shipping?.emailSentAt) { n.shipping = { courier: body.courier, tracking: body.tracking, emailSentAt: now }; emailSent = true; }
+        return { order: n, emailSent };
+      };
+      showApp('sample.admin@example.com');
+      $('#signout').onclick = () => showSignin();
+      $('#google').onclick = () => showApp('sample.admin@example.com');
+    } else if (!FIREBASE_CONFIG) {
+      showSignin('Sign-in is not set up yet.');
+      $('#google').disabled = true;
+    } else {
+      // ---------- Real sign-in (Firebase, Google accounts on the server's list only) ----------
+      const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+      const { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
+      const auth = getAuth(initializeApp(FIREBASE_CONFIG));
+      api = async (action, body = {}) => {
+        const token = await auth.currentUser.getIdToken();
+        const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ action, ...body }) });
+        const data = await r.json().catch(() => ({}));
+        if (r.status === 403) { denied = 'This Google account does not have access.'; await signOut(auth); throw new Error(denied); }
+        if (!r.ok || !data.ok) throw Object.assign(new Error(data.error || 'Something went wrong. Please try again.'), { order: data.order });
+        return data;
+      };
+      onAuthStateChanged(auth, u => { if (u) { denied = ''; showApp(u.email); } else showSignin(denied); });
+      $('#google').onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(err => showSignin(err.code === 'auth/popup-closed-by-user' ? '' : 'Could not sign in. Please try again.'));
+      $('#signout').onclick = () => signOut(auth);
+    }
+  </script>
+</body>
+</html>
