@@ -351,10 +351,7 @@
             <span class="mt-4 block text-[13px] text-muted">${e.date} &middot; ${city.name}</span>
             <span class="mt-1 block font-serif text-[23px] leading-snug text-ink">${e.title}</span>
             <span class="mt-1 block text-[14px] text-muted">${e.place}</span>
-          </button>`; }).join('') +
-          EX.cities.filter(c => !c.events.length).map(c => `
-          <div><div class="flex aspect-[4/3] items-center justify-center rounded-xl border border-dashed border-line bg-white/60"><span class="text-[14px] text-muted">Photos coming soon</span></div>
-            <p class="mt-4 text-[13px] text-muted">${c.name}</p><p class="mt-1 font-serif text-[23px] leading-snug text-ink">${c.name} exhibition</p></div>`).join('');
+          </button>`; }).join('');
       })();
       </script>
     </section>
