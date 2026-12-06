@@ -137,7 +137,8 @@
   </header>
 
   <main>
-    <section id="top" class="mx-auto max-w-[1440px] px-5 pb-16 pt-12 md:px-8 md:pb-24 md:pt-20">
+    <section id="top" class="bg-cream">
+      <div class="mx-auto max-w-[1440px] px-5 pb-16 pt-12 md:px-8 md:pb-24 md:pt-20">
       <div class="grid items-end gap-10 md:grid-cols-12 md:gap-12">
         <div class="md:col-span-7">
           <h1 class="font-serif text-[30px] font-normal leading-[1.15] tracking-[-0.01em] text-ink md:text-[44px]">
@@ -166,9 +167,10 @@
           <img src="https://lh3.googleusercontent.com/d/1iwpg6u4FZy6wHOFQ6EY3EkhhzLLbWXyg" alt="Handmade Crafting Better products" />
         </div>
       </div>
+      </div>
     </section>
 
-    <section id="about" class="border-t border-line">
+    <section id="about" class="bg-white">
       <style>
         .sp { flex: 1 1 0; min-width: 0; transition: flex-grow .6s cubic-bezier(.2,.7,.2,1), height .6s cubic-bezier(.2,.7,.2,1); }
         .sp.is-open { flex-grow: 4; }
@@ -262,7 +264,7 @@
       </script>
     </section>
 
-    <section id="exhibition" class="border-t border-line">
+    <section id="exhibition" class="bg-cream">
       <style>
         .ex-map .ex-pin { cursor: pointer; outline: none; }
         .ex-map .ex-dot { fill: #FBFAF6; stroke: #9A7B1C; stroke-width: 3; transition: r .2s, fill .2s; }
@@ -357,7 +359,7 @@
       </script>
     </section>
 
-    <section id="our-impact" class="border-t border-line">
+    <section id="our-impact" class="bg-white">
       <div class="mx-auto max-w-[1440px] px-5 py-20 md:px-8 md:py-28">
         <h2 class="font-serif text-[36px] font-normal leading-[1.1] tracking-[-0.015em] text-ink md:text-[46px]">Our impact</h2>
         <p class="mt-8 max-w-4xl font-serif text-[28px] font-normal leading-[1.3] tracking-[-0.01em] text-ink md:mt-10 md:text-[40px]">
@@ -386,32 +388,32 @@
       </script>
     </section>
 
-    <section id="our-partners" class="border-t border-line">
-      <div class="mx-auto max-w-[1440px] px-5 py-20 md:px-8 md:py-28">
+    <section id="our-partners" class="bg-cream">
+      <style>
+        .pt-track { animation: ptScroll 32s linear infinite; }
+        .pt-strip:hover .pt-track { animation-play-state: paused; }
+        @keyframes ptScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        .pt-logo { filter: grayscale(1); opacity: .65; transition: filter .3s, opacity .3s; }
+        .pt-logo:hover { filter: none; opacity: 1; }
+        @media (prefers-reduced-motion: reduce) { .pt-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; } .pt-track li[aria-hidden] { display: none; } }
+      </style>
+      <div class="mx-auto max-w-[1440px] px-5 pt-20 md:px-8 md:pt-28">
         <h2 class="font-serif text-[36px] font-normal leading-[1.1] tracking-[-0.015em] text-ink md:text-[46px]">Our partners</h2>
-        <div class="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 md:mt-16 md:gap-4 lg:grid-cols-5">
-          <div class="flex aspect-[3/2] items-center justify-center rounded-2xl border border-line bg-white p-3 md:p-6">
-            <img src="/images/partners/women-wings-club.png" alt="Women Wings Club logo" loading="lazy" class="max-h-full max-w-full object-contain" />
-          </div>
-          <div class="flex aspect-[3/2] items-center justify-center rounded-2xl border border-line bg-white p-3 md:p-6">
-            <img src="/images/partners/ujala.png" alt="Ujala logo" loading="lazy" class="max-h-full max-w-full object-contain" />
-          </div>
-          <div class="flex aspect-[3/2] items-center justify-center rounded-2xl border border-line bg-white p-3 md:p-6">
-            <img src="/images/partners/balgram-creche.png" alt="Balgram Creche logo" loading="lazy" class="max-h-full max-w-full object-contain" />
-          </div>
-          <div class="flex aspect-[3/2] items-center justify-center rounded-2xl border border-line bg-white p-3 md:p-6">
-            <img src="/images/partners/millennium-fellowship.png" alt="Millennium Fellowship logo" loading="lazy" class="max-h-full max-w-full object-contain" />
-          </div>
-          <div class="col-span-2 flex aspect-[3/1] sm:col-span-1 sm:aspect-[3/2] items-center justify-center rounded-2xl border border-line bg-white p-3 md:p-6">
-            <img src="/images/partners/mayo-old-boys-society.png" alt="Mayo Old Boys&rsquo; Society logo" loading="lazy" class="max-h-full max-w-full object-contain" />
-          </div>
-        </div>
+        <p class="mt-4 max-w-xl text-[17px] leading-relaxed text-muted">The organisations we work with.</p>
+      </div>
+      <div class="pt-strip relative mt-12 overflow-hidden md:mt-16" style="mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);">
+        <ul class="pt-track flex w-max"><li class="flex h-24 w-48 shrink-0 items-center justify-center px-6 md:h-28 md:w-60"><img src="/images/partners/women-wings-club.png" alt="Women Wings Club logo" loading="lazy" class="pt-logo max-h-full max-w-full object-contain" /></li><li class="flex h-24 w-48 shrink-0 items-center justify-center px-6 md:h-28 md:w-60"><img src="/images/partners/ujala.png" alt="Ujala logo" loading="lazy" class="pt-logo max-h-full max-w-full object-contain" /></li><li class="flex h-24 w-48 shrink-0 items-center justify-center px-6 md:h-28 md:w-60"><img src="/images/partners/balgram-creche.png" alt="Balgram Creche logo" loading="lazy" class="pt-logo max-h-full max-w-full object-contain" /></li><li class="flex h-24 w-48 shrink-0 items-center justify-center px-6 md:h-28 md:w-60"><img src="/images/partners/millennium-fellowship.png" alt="Millennium Fellowship logo" loading="lazy" class="pt-logo max-h-full max-w-full object-contain" /></li><li class="flex h-24 w-48 shrink-0 items-center justify-center px-6 md:h-28 md:w-60"><img src="/images/partners/mayo-old-boys-society.png" alt="Mayo Old Boys&rsquo; Society logo" loading="lazy" class="pt-logo max-h-full max-w-full object-contain" /></li><li aria-hidden="true" class="flex h-24 w-48 shrink-0 items-center justify-center px-6 md:h-28 md:w-60"><img src="/images/partners/women-wings-club.png" alt="" loading="lazy" class="pt-logo max-h-full max-w-full object-contain" /></li><li aria-hidden="true" class="flex h-24 w-48 shrink-0 items-center justify-center px-6 md:h-28 md:w-60"><img src="/images/partners/ujala.png" alt="" loading="lazy" class="pt-logo max-h-full max-w-full object-contain" /></li><li aria-hidden="true" class="flex h-24 w-48 shrink-0 items-center justify-center px-6 md:h-28 md:w-60"><img src="/images/partners/balgram-creche.png" alt="" loading="lazy" class="pt-logo max-h-full max-w-full object-contain" /></li><li aria-hidden="true" class="flex h-24 w-48 shrink-0 items-center justify-center px-6 md:h-28 md:w-60"><img src="/images/partners/millennium-fellowship.png" alt="" loading="lazy" class="pt-logo max-h-full max-w-full object-contain" /></li><li aria-hidden="true" class="flex h-24 w-48 shrink-0 items-center justify-center px-6 md:h-28 md:w-60"><img src="/images/partners/mayo-old-boys-society.png" alt="" loading="lazy" class="pt-logo max-h-full max-w-full object-contain" /></li><li aria-hidden="true" class="flex h-24 w-48 shrink-0 items-center justify-center px-6 md:h-28 md:w-60"><img src="/images/partners/women-wings-club.png" alt="" loading="lazy" class="pt-logo max-h-full max-w-full object-contain" /></li><li aria-hidden="true" class="flex h-24 w-48 shrink-0 items-center justify-center px-6 md:h-28 md:w-60"><img src="/images/partners/ujala.png" alt="" loading="lazy" class="pt-logo max-h-full max-w-full object-contain" /></li><li aria-hidden="true" class="flex h-24 w-48 shrink-0 items-center justify-center px-6 md:h-28 md:w-60"><img src="/images/partners/balgram-creche.png" alt="" loading="lazy" class="pt-logo max-h-full max-w-full object-contain" /></li><li aria-hidden="true" class="flex h-24 w-48 shrink-0 items-center justify-center px-6 md:h-28 md:w-60"><img src="/images/partners/millennium-fellowship.png" alt="" loading="lazy" class="pt-logo max-h-full max-w-full object-contain" /></li><li aria-hidden="true" class="flex h-24 w-48 shrink-0 items-center justify-center px-6 md:h-28 md:w-60"><img src="/images/partners/mayo-old-boys-society.png" alt="" loading="lazy" class="pt-logo max-h-full max-w-full object-contain" /></li><li aria-hidden="true" class="flex h-24 w-48 shrink-0 items-center justify-center px-6 md:h-28 md:w-60"><img src="/images/partners/women-wings-club.png" alt="" loading="lazy" class="pt-logo max-h-full max-w-full object-contain" /></li><li aria-hidden="true" class="flex h-24 w-48 shrink-0 items-center justify-center px-6 md:h-28 md:w-60"><img src="/images/partners/ujala.png" alt="" loading="lazy" class="pt-logo max-h-full max-w-full object-contain" /></li><li aria-hidden="true" class="flex h-24 w-48 shrink-0 items-center justify-center px-6 md:h-28 md:w-60"><img src="/images/partners/balgram-creche.png" alt="" loading="lazy" class="pt-logo max-h-full max-w-full object-contain" /></li><li aria-hidden="true" class="flex h-24 w-48 shrink-0 items-center justify-center px-6 md:h-28 md:w-60"><img src="/images/partners/millennium-fellowship.png" alt="" loading="lazy" class="pt-logo max-h-full max-w-full object-contain" /></li><li aria-hidden="true" class="flex h-24 w-48 shrink-0 items-center justify-center px-6 md:h-28 md:w-60"><img src="/images/partners/mayo-old-boys-society.png" alt="" loading="lazy" class="pt-logo max-h-full max-w-full object-contain" /></li></ul>
+      </div>
+      <div class="mx-auto max-w-[1440px] px-5 pb-20 pt-12 text-center md:px-8 md:pb-28 md:pt-16">
+        <p class="text-[17px] text-muted">Want to partner with us? <a href="#contact" class="text-ink underline decoration-gold decoration-2 underline-offset-4 hover:decoration-ink">Get in touch</a></p>
       </div>
     </section>
 
-    <div id="products" class="container mx-auto px-4 py-12">
-      <h3 class="text-3xl font-helvetica mb-8 text-center">Our Products</h3>
-      <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+    <div class="bg-white">
+      <div id="products" class="container mx-auto px-4 py-12">
+        <h3 class="text-3xl font-helvetica mb-8 text-center">Our Products</h3>
+        <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+      </div>
     </div>
   </main>
 
