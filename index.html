@@ -651,7 +651,7 @@
     // ----- Exhibition Logic -----
     function loadExhibition(chapterKey, clickedButton) {
         const chapter = exhibitionData[chapterKey];
-        if (!chapter) return;
+        if (!chapter || !exhibitionContentDiv) return;
 
         document.querySelectorAll('#exhibition-tabs .tab-button').forEach(btn => {
             btn.classList.remove('active');
@@ -750,7 +750,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       updateCartDisplay();
       
-      loadExhibition('ajmer', document.querySelector('#exhibition-tabs .tab-button:first-child'));
+      if (exhibitionContentDiv) loadExhibition('ajmer', document.querySelector('#exhibition-tabs .tab-button:first-child'));
 
       const productGrid = document.getElementById('product-grid');
       productGrid.innerHTML = products.map(renderProduct).join('');
