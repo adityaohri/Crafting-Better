@@ -101,6 +101,34 @@
         }
     }
   </style>
+
+  <style>
+    /* Cart drawer and checkout */
+    #cart-modal { background: rgba(28,25,23,.45); }
+    #cart-content { position: relative; display: flex; flex-direction: column; height: 100%; width: min(100%, 440px); background: #FBFAF6; animation: ckSlide .35s cubic-bezier(.2,.8,.2,1); box-shadow: -20px 0 60px -30px rgba(28,25,23,.5); }
+    @keyframes ckSlide { from { transform: translateX(100%); } to { transform: none; } }
+    @media (prefers-reduced-motion: reduce) { #cart-content { animation: none; } }
+    .ck-step { display: inline-flex; align-items: center; height: 34px; border: 1px solid #E7E3D8; border-radius: 9999px; background: #fff; }
+    .ck-step button { width: 34px; height: 32px; font-size: 16px; color: #1C1917; border-radius: 9999px; }
+    .ck-step button:hover { background: #F2EFE6; }
+    .ck-step span { min-width: 22px; text-align: center; font-size: 14px; }
+    .ck-field label { display: block; font-size: 13px; color: #6B6560; margin-bottom: 6px; }
+    .ck-field input, .ck-field textarea { width: 100%; border: 1px solid #E7E3D8; background: #fff; border-radius: 12px; padding: 12px 14px; font-size: 16px; color: #1C1917; transition: border-color .15s, box-shadow .15s; }
+    .ck-field input { height: 50px; }
+    .ck-field input:focus, .ck-field textarea:focus { outline: none; border-color: #1C1917; box-shadow: 0 0 0 3px rgba(212,175,55,.3); }
+    .ck-field input::placeholder, .ck-field textarea::placeholder { color: #B5AFA6; }
+    .ck-leg { display: flex; align-items: center; gap: 10px; font-family: 'Newsreader', serif; font-size: 24px; color: #1C1917; }
+    .ck-leg i { display: inline-flex; height: 26px; width: 26px; align-items: center; justify-content: center; border-radius: 9999px; background: #1C1917; color: #fff; font-style: normal; font-family: 'Inter', sans-serif; font-size: 13px; }
+    .ck-pay { display: flex; width: 100%; align-items: center; justify-content: center; gap: 10px; height: 54px; border-radius: 9999px; background: #1C1917; color: #fff; font-size: 16px; font-weight: 500; transition: background .2s, color .2s, transform .15s; }
+    .ck-pay:hover { background: #D4AF37; color: #1C1917; }
+    .ck-pay:active { transform: scale(.98); }
+    .ck-size { height: 44px; min-width: 52px; padding: 0 14px; border: 1px solid #E7E3D8; border-radius: 9999px; background: #fff; font-size: 14px; color: #1C1917; transition: background .15s, color .15s, border-color .15s; }
+    .ck-size:hover { border-color: #1C1917; }
+    .ck-size[aria-pressed="true"] { background: #1C1917; border-color: #1C1917; color: #fff; }
+    .ck-shake { animation: ckShake .4s; }
+    @keyframes ckShake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+    #payment-status-modal .ck-box { position: relative; width: min(92vw, 440px); border-radius: 24px; background: #FBFAF6; padding: 40px 32px 32px; text-align: center; }
+  </style>
 </head>
 
 <body class="bg-paper text-ink">
@@ -543,38 +571,53 @@
     <span class="text-xs font-semibold text-black">Chat on WhatsApp</span>
   </a>
 
-  <section id="checkout-section" class="hidden min-h-screen items-center justify-center p-8 bg-white">
-    <div class="container mx-auto flex flex-col md:flex-row items-start justify-center p-8 rounded-xl shadow-lg bg-gray-50 max-w-4xl">
-      <div class="md:w-1/2 p-4">
-        <h3 class="text-2xl font-semibold text-black mb-4">Order Summary</h3>
-        <div id="checkout-summary" class="space-y-2 mb-4"></div>
-        <div class="text-xl font-bold text-right border-t pt-2">
-          Total: <span id="checkout-total"></span>
-        </div>
-        <p class="text-sm text-gray-700 mt-4 text-center">In case of a bulk order, kindly reach out on <a href="https://wa.me/919872012508" target="_blank" class="text-blue-600 hover:underline">WhatsApp</a>.</p>
-        <button onclick="hideCheckout()" class="mt-6 bg-gray-400 text-white px-6 py-2 rounded-full text-lg font-bold hover:bg-gray-500 transition">Back to Products</button>
-      </div>
-      <div class="md:w-1/2 p-4 w-full">
-        <h3 class="text-2xl font-semibold text-black mb-4 text-center md:text-left">Customer Details</h3>
-        <form id="checkout-form" class="space-y-4">
-          <div><label for="name" class="block text-gray-700">Name</label><input type="text" id="name" class="w-full p-2 border border-gray-300 rounded-md mt-1" required /></div>
-          <div><label for="email" class="block text-gray-700">Email</label><input type="email" id="email" class="w-full p-2 border border-gray-300 rounded-md mt-1" required /></div>
-          <div><label for="phone" class="block text-gray-700">Phone</label><input type="tel" id="phone" class="w-full p-2 border border-gray-300 rounded-md mt-1" required /></div>
-          <div><label for="address" class="block text-gray-700">Shipping Address</label><textarea id="address" class="w-full p-2 border border-gray-300 rounded-md mt-1" rows="3" required></textarea></div>
-          <button type="submit" id="pay-btn" class="w-full bg-black text-white px-6 py-2 rounded-full text-lg font-bold hover:bg-gray-800 transition">Continue to Payment</button>
-          <p id="pay-status" class="text-sm text-gray-600 hidden mt-2"><span class="spinner"></span> Creating order…</p>
+  <section id="checkout-section" class="hidden min-h-screen bg-paper">
+    <div class="mx-auto w-full max-w-[1180px] px-5 pb-24 pt-8 md:px-8 md:pt-12">
+      <button type="button" onclick="hideCheckout()" class="text-[15px] text-muted hover:text-ink">&larr; Back to the shop</button>
+      <h1 class="mt-5 font-serif text-[40px] font-normal leading-none tracking-[-0.015em] text-ink md:text-[52px]">Checkout</h1>
+      <div class="mt-8 grid gap-10 md:mt-12 md:grid-cols-12 md:gap-16">
+        <aside class="md:order-last md:col-span-5"><div class="md:sticky md:top-24"><div class="rounded-2xl bg-cream p-6 md:p-8">
+            <h2 class="font-serif text-[24px] text-ink">Order summary</h2>
+            <div id="checkout-summary" class="mt-4"></div>
+            <div class="mt-4 flex items-baseline justify-between border-t border-ink/15 pt-4"><span class="text-[15px] text-ink">Total</span><span id="checkout-total" class="font-serif text-[30px] text-ink"></span></div>
+            <p class="mt-4 text-[13px] text-muted">Ordering in bulk? <a href="https://wa.me/919872012508" target="_blank" rel="noopener" class="text-ink underline decoration-gold decoration-2 underline-offset-4">Message us on WhatsApp</a></p>
+          </div></div></aside>
+        <form id="checkout-form" class="md:col-span-7">
+          <fieldset>
+            <legend class="ck-leg"><i>1</i>Your details</legend>
+            <div class="mt-5 grid gap-4 md:grid-cols-2">
+              <div class="ck-field md:col-span-2"><label for="name">Full name</label><input type="text" id="name" autocomplete="name" required /></div>
+              <div class="ck-field"><label for="email">Email</label><input type="email" id="email" autocomplete="email" placeholder="For your order confirmation" required /></div>
+              <div class="ck-field"><label for="phone">Phone</label><input type="tel" id="phone" autocomplete="tel" placeholder="10-digit mobile number" required /></div>
+            </div>
+          </fieldset>
+          <fieldset class="mt-10">
+            <legend class="ck-leg"><i>2</i>Delivery address</legend>
+            <div class="ck-field mt-5"><label for="address">Full address with city, state and PIN code</label><textarea id="address" rows="4" autocomplete="street-address" required></textarea></div>
+            <p class="mt-3 text-[13px] text-muted">Every piece is handmade, so please allow around 15&ndash;20 days for delivery.</p>
+          </fieldset>
+          <div class="mt-10">
+            <button type="submit" id="pay-btn" class="ck-pay">Continue to payment</button>
+            <p id="pay-status" class="mt-3 hidden text-center text-[14px] text-muted"><span class="spinner"></span> Creating your order&hellip;</p>
+            <p class="mt-4 flex items-center justify-center gap-2 text-[13px] text-muted"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure payment by Razorpay. UPI, cards and net banking.</p>
+          </div>
         </form>
       </div>
     </div>
   </section>
 
-  <div id="cart-modal" class="modal">
-    <div id="cart-content" class="modal-content">
-      <div class="flex justify-between items-center mb-6"><h2 class="text-2xl font-bold">Your Cart</h2><button class="close-button" onclick="hideCart()" aria-label="Close cart">×</button></div>
-      <div id="cart-items" class="flex-grow overflow-y-auto"></div>
-      <div class="border-t pt-4 mt-4">
-        <div class="flex justify-between items-center text-xl font-bold mb-4"><span>Total</span><span id="cart-total">₹0</span></div>
-        <button id="checkout-btn" class="w-full action-button" onclick="showCheckout()">Proceed to Checkout</button>
+  <div id="cart-modal" class="modal" role="dialog" aria-modal="true" aria-label="Your cart">
+    <div id="cart-content">
+      <div class="flex items-center justify-between border-b border-line px-6 py-5">
+        <h2 class="font-serif text-[28px] leading-none text-ink">Your cart <span id="ck-count" class="ml-1 align-middle font-sans text-[14px] text-muted"></span></h2>
+        <button type="button" onclick="hideCart()" class="flex h-10 w-10 items-center justify-center rounded-full text-[24px] text-ink hover:bg-cream" aria-label="Close cart">&times;</button>
+      </div>
+      <div id="cart-items" class="flex-1 overflow-y-auto px-6"></div>
+      <div id="ck-foot" class="border-t border-line bg-white px-6 pb-6 pt-5">
+        <div class="flex items-baseline justify-between"><span class="text-[15px] text-muted">Subtotal</span><span id="cart-total" class="font-serif text-[26px] text-ink">₹0</span></div>
+        <p class="mt-1 text-[13px] text-muted">Delivery (₹70, or ₹90 on orders of ₹1,000 and above) is added at checkout.</p>
+        <button id="checkout-btn" type="button" class="ck-pay mt-5" onclick="showCheckout()">Checkout <span aria-hidden="true">&rarr;</span></button>
+        <button type="button" onclick="hideCart()" class="mt-3 w-full py-2 text-[14px] text-muted hover:text-ink">Continue shopping</button>
       </div>
     </div>
   </div>
@@ -610,10 +653,12 @@
   <script>document.querySelectorAll('.cb-year').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
 
   <div id="payment-status-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="payment-status-title">
-    <div class="modal-content">
-      <button class="close-button" onclick="closePaymentModal()" aria-label="Close modal">×</button>
-      <h2 id="payment-status-title" class="text-2xl font-bold mb-4"></h2>
-      <p id="payment-status-message"></p>
+    <div class="ck-box">
+      <button type="button" onclick="closePaymentModal()" class="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full text-[24px] text-ink hover:bg-cream" aria-label="Close">&times;</button>
+      <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-cream text-golddeep"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></svg></div>
+      <h2 id="payment-status-title" class="mt-5 font-serif text-[30px] leading-tight text-ink"></h2>
+      <p id="payment-status-message" class="mt-3 text-[15px] leading-relaxed text-muted"></p>
+      <button type="button" onclick="closePaymentModal()" class="ck-pay mt-7">Back to the shop</button>
     </div>
   </div>
 
@@ -639,7 +684,7 @@
       { name: 'Peacock Embroidered Keychain', price: 650, image: 'https://lh3.googleusercontent.com/d/1blrLUJuB9Z6CYZA3MiWYflm3LSiO19L5', description: 'The timeless charm of a peacock feather, now at your fingertips', soldOut: true },
       { name: 'Proud Mayoite Keychain', price: 650, image: 'https://lh3.googleusercontent.com/d/1TR7JrJ7m7hKDVXH5sJCP-RIdt21yNmt-', description: 'Pride on your keys.A timeless keepsake for every Mayoite.' },
       { name: 'Pachranga Embroidered Keychain', price: 650, image: 'https://lh3.googleusercontent.com/d/1blrLUJuB9Z6CYZA3MiWYflm3LSiO19L5', description: 'Carry your pride everywhere – a handcrafted brass keychain with school flag embroidery', soldOut: true },
-      { name: 'Mayo Hand-Crossstitched T-Shirt', price: 800, image: '/images/products/mayo-hand-crossstitched-t-shirt.jpg', fullImage: 'https://lh3.googleusercontent.com/d/10FzNIwAGPHAOppfIX8KFLwXQqj1LEA0p', description: 'A perfect fusion of heritage and style, “MAYO” beautifully hand cross-stitched on the back.', soldOut: true },
+      { name: 'Mayo Hand-Crossstitched T-Shirt', sizes: ['S', 'M', 'L', 'XL'], price: 800, image: '/images/products/mayo-hand-crossstitched-t-shirt.jpg', fullImage: 'https://lh3.googleusercontent.com/d/10FzNIwAGPHAOppfIX8KFLwXQqj1LEA0p', description: 'A perfect fusion of heritage and style, “MAYO” beautifully hand cross-stitched on the back.', soldOut: true },
       { name: 'Pachranga Bottle Cover and Bottle', price: 800, image: '/images/products/pachranga-bottle-cover-and-bottle.jpg', fullImage: 'https://lh3.googleusercontent.com/d/14qke3Ojpt8AbbpijPUM0LO-qyda4fHJ-', description: 'Handcrafted with love, this Pachranga bottle cover carries the colors of heritage and the warmth of handmade.', soldOut: true },
       { name: 'Clocktower Embroidered Notebook', price: 1000, image: 'https://lh3.googleusercontent.com/d/1W8JT6nl26MFX1W1NTVGwgF_M2K6tBzlw', description: 'Carry the heritage of Mayo with every note you write.' },
       { name: 'Pachranga Beanie', price: 1050, image: 'https://lh3.googleusercontent.com/d/1DEREiSstIy4a9Q-bFjy2L6ZcjDLqZ29O', description: 'Hand-knitted with love, this Pachranga Beanie celebrates the iconic five colors of the Mayo flag.' },
@@ -775,42 +820,64 @@
       updateCartDisplay();
     }
 
+    const ckINR = n => '₹' + Number(n).toLocaleString('en-IN');
+    const ckEsc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+    // A product with sizes goes into the cart once per size, e.g. "T-Shirt (Size M)".
+    // The size is part of the item name, so it reaches the order email unchanged.
+    function addSizedToCart(productName, size, qty) {
+      const product = products.find(p => p.name === productName);
+      if (!product || product.soldOut || !size) return;
+      const lineName = `${productName} (Size ${size})`;
+      const existing = cart.find(i => i.name === lineName);
+      if (existing) existing.quantity += (qty || 1);
+      else cart.push({ ...product, name: lineName, base: productName, size, quantity: qty || 1 });
+      updateCartDisplay();
+    }
+    function buyNowSized(productName, size, qty) {
+      const product = products.find(p => p.name === productName);
+      if (!product || product.soldOut || !size) return;
+      cart = [{ ...product, name: `${productName} (Size ${size})`, base: productName, size, quantity: qty || 1 }];
+      showCheckout();
+    }
+
     function updateCartDisplay() {
-      cartItemsContainer.innerHTML = '';
       let total = 0;
       let itemCount = 0;
-      
+      cart.forEach(item => { total += item.price * item.quantity; itemCount += item.quantity; });
+
       if (cart.length === 0) {
-        cartItemsContainer.innerHTML = '<p class="text-gray-500">Your cart is empty.</p>';
+        cartItemsContainer.innerHTML = `<div class="flex h-full flex-col items-center justify-center py-16 text-center">
+          <p class="font-serif text-[24px] text-ink">Your cart is empty</p>
+          <p class="mt-2 text-[15px] text-muted">Every piece is handmade by the women we work with.</p>
+          <a href="#products" onclick="hideCart()" class="btn-primary mt-6">Browse the shop <span aria-hidden="true">&rarr;</span></a></div>`;
         checkoutBtn.disabled = true;
-        checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        checkoutBtn.classList.add('opacity-40', 'cursor-not-allowed');
       } else {
         checkoutBtn.disabled = false;
-        checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-        cart.forEach(item => {
-          total += item.price * item.quantity;
-          itemCount += item.quantity;
-          cartItemsContainer.innerHTML += `
-            <div class="cart-item">
-              <img src="${item.image}" alt="${item.name}">
-              <div class="cart-item-details">
-                <p class="font-bold">${item.name}</p>
-                <p class="text-sm text-gray-600">₹${item.price}</p>
+        checkoutBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+        cartItemsContainer.innerHTML = cart.map(item => {
+          const n = ckEsc(item.name);
+          return `<div class="flex gap-4 border-b border-line py-5">
+            <img src="${item.image}" alt="" class="h-24 w-[72px] shrink-0 rounded-xl bg-cream object-cover" />
+            <div class="flex min-w-0 flex-1 flex-col">
+              <div class="flex items-start justify-between gap-3">
+                <p class="font-serif text-[18px] leading-snug text-ink">${ckEsc(item.base || item.name)}</p>
+                <p class="shrink-0 text-[15px] text-ink">${ckINR(item.price * item.quantity)}</p>
               </div>
-              <div class="cart-item-quantity">
-                <button class="quantity-btn" onclick="updateQuantity('${item.name}', ${item.quantity - 1})">-</button>
-                <span>${item.quantity}</span>
-                <button class="quantity-btn" onclick="updateQuantity('${item.name}', ${item.quantity + 1})">+</button>
+              <p class="mt-0.5 text-[13px] text-muted">${item.size ? 'Size ' + ckEsc(item.size) + ' &middot; ' : ''}${ckINR(item.price)} each</p>
+              <div class="mt-auto flex items-center justify-between pt-3">
+                <div class="ck-step"><button type="button" data-dec="${n}" aria-label="One fewer">&minus;</button><span>${item.quantity}</span><button type="button" data-inc="${n}" aria-label="One more">+</button></div>
+                <button type="button" data-rm="${n}" class="text-[13px] text-muted underline-offset-4 hover:text-ink hover:underline">Remove</button>
               </div>
-              <button onclick="removeFromCart('${item.name}')" class="text-red-500 hover:text-red-700">
-                <i class="fas fa-trash-alt"></i>
-              </button>
-            </div>
-          `;
-        });
+            </div></div>`;
+        }).join('');
       }
-      
-      cartTotalElement.textContent = `₹${total}`;
+
+      cartTotalElement.textContent = ckINR(total);
+      const ckCount = document.getElementById('ck-count');
+      if (ckCount) ckCount.textContent = itemCount ? `(${itemCount})` : '';
+      document.getElementById('ck-foot').style.display = cart.length ? '' : 'none';
       if (itemCount > 0) {
         cartCountElement.textContent = itemCount;
         cartCountElement.classList.remove('hidden');
@@ -819,38 +886,35 @@
       }
     }
 
-    function showCart() { cartModal.style.display = 'flex'; }
-    function hideCart() { cartModal.style.display = 'none'; }
-    
+    function showCart() { updateCartDisplay(); const t = document.getElementById('cb-toast'); if (t) t.classList.remove('show'); cartModal.style.display = 'flex'; document.body.style.overflow = 'hidden'; }
+    function hideCart() { cartModal.style.display = 'none'; document.body.style.overflow = ''; }
+    cartModal.addEventListener('click', e => { if (e.target === cartModal) hideCart(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && cartModal.style.display === 'flex') hideCart(); });
+    document.addEventListener('click', e => { const r = e.target.closest('[data-rm]'); if (r) removeFromCart(r.dataset.rm); });
+
     // ----- Checkout Functions -----
     function showCheckout() {
       if (cart.length === 0) return;
-      
+
       let subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-      
+
       // SHIPPING LOGIC
-      const shippingCost = subtotal < SHIPPING_THRESHOLD ? SHIPPING_FEE_BELOW : SHIPPING_FEE_ABOVE; 
-      
-      checkoutSummaryElement.innerHTML = '';
-      cart.forEach(item => {
-        checkoutSummaryElement.innerHTML += `
-          <div class="flex justify-between">
-            <span>${item.name} (x${item.quantity})</span>
-            <span>₹${item.price * item.quantity}</span>
-          </div>
-        `;
-      });
-      
-      // Shipping fee line is shown in summary
-      checkoutSummaryElement.innerHTML += `
-        <div class="flex justify-between text-sm text-gray-600 border-t mt-2 pt-2">
-          <span>Shipping Fee</span>
-          <span>₹${shippingCost}</span>
-        </div>
-      `;
+      const shippingCost = subtotal < SHIPPING_THRESHOLD ? SHIPPING_FEE_BELOW : SHIPPING_FEE_ABOVE;
+
+      checkoutSummaryElement.innerHTML = cart.map(item => `
+        <div class="flex items-center gap-4 py-3">
+          <span class="relative shrink-0"><img src="${item.image}" alt="" class="h-[72px] w-14 rounded-lg bg-paper object-cover" /><span class="absolute -right-2 -top-2 flex h-6 min-w-6 items-center justify-center rounded-full bg-ink px-1.5 text-[12px] text-white">${item.quantity}</span></span>
+          <div class="min-w-0 flex-1"><p class="font-serif text-[17px] leading-snug text-ink">${ckEsc(item.base || item.name)}</p><p class="text-[13px] text-muted">${item.size ? 'Size ' + ckEsc(item.size) + ' &middot; ' : ''}${ckINR(item.price)} each</p></div>
+          <p class="shrink-0 text-[15px] text-ink">${ckINR(item.price * item.quantity)}</p>
+        </div>`).join('') + `
+        <div class="mt-3 space-y-2 border-t border-ink/15 pt-4 text-[15px]">
+          <div class="flex justify-between text-muted"><span>Subtotal</span><span class="text-ink">${ckINR(subtotal)}</span></div>
+          <div class="flex justify-between text-muted"><span>Delivery</span><span class="text-ink">${ckINR(shippingCost)}</span></div>
+        </div>`;
 
       const total = subtotal + shippingCost;
-      checkoutTotalElement.textContent = `₹${total}`;
+      checkoutTotalElement.textContent = ckINR(total);
+      payBtn.innerHTML = `Pay ${ckINR(total)} <span aria-hidden="true">&rarr;</span>`;
 
       hideCart();
       mainContent.style.display = 'none';
@@ -860,7 +924,7 @@
       checkoutSection.style.display = 'flex';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    
+
     function hideCheckout() {
       const checkoutSection = document.getElementById('checkout-section');
       checkoutSection.style.display = 'none';
@@ -1195,7 +1259,7 @@
     const inr = n => '₹' + Number(n).toLocaleString('en-IN');
     const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
     const byName = n => products.find(p => p.name === n);
-    const qtyOf = n => { const i = cart.find(x => x.name === n); return i ? i.quantity : 0; };
+    const qtyOf = n => cart.filter(x => x.name === n || x.base === n).reduce((s, x) => s + x.quantity, 0);
     // Sold-out pieces go last; otherwise keep the shop's own order.
     const cbList = () => products.filter(p => !p.soldOut).concat(products.filter(p => p.soldOut));
 
@@ -1233,7 +1297,9 @@
     document.addEventListener('click', e => {
       const b = e.target.closest('[data-add],[data-buy],[data-inc],[data-dec]');
       if (!b) return;
+      if (b.dataset.add && byName(b.dataset.add) && byName(b.dataset.add).sizes) { qvOpen(b.dataset.add); return; }
       if (b.dataset.add) { const p = byName(b.dataset.add); window.cbBeforeAdd && window.cbBeforeAdd(b, p); addToCart(p.name); cbToast(p); }
+      else if (b.dataset.buy && byName(b.dataset.buy) && byName(b.dataset.buy).sizes) qvOpen(b.dataset.buy);
       else if (b.dataset.buy) buyNow(b.dataset.buy);
       else if (b.dataset.inc) updateQuantity(b.dataset.inc, qtyOf(b.dataset.inc) + 1);
       else if (b.dataset.dec) updateQuantity(b.dataset.dec, qtyOf(b.dataset.dec) - 1);
@@ -1294,7 +1360,7 @@
     const qv = document.createElement('div');
     qv.id = 'cb-qv'; qv.className = 'fixed inset-0 z-[110] hidden items-end justify-center bg-black/50 md:items-center';
     qv.setAttribute('role', 'dialog'); qv.setAttribute('aria-modal', 'true');
-    let qvQty = 1, qvP = null;
+    let qvQty = 1, qvP = null, qvSize = null;
     function qvDraw(photo) {
       const p = qvP, n = esc(p.name), pics = [p.fullImage || p.image].concat(p.secondaryImage ? [p.secondaryImage] : []);
       const main = photo || pics[0];
@@ -1307,22 +1373,27 @@
           <h3 class="mt-1 font-serif text-[30px] leading-tight text-ink">${n}</h3>
           <p class="mt-2 text-[20px] text-ink">${inr(p.price)}</p>
           <p class="mt-4 text-[15px] leading-relaxed text-muted">${esc(p.description)}</p>
+          ${p.sizes ? `<div class="mt-6" data-qv-sizes><p class="text-[13px] text-muted">Size${qvSize ? ': <span class="text-ink">' + qvSize + '</span>' : ''}</p><div class="mt-2 flex flex-wrap gap-2">${p.sizes.map(s => `<button type="button" class="ck-size" data-qv-size="${s}" aria-pressed="${s === qvSize}">${s}</button>`).join('')}</div><p data-qv-hint class="mt-2 hidden text-[13px] text-golddeep">Please choose a size first.</p></div>` : ''}
           <p class="mt-4 text-[13px] text-muted">Handmade, so each piece may differ slightly.</p>
           <div class="mt-auto pt-8">
             <div class="flex items-center gap-3">
               <div class="flex h-11 items-center rounded-full border border-line"><button type="button" data-qv-q="-1" class="h-11 w-11 text-[18px]" aria-label="One fewer">&minus;</button><output class="w-6 text-center text-[15px]">${qvQty}</output><button type="button" data-qv-q="1" class="h-11 w-11 text-[18px]" aria-label="One more">+</button></div>
               <button type="button" data-qv-add class="cb-btn cb-add flex-1">Add to cart</button>
             </div>
-            <button type="button" data-buy="${n}" class="cb-btn cb-buy mt-3 w-full">Buy now <span class="cb-arrow" aria-hidden="true">&rarr;</span></button>
+            <button type="button" ${p.sizes ? 'data-qv-buy' : `data-buy="${n}"`} class="cb-btn cb-buy mt-3 w-full">Buy now <span class="cb-arrow" aria-hidden="true">&rarr;</span></button>
           </div>
         </div></div>`;
     }
-    function qvOpen(name) { qvP = byName(name); qvQty = 1; qvDraw(); qv.classList.remove('hidden'); qv.classList.add('flex'); document.body.style.overflow = 'hidden'; }
+    function qvOpen(name) { qvP = byName(name); qvQty = 1; qvSize = null; qvDraw(); qv.classList.remove('hidden'); qv.classList.add('flex'); document.body.style.overflow = 'hidden'; }
     function qvClose() { qv.classList.add('hidden'); qv.classList.remove('flex'); document.body.style.overflow = ''; }
     qv.addEventListener('click', e => {
       if (e.target === qv || e.target.closest('[data-qv-close]')) return qvClose();
       const pic = e.target.closest('[data-qv-pic]'); if (pic) return qvDraw(pic.dataset.qvPic);
       const q = e.target.closest('[data-qv-q]'); if (q) { qvQty = Math.max(1, qvQty + +q.dataset.qvQ); qv.querySelector('output').textContent = qvQty; return; }
+      const sz = e.target.closest('[data-qv-size]'); if (sz) { qvSize = sz.dataset.qvSize; const keep = qv.querySelector('img.cb-img').getAttribute('src'); const q0 = qvQty; qvDraw(keep); qvQty = q0; qv.querySelector('output').textContent = qvQty; return; }
+      if (qvP && qvP.sizes && !qvSize && e.target.closest('[data-qv-add],[data-qv-buy]')) { const box = qv.querySelector('[data-qv-sizes]'); qv.querySelector('[data-qv-hint]').classList.remove('hidden'); box.classList.remove('ck-shake'); void box.offsetWidth; box.classList.add('ck-shake'); return; }
+      if (e.target.closest('[data-qv-buy]')) { const p = qvP, s = qvSize, q = qvQty; qvClose(); buyNowSized(p.name, s, q); return; }
+      if (e.target.closest('[data-qv-add]') && qvP.sizes) { window.cbBeforeAdd(e.target, qvP); addSizedToCart(qvP.name, qvSize, qvQty); cbToast({ ...qvP, name: qvP.name + ' (Size ' + qvSize + ')' }); qvClose(); return; }
       if (e.target.closest('[data-qv-add]')) { window.cbBeforeAdd(e.target, qvP); for (let k = 0; k < qvQty; k++) addToCart(qvP.name); cbToast(qvP); qvClose(); }
       if (e.target.closest('[data-buy]')) { qvClose(); }
     });
