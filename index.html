@@ -132,7 +132,8 @@
         <div class="grid grid-cols-3 gap-3 mx-auto max-w-4xl mb-8" id="exhibition-tabs">
             <button class="tab-button active" onclick="loadExhibition('ajmer', this)">Celebration Dinner, Ajmer Chapter</button>
             <button class="tab-button" onclick="loadExhibition('jaipur', this)">Celebration Dinner, Jaipur Chapter</button>
-            <button class="tab-button" onclick="loadExhibition('mayogirls', this)">Mayo Girls Prize Giving</button>
+            <button class="tab-button" onclick="loadExhibition('mayogirls', this)">Mayo Girls' Prize Giving</button>
+            <button class="tab-button" onclick="loadExhibition('mayoboys', this)">Mayo Boys' Prize Giving</button>
         </div>
 
         <div id="exhibition-content">
@@ -155,9 +156,9 @@
       <div class="bg-white rounded-2xl p-8 shadow text-center">
         <h3 class="text-3xl font-helvetica mb-8">Our Impact</h3>
         <div class="flex flex-col md:flex-row justify-center items-center gap-8 md:gap-16">
-          <div class="counter"><div class="text-5xl font-semibold font-helvetica text-black" data-target="21">0</div><p class="text-black font-helvetica mt-2">Individual Empowered</p></div>
-          <div class="counter"><div class="text-5xl font-semibold font-helvetica text-black" data-target="81">0</div><p class="text-black font-helvetica mt-2">Products Sold</p></div>
-          <div class="counter"><div class="text-5xl font-semibold font-helvetica text-black" data-target="95500" id="value-generated-counter">0</div><p class="text-black font-helvetica mt-2">Value Generated</p></div>
+          <div class="counter"><div class="text-5xl font-semibold font-helvetica text-black" data-target="25">0</div><p class="text-black font-helvetica mt-2">Individual Empowered</p></div>
+          <div class="counter"><div class="text-5xl font-semibold font-helvetica text-black" data-target="1150">0</div><p class="text-black font-helvetica mt-2">Products Sold</p></div>
+          <div class="counter"><div class="text-5xl font-semibold font-helvetica text-black" data-target="457113" id="value-generated-counter">0</div><p class="text-black font-helvetica mt-2">Value Generated</p></div>
         </div>
         <p class="text-sm text-gray-600 mt-6">We have started selling a month back and still have a long way to go...</p>
       </div>
@@ -249,43 +250,51 @@
 
     // ----- PRODUCT DATA -----
     const products = [
-      { name: 'Pachranga Crochet Coaster', price: 100, image: 'https://lh3.googleusercontent.com/d/1v_xdcmhkZ-tNns-ysH2ABVbveJjKSd9F', description: 'A handcrafted crochet design echoing the colors of our pachranga flag – where heritage meets artistry' },
-      { name: 'Mayo Utility Cross Stitch Pouch', price: 200, image: 'https://lh3.googleusercontent.com/d/15bQIui8_dYgvSbmNGkd-cJAFMe3HUz-V', description: 'Size 9.5 by 7.5 inches Reviving age-old art, one cross-stitch at a time' },
+      { name: 'Pachranga Crochet Coaster', price: 100, image: 'https://lh3.googleusercontent.com/d/14zBoDhv8MRzOXB2xsMhahpHDpm5pmlCq', description: 'A handcrafted crochet design echoing the colours of our pachranga flag – where heritage meets artistry' },
+      { name: 'Mayo Utility Cross Stitch Pouch', price: 200, image: 'https://lh3.googleusercontent.com/d/1HXeSs0HN7xuDMnrdq174-8EWmEX64E2r', description: 'Size 9.5 by 7.5 inches. Reviving age-old art, one cross-stitch at a time.' },
       { name: 'Mayo Embroidered Pouches', price: 200, image: 'https://lh3.googleusercontent.com/d/16DVa9wsZMqKJszBmCidhaQrif8ULCuWh', description: 'Utility meets artistry – handcrafted pouch with signature Mayo embroidery.' }, 
-      { name: 'Pachranga Crochet Cup Cover', price: 300, image: 'https://lh3.googleusercontent.com/d/1HQandW1uvnH0LdiQtP3u1Ux4yLVcrJus', description: 'Celebrate school pride with every sip – handmade crochet mug cover in pachranga flag colors.' },
-      { name: 'Mayo Sipper', price: 350, image: 'https://lh3.googleusercontent.com/d/10ytaBMizKfIZNAlWb3e7D26fDii8yXAy', description: 'Sip the Legacy – Celebrating 150 Years of Mayo, One Stitch at a Time', soldOut: true },
-      { name: 'Peacock Embroidered Bookmark', price: 500, image: 'https://lh3.googleusercontent.com/d/1R9w9BpyzS1m4PejOX08-feHTAD-r7jtN', description: 'Elegant brass bookmark with hand-embroidered peacock feather – a timeless keepsake of Mayo’s spirit.' },
-      { name: 'Peacock Embroidered Keychain', price: 650, image: 'https://lh3.googleusercontent.com/d/1LHAh3cd9eD_2U3R_ltrh7g0JVZQgrVRp', description: 'The timeless charm of a peacock feather, now at your fingertips' },
+      { name: 'Pachranga Crochet Cup Cover', price: 300, image: 'https://lh3.googleusercontent.com/d/1ZE6-dZ1cGpohSfufC2aFle0_lJWPCKFn',  description: 'Celebrate school pride with every sip – handmade crochet mug cover in pachranga flag colours.', soldOut: true }, 
+       { name: 'Pachranga Potli Bag', price: 300, image: 'https://lh3.googleusercontent.com/d/1qbAVi5cpCj9dara680DZPBuB_G9rHA7e',  description: 'Celebrate school pride in style – a handcrafted crochet potli bag in Pachranga flag colours, woven with heritage, warmth, and purpose.', soldOut: true },
+      { name: 'Mayo Sipper', price: 350, image: 'https://lh3.googleusercontent.com/d/1uDBy5LyYykf5riDTCzXJIKciMCnhD3IP', secondaryImage: 'https://lh3.googleusercontent.com/d/1OqZdzSwBbmVa6Fm3Py7SuS_Jwp98dF5t',  description: 'Sip the Legacy – Celebrating 150 Years of Mayo, One Stitch at a Time.'},
+      { name: 'Pachranga Bottle Cover Small', price: 450, image: 'https://lh3.googleusercontent.com/d/1hUORuHOwtDefhLYFuepTw3XPnwk-AJw0', description: 'Handcrafted with love, this Pachranga bottle cover carries the colours of heritage and the warmth of handmade.' },
+      { name: 'Peacock Embroidered Bookmark', price: 500, image: 'https://lh3.googleusercontent.com/d/1LHAh3cd9eD_2U3R_ltrh7g0JVZQgrVRp', description: 'Elegant brass bookmark with hand-embroidered peacock feather – a timeless keepsake of Mayo’s spirit.' },
+      { name: 'Peacock Embroidered Keychain', price: 650, image: 'https://lh3.googleusercontent.com/d/1blrLUJuB9Z6CYZA3MiWYflm3LSiO19L5', description: 'The timeless charm of a peacock feather, now at your fingertips' },
       { name: 'Proud Mayoite Keychain', price: 650, image: 'https://lh3.googleusercontent.com/d/1TR7JrJ7m7hKDVXH5sJCP-RIdt21yNmt-', description: 'Pride on your keys.A timeless keepsake for every Mayoite.' },
-      { name: 'Pachranga Embroidered Keychain', price: 650, image: 'https://lh3.googleusercontent.com/d/1Uzs1EJNi2SQWBI8pSXcAe4-TKvs8Zhqq', description: 'Carry your pride everywhere – a handcrafted brass keychain with school flag embroidery' },
+      { name: 'Pachranga Embroidered Keychain', price: 650, image: 'https://lh3.googleusercontent.com/d/1blrLUJuB9Z6CYZA3MiWYflm3LSiO19L5', description: 'Carry your pride everywhere – a handcrafted brass keychain with school flag embroidery' },
       { name: 'Mayo Hand-Crossstitched T-Shirt', price: 800, image: 'https://lh3.googleusercontent.com/d/10FzNIwAGPHAOppfIX8KFLwXQqj1LEA0p', description: 'A perfect fusion of heritage and style, “MAYO” beautifully hand cross-stitched on the back.' },
-      { name: 'Pachranga Bottle Cover and Bottle', price: 800, image: 'https://lh3.googleusercontent.com/d/1ADXuImNWwUq_p8IPAd68U6OHUOIKEPuy', description: 'Handcrafted with love, this Pachranga bottle cover carries the colors of heritage and the warmth of handmade' },
+      { name: 'Pachranga Bottle Cover and Bottle', price: 800, image: 'https://lh3.googleusercontent.com/d/14qke3Ojpt8AbbpijPUM0LO-qyda4fHJ-', description: 'Handcrafted with love, this Pachranga bottle cover carries the colors of heritage and the warmth of handmade.' },
       { name: 'Clocktower Embroidered Notebook', price: 1000, image: 'https://lh3.googleusercontent.com/d/1W8JT6nl26MFX1W1NTVGwgF_M2K6tBzlw', description: 'Carry the heritage of Mayo with every note you write.' },
-      { name: 'Pachranga Beanie', price: 1050, image: 'https://lh3.googleusercontent.com/d/1opPGXZ4j-Sf0zh9IJoQLlm3XiRBp3mf8', description: 'Hand-knitted with love, this Pachranga Beanie celebrates the iconic five colors of the Mayo flag.' },
+      { name: 'Pachranga Beanie', price: 1050, image: 'https://lh3.googleusercontent.com/d/1DEREiSstIy4a9Q-bFjy2L6ZcjDLqZ29O', description: 'Hand-knitted with love, this Pachranga Beanie celebrates the iconic five colors of the Mayo flag.' },
+      { name: 'Pachranga Double Crochet Muffler', price: 1450, image: 'https://lh3.googleusercontent.com/d/1PYCTlo2b0rqvsvtvYRTU1hpBLyL4i7bd', description: 'A cosy blend of style and spirit, this vibrant handcrafted scarf made with Vardhman wool celebrates heritage with every weave – inspired by our pachranga flag.' },
+      { name: 'Pachranga Infinity Blue Scarf', price: 1500, image: 'https://lh3.googleusercontent.com/d/1asCtUNHu32Lg9coG0aLN97I3RHaE2tZT', description: 'A cosy blend of style and spirit, this Pachranga Scarf embodies the bold spirit of Mayoites.' },
       { 
-        name: 'Pachranga Scarf', 
-        price: 1450, 
-        image: 'https://lh3.googleusercontent.com/d/1iTXNl0ux8ZEsHgBEi5-87lWh53g6y-MU',
-        secondaryImage: 'https://lh3.googleusercontent.com/d/1btNITsHoBJpJ7aMix1xhfR0TZ8bwn-Fh', 
+        name: 'Pachranga Infinity Scarf', 
+        price: 1500, 
+        image: 'https://lh3.googleusercontent.com/d/1MrkDw7Qj2YqVq9NkG-DzwrnzaeNG3nMG',
+        secondaryImage: 'https://lh3.googleusercontent.com/d/1lanpdRAtJ1XqIxhETq8b5blaJttQWSzL', 
         description: 'A celebration of colour, comfort, and craftsmanship - this hand-knitted muffler is soft, warm, and the perfect winter essential' 
       },
-      { name: 'Pachranga Crochet Muffler', price: 2000, image: 'https://lh3.googleusercontent.com/d/1t5NNma7_9KzV3vOuO1Sva4aBkMLFuAMJ', description: 'A cozy blend of style and spirit, this vibrant handcrafted scarf celebrates heritage with every weave – inspired by our pachranga flag.' },
+      { name: 'Pachranga Crochet Muffler', price: 2000, image: 'https://lh3.googleusercontent.com/d/1mQFk2sD06fnt73XXf4JcN-Xg9skE56EA', description: 'A cosy blend of style and spirit, this vibrant handcrafted muffler made with Vardhman wool celebrates heritage with every weave – inspired by our pachranga flag.' },
+      { name: 'Pachranga Navy Blue Muffler', price: 2000, image: 'https://lh3.googleusercontent.com/d/1XEEyi8TC1uG0C8iObJLvngZU-x60W-44', description: 'A cosy blend of style and spirit, this vibrant handcrafted scarf celebrates heritage with every weave – inspired by our pachranga flag.' },
       { name: 'Mayo Heritage Diary', price: 4000, image: 'https://lh3.googleusercontent.com/d/1l8ykU3RN5pAGTaUzrRUt6pCqYsME3aqS', description: 'A beautifully handcrafted diary featuring the iconic hand-embroidered peacock, the proud symbol of Mayo College' }
     ];
+
+
+
 
     // Exhibition data
     const exhibitionData = {
         ajmer: {
             description: "We exhibited our products for the first time during the 150th Celebration Dinner of Mayo College on 30th August 2025 at Pratap Mahal, Pushkar.",
             images: [
-                "https://lh3.googleusercontent.com/d/1H3ZJK9kVVwGilKSMJmmyeFfu_P14O_LP",
-                "https://lh3.googleusercontent.com/d/1i5ZVKPZU4awbCw0cvWd0IRhHv28HF9XZ",
-                "https://lh3.googleusercontent.com/d/1uhIgnDV1EXyuwBPF7W1eRRtIgPySWYz0",
-                "https://lh3.googleusercontent.com/d/1DyRv_g62HmKzKxf2TjnUW34Auev6ZRzZ",
-                "https://lh3.googleusercontent.com/d/1zymfoTCrsE_t-2tj6OkzdyFvjrir2QoT",
-                "https://lh3.googleusercontent.com/d/1rH0lgvh8gRbTZjjvaNs4im0EG4AypoG4",
-                "https://lh3.googleusercontent.com/d/1vNHMlsQP53u08vzQXpYmdzVs5omDphB2",
-                "https://lh3.googleusercontent.com/d/19eISRCAf_aBoxw40OU2FDgUmTdsAINmb"
+                "https://lh3.googleusercontent.com/d/1PzPYmjIug2dA9cVCoXCxA_9N5k0MLNta",
+                "https://lh3.googleusercontent.com/d/1CWzqyr2oMseRBOTl_fq-lKQA6Gtlat14",
+                "https://lh3.googleusercontent.com/d/1fCb1Si3Rx21DGfPHmX8ocgPoaDqCWjZA",
+                "https://lh3.googleusercontent.com/d/1Bx6ZLNb4mqk0KflU7KEch4YuxrZSCsRW",
+                "https://lh3.googleusercontent.com/d/1au35D9kN8TZ01u5QMH9Nk_-2NkWbp7UM",
+                "https://lh3.googleusercontent.com/d/1119Ov-dvt7oan8tF3z1ViMTASDCmcwdN",
+                "https://lh3.googleusercontent.com/d/1q2DHikmQeVXNvsz_86rEoxeNW00vBKDm",
+                "https://lh3.googleusercontent.com/d/1WcIMFUp7YkVqwy6Due3ShVj102G0TeEx"
             ]
         },
         jaipur: {
@@ -309,7 +318,21 @@
                 "https://lh3.googleusercontent.com/d/1LoMvoZqilya9OnY0EWSzBAarDZY0Z5n_",
                 "https://lh3.googleusercontent.com/d/1QE36PNCnrzjWj_xQRYLVm59hrcgkh-4B"
             ]
-        }
+        },
+        mayoboys: {
+            description: "Exhibition held at Mayo Boys' Prize Giving on 27, 28 & 29th November 2025. This was a special showcase focused on creative art and mental wellness for the students.",
+            images: [
+                "https://lh3.googleusercontent.com/d/1VD3qqKzZggaSrd9KViskwHX-UKu5lKGQ",
+                "https://lh3.googleusercontent.com/d/10usJffqTbdyx96W2iS3Pm_Ua4iAl10T-",
+                "https://lh3.googleusercontent.com/d/1IwBkkw_AKY-0XufjptBX0UzEmu6rzxVJ",
+                "https://lh3.googleusercontent.com/d/1RqqfVWYQvNPn-MORyaz98U0izJQUSu97",
+                "https://lh3.googleusercontent.com/d/1oavR6wzMzGs8guPKMVi7efrSF74poQWv",
+                "https://lh3.googleusercontent.com/d/1N7DoHdbESCNzSBhcQl2MafQWWCAH3Wfw",
+                "https://lh3.googleusercontent.com/d/1cOTHBc49tnA_pr_A9VteMKG-vzFhRX3-",
+                "https://lh3.googleusercontent.com/d/1nG3nJpggYBVSguP9hIfaPfHstzowJ0b_"
+
+           ]
+        },
     };
 
 
