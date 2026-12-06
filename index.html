@@ -1041,7 +1041,7 @@
     #cb-toast { position: fixed; z-index: 120; left: 50%; top: 76px; transform: translate(-50%, -16px); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; width: min(92vw, 420px); }
     #cb-toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
     @media (min-width: 768px) { #cb-toast { left: auto; right: 32px; top: 84px; transform: translateY(-16px); } #cb-toast.show { transform: none; } }
-    .cb-sold img { filter: grayscale(.6); opacity: .75; }
+    .cb-sold .cb-frame { filter: grayscale(.6); opacity: .75; }
     .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { scrollbar-width: none; }
   </style>
   <script>
@@ -1130,7 +1130,7 @@
           <button type="button" data-add="${n}" class="cb-quick absolute bottom-3 right-3 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[22px] text-ink shadow-md transition hover:bg-ink hover:text-white md:bottom-4 md:left-4 md:right-4 md:h-11 md:w-auto md:translate-y-3 md:text-[14px] md:font-medium md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100" aria-label="Add ${n} to cart"><span class="md:hidden">+</span><span class="hidden md:inline">Add to cart</span></button>`;
       return `<article class="cb-in group ${p.soldOut ? 'cb-sold' : ''}" style="animation-delay:${Math.min(i, 8) * 40}ms">
         <div class="relative aspect-[3/4] overflow-hidden rounded-2xl bg-cream">
-          <button type="button" data-view="${n}" class="absolute inset-0 block h-full w-full overflow-hidden" aria-label="Open ${n}">
+          <button type="button" data-view="${n}" class="cb-frame absolute inset-0 block h-full w-full overflow-hidden" aria-label="Open ${n}">
             <span class="absolute inset-0 transition duration-700 group-hover:scale-[1.03]">${pic(p.image, n)}</span>${two}
           </button>
           ${p.soldOut ? '<span class="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[12px] font-medium text-ink">Sold out</span>' : ''}${quick}
