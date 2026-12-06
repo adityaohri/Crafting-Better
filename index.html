@@ -464,13 +464,35 @@
     </div>
   </div>
 
-  <section id="contact" class="container mx-auto px-4 pb-16">
-    <div class="bg-white rounded-2xl p-8 shadow">
-      <h3 class="text-2xl font-helvetica mb-4">Contact</h3>
-      <p><strong>Email:</strong> <a class="text-black no-underline" href="mailto:contact@craftingbetter.org">contact@craftingbetter.org</a></p>
-      <p><strong>WhatsApp:</strong> <a class="text-black no-underline" href="https://wa.me/919872012508" target="_blank">+91 98720 12508</a></p>
+  <section id="contact" class="bg-cream">
+    <div class="mx-auto max-w-[1440px] px-5 pt-20 md:px-8 md:pt-28">
+      <div class="grid gap-12 md:grid-cols-12 md:gap-16">
+        <div class="md:col-span-5">
+          <h2 class="font-serif text-[36px] font-normal leading-[1.1] tracking-[-0.015em] md:text-[46px] text-ink">Get in touch</h2>
+          <p class="mt-4 max-w-md text-[17px] leading-relaxed text-muted">For orders, bulk orders or workshops, write to us.</p>
+        </div>
+        <div class="md:col-span-7">
+          <a href="https://wa.me/919872012508" target="_blank" rel="noopener" class="group flex items-center justify-between gap-4 border-t border-ink/15 py-6 text-ink"><span class="flex items-center gap-4"><span class="text-golddeep"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z"/><path d="M9 9.5c.3 1.6 1.9 3.6 3.9 4.4l1.1-1.1 1.6.7-.4 1.5c-3.6.2-6.9-3-6.8-6.6l1.5-.4.7 1.6L9 9.5Z"/></svg></span><span><span class="block text-[13px] text-muted">WhatsApp</span><span class="font-serif text-[22px] md:text-[26px]">+91 98720 12508</span></span></span><span aria-hidden="true" class="transition group-hover:translate-x-1">&rarr;</span></a>
+          <a href="mailto:contact@craftingbetter.org" class="group flex items-center justify-between gap-4 border-t border-ink/15 py-6 text-ink"><span class="flex min-w-0 items-center gap-4"><span class="text-golddeep"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span class="min-w-0"><span class="block text-[13px] text-muted">Email</span><span class="block truncate font-serif text-[22px] md:text-[26px]">contact@craftingbetter.org</span></span></span><span aria-hidden="true" class="transition group-hover:translate-x-1">&rarr;</span></a>
+          <p class="border-t border-ink/15 pt-6 text-[14px] text-muted">Every piece is handmade, so please allow around 15&ndash;20 days for delivery.</p>
+        </div>
+      </div>
     </div>
   </section>
+  <footer class="bg-cream pt-20 text-ink md:pt-24">
+    <div class="mx-auto max-w-[1440px] px-5 md:px-8">
+      <div class="flex flex-col gap-6 border-t border-ink/15 py-8 md:flex-row md:items-center md:justify-between">
+        <ul class="flex flex-wrap gap-x-7 gap-y-3 text-[15px] text-muted"><li><a href="#about" class="hover:text-ink">Our story</a></li><li><a href="#exhibition" class="hover:text-ink">Exhibitions</a></li><li><a href="#our-impact" class="hover:text-ink">Our impact</a></li><li><a href="#our-partners" class="hover:text-ink">Partners</a></li><li><a href="#products" class="hover:text-ink">Shop</a></li></ul>
+        <p class="text-[13px] text-muted">Secure payments by Razorpay</p>
+      </div>
+      <p aria-hidden="true" class="select-none whitespace-nowrap text-center font-serif text-[15vw] leading-[.8] tracking-[-0.04em] text-ink/[.07] md:text-[13.5vw] 2xl:text-[190px]">Crafting Better</p>
+      <div class="flex flex-col gap-2 pb-28 pt-6 text-[13px] text-muted md:flex-row md:justify-between md:pb-6">
+        <p>&copy; <span class="cb-year">2026</span> Crafting Better. A sister&ndash;brother initiative by Kripa and Aditya Ohri.</p>
+        <p class="font-serif text-[15px] text-golddeep">मन की ओर</p>
+      </div>
+    </div>
+  </footer>
+  <script>document.querySelectorAll('.cb-year').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
 
   <div id="payment-status-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="payment-status-title">
     <div class="modal-content">
