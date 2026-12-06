@@ -1119,8 +1119,8 @@
 
     // Whole product always visible: the photo is fitted inside the frame (never cropped),
     // and a soft, blurred copy of the same photo fills any space around it.
-    // Every product photo is 3:4. Photos taken in another shape were given a plain studio
-    // background (images/products/), so the frame is filled and the product is never cut off.
+    // Every product photo is 3:4. Photos taken in another shape were trimmed or extended
+    // (images/products/), so the frame is filled and the product is never cut off.
     function pic(src, alt, extra) {
       return `<img src="${src}" alt="${alt}" loading="lazy" class="cb-img absolute inset-0 h-full w-full object-cover ${extra || ''}" />`;
     }
