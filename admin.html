@@ -115,8 +115,14 @@
 
   <script type="module">
     // ---------- Settings ----------
-    // Filled in once the Firebase web app is registered (see the deploy notes).
-    const FIREBASE_CONFIG = null;
+    // Public web settings of the Firebase project (safe to publish: they only name the project).
+    // Who may see orders is decided on the server (adminOrders), not here.
+    const FIREBASE_CONFIG = {
+      apiKey: 'AIzaSyAXl03CU2T3J8E25FThEGnUnSb1wYj8IfQ',
+      authDomain: 'crafting-better.firebaseapp.com',
+      projectId: 'crafting-better',
+      appId: '1:327668275174:web:8b112acf4fd92fdf43e827',
+    };
     const API = 'https://us-central1-crafting-better.cloudfunctions.net/adminOrders';
     const STATUSES = [['paid', 'Paid'], ['shipped', 'Shipped']];
     const RANK = { paid: 0, shipped: 1 };
