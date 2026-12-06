@@ -135,6 +135,8 @@
 </head>
 
 <body class="bg-paper text-ink">
+  <!-- Styles used only by parts the page builds later (product window, cart, cards). Listed here so Tailwind makes them on load; Safari does not always make them later. -->
+  <div hidden aria-hidden="true" class="action-button active ar-nm ar-ph ar-rise ar-tile aspect-[3/4] aspect-square away bg-black bg-black/45 bg-black/50 bg-gray-400 bg-white/60 bg-white/90 bg-white/95 border-2 border-dashed border-gold border-transparent bottom-3 cb-add cb-arrow cb-btn cb-bump cb-buy cb-chip cb-frame cb-img cb-in cb-off cb-quick cb-sold cb-step ck-shake ck-size ck-step cursor-not-allowed duration-500 duration-700 ex-fade ex-thumb flex-grow font-bold font-semibold gap-x-4 group-hover:opacity-100 group-hover:scale-[1.03] h-6 h-[72px] hover:bg-gold hover:bg-gray-400 hover:bg-gray-800 hover:bg-ink hover:text-white hover:underline is-active is-done is-scrolled items-end lg:grid-cols-4 max-h-[62vh] max-h-[92vh] max-w-3xl mb-4 mb-8 md:bottom-4 md:font-medium md:gap-x-6 md:grid md:grid-cols-3 md:grid-cols-4 md:group-hover:opacity-100 md:group-hover:translate-y-0 md:h-11 md:hidden md:inline md:items-center md:left-4 md:max-h-[72vh] md:max-w-4xl md:mb-10 md:opacity-0 md:p-4 md:right-4 md:rounded-3xl md:text-[14px] md:text-[20px] md:translate-y-3 md:w-auto min-w-6 mt-0.5 mt-6 mt-auto object-center opacity-0 opacity-40 opacity-60 p-3 p-8 product-card product-image-container pt-3 px-1.5 py-16 rounded-t-3xl shadow shadow-[0_12px_40px_rgba(28,25,23,.14)] shadow-lg shadow-md show space-y-2 swiper swiper-button-next swiper-button-prev swiper-pagination swiper-slide swiper-wrapper text-[18px] text-[23px] text-black text-gray-500 text-gray-600 text-gray-700 text-red-500 text-sm text-xs w-16 w-6 w-[72px] wa-away z-10 z-[110]"></div>
   <style>
     #cb-loader { position: fixed; inset: 0; z-index: 400; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #F2EFE6; transition: opacity .5s ease, visibility .5s; }
     #cb-loader.is-done { opacity: 0; visibility: hidden; }
@@ -717,7 +719,7 @@
   <footer class="bg-cream pt-20 text-ink md:pt-24">
     <div class="mx-auto max-w-[1440px] px-5 md:px-8">
       <div class="flex flex-col gap-6 border-t border-ink/15 py-8 md:flex-row md:items-center md:justify-between">
-        <ul class="flex flex-wrap gap-x-7 gap-y-3 text-[15px] text-muted"><li><a href="#about" class="hover:text-ink">Our story</a></li><li><a href="#exhibition" class="hover:text-ink">Exhibitions</a></li><li><a href="#our-impact" class="hover:text-ink">Our impact</a></li><li><a href="#our-artisans" class="hover:text-ink">Artisans</a></li><li><a href="#our-partners" class="hover:text-ink">Partners</a></li><li><a href="#products" class="hover:text-ink">Shop</a></li></ul>
+        <ul class="flex flex-wrap gap-x-7 gap-y-3 text-[15px] text-muted"><li><a href="#about" class="hover:text-ink">Our story</a></li><li><a href="#exhibition" class="hover:text-ink">Exhibitions</a></li><li><a href="#our-impact" class="hover:text-ink">Our impact</a></li><li><a href="#our-artisans" class="hover:text-ink">Artisans</a></li><li><a href="#our-partners" class="hover:text-ink">Partners</a></li><li><a href="#products" class="hover:text-ink">Shop</a></li><li><a href="/acknowledgements" class="hover:text-ink">Acknowledgements</a></li></ul>
         <p class="text-[13px] text-muted">Secure payments by Razorpay</p>
       </div>
       <svg id="cb-yarn" class="mx-auto mt-2 block h-auto w-full max-w-[1440px] select-none" viewBox="0 0 1440 250" aria-hidden="true" focusable="false">
@@ -1505,17 +1507,20 @@
         <div class="flex flex-col p-6 md:p-8">
           <p class="text-[13px] text-golddeep">${esc(cbCat(p))}</p>
           <h3 class="mt-1 font-serif text-[30px] leading-tight text-ink">${n}</h3>
-          <p class="mt-2 text-[20px] text-ink">${qvSize ? inr(sizePrice(p, qvSize)) : (p.sizePrices ? 'From ' : '') + inr(p.price)}</p>
+          <p class="mt-2 text-[20px] text-ink">${p.soldOut ? '<span class="text-muted">Sold out</span>' : qvSize ? inr(sizePrice(p, qvSize)) : (p.sizePrices ? 'From ' : '') + inr(p.price)}</p>
           <p class="mt-4 text-[15px] leading-relaxed text-muted">${esc(p.description)}</p>
-          ${p.sizes ? `<div class="mt-6" data-qv-sizes><p class="text-[13px] text-muted">Size${qvSize ? ': <span class="text-ink">' + qvSize + '</span>' : ''}</p><div class="mt-2 flex flex-wrap gap-2">${p.sizes.map(s => `<button type="button" class="ck-size" data-qv-size="${s}" aria-pressed="${s === qvSize}">${s}${p.sizePrices ? ' &middot; ' + inr(sizePrice(p, s)) : ''}</button>`).join('')}</div><p data-qv-hint class="mt-2 hidden text-[13px] text-golddeep">Please choose a size first.</p></div>` : ''}
+          ${p.sizes && !p.soldOut ? `<div class="mt-6" data-qv-sizes><p class="text-[13px] text-muted">Size${qvSize ? ': <span class="text-ink">' + qvSize + '</span>' : ''}</p><div class="mt-2 flex flex-wrap gap-2">${p.sizes.map(s => `<button type="button" class="ck-size" data-qv-size="${s}" aria-pressed="${s === qvSize}">${s}${p.sizePrices ? ' &middot; ' + inr(sizePrice(p, s)) : ''}</button>`).join('')}</div><p data-qv-hint class="mt-2 hidden text-[13px] text-golddeep">Please choose a size first.</p></div>` : ''}
           <p class="mt-4 text-[13px] text-muted">Handmade, so each piece may differ slightly.</p>
-          <div class="mt-auto pt-8">
+          ${p.soldOut ? `<div class="mt-auto pt-8">
+            <p class="rounded-2xl bg-cream px-5 py-4 text-[15px] leading-relaxed text-ink">This piece is sold out for now. Want to know when it's back, or order one for a group?</p>
+            <a href="https://wa.me/919872012508?text=${encodeURIComponent("Hi Crafting Better, I'd like to ask about the " + p.name + ".")}" target="_blank" rel="noopener" class="cb-btn cb-buy mt-3 flex w-full items-center justify-center">Ask us on WhatsApp <span class="cb-arrow" aria-hidden="true">&rarr;</span></a>
+          </div>` : `<div class="mt-auto pt-8">
             <div class="flex items-center gap-3">
               <div class="flex h-11 items-center rounded-full border border-line"><button type="button" data-qv-q="-1" class="h-11 w-11 text-[18px]" aria-label="One fewer">&minus;</button><output class="w-6 text-center text-[15px]">${qvQty}</output><button type="button" data-qv-q="1" class="h-11 w-11 text-[18px]" aria-label="One more">+</button></div>
               <button type="button" data-qv-add class="cb-btn cb-add flex-1">Add to cart</button>
             </div>
             <button type="button" ${p.sizes ? 'data-qv-buy' : `data-buy="${n}"`} class="cb-btn cb-buy mt-3 w-full">Buy now <span class="cb-arrow" aria-hidden="true">&rarr;</span></button>
-          </div>
+          </div>`}
         </div></div>`;
     }
     function qvOpen(name) { qvP = byName(name); qvQty = 1; qvSize = null; qvDraw(); qv.classList.remove('hidden'); qv.classList.add('flex'); document.body.style.overflow = 'hidden'; }
@@ -1532,7 +1537,7 @@
       if (e.target.closest('[data-buy]')) { qvClose(); }
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !qv.classList.contains('hidden')) qvClose(); });
-    document.addEventListener('click', e => { const v = e.target.closest('[data-view]'); if (v && !byName(v.dataset.view).soldOut) qvOpen(v.dataset.view); });
+    document.addEventListener('click', e => { const v = e.target.closest('[data-view]'); if (v && byName(v.dataset.view)) qvOpen(v.dataset.view); });
 
     let cat = 'All';
     function draw() { document.getElementById('product-grid').innerHTML = cbList().filter(p => cat === 'All' || cbCat(p) === cat).map(card).join(''); }
