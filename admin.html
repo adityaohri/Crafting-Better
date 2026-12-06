@@ -23,7 +23,6 @@
     .pill::before { content: ''; height: 7px; width: 7px; border-radius: 9999px; background: currentColor; }
     .st-paid { background: #FBF3D9; color: #8A6A10; }
     .st-shipped { background: #E5F2EA; color: #2E6B45; }
-    .st-delivered { background: #EFEDE8; color: #57524C; }
     .row { cursor: pointer; transition: background .12s; }
     .row:hover { background: #F7F5EF; }
     .row[aria-current="true"] { background: #F2EFE6; }
@@ -119,8 +118,8 @@
     // Filled in once the Firebase web app is registered (see the deploy notes).
     const FIREBASE_CONFIG = null;
     const API = 'https://us-central1-crafting-better.cloudfunctions.net/adminOrders';
-    const STATUSES = [['paid', 'Paid'], ['shipped', 'Shipped'], ['delivered', 'Delivered']];
-    const RANK = { paid: 0, shipped: 1, delivered: 2 };
+    const STATUSES = [['paid', 'Paid'], ['shipped', 'Shipped']];
+    const RANK = { paid: 0, shipped: 1 };
     const LABEL = Object.fromEntries(STATUSES.map(s => [s[0], s[1]]));
     const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
     const DEMO = isLocal && new URLSearchParams(location.search).has('demo');
@@ -147,7 +146,7 @@
       const stat = (label, value, note) => `<div class="rounded-2xl bg-cream p-5"><p class="text-[13px] text-muted">${label}</p><p class="mt-1 font-serif text-[34px] leading-none">${value}</p>${note ? `<p class="mt-2 text-[13px] text-muted">${note}</p>` : ''}</div>`;
       $('#stats').innerHTML =
         stat('To send', toDo.length, toDo.length ? 'Paid, not shipped yet' : 'All caught up') +
-        stat('Shipped, on the way', all.filter(o => o.status === 'shipped').length) +
+        stat('Shipped', all.filter(o => o.status === 'shipped').length) +
         stat('Sales this month', inr(all.filter(o => (o.createdAt || '').slice(0, 7) === month).reduce((s, o) => s + (o.amounts?.totalINR || 0), 0))) +
         stat('All orders', all.length);
 
@@ -188,8 +187,7 @@
             <ol class="steps mt-5 space-y-3.5 text-[14px]">${STATUSES.map(([k, l], i) => `<li class="${i <= idx ? 'done' : ''}"><span class="${i <= idx ? 'text-ink' : 'text-muted'}">${l}</span>${i <= idx && when(k) ? `<span class="text-muted"> · ${day(when(k))}</span>` : ''}${k === 'shipped' && i <= idx && (o.shipping?.courier || o.shipping?.tracking) ? `<span class="block text-[13px] text-muted">${esc([o.shipping.courier, o.shipping.tracking].filter(Boolean).join(' · '))}</span>` : ''}${sentAt(o, k) ? `<span class="block text-[13px] text-golddeep">Email sent to the customer</span>` : ''}</li>`).join('')}</ol>
             <div class="mt-6 flex flex-wrap gap-2">
               ${s === 'paid' ? `<button type="button" data-mark="shipped" class="btn btn-ink">Mark as shipped</button>` : ''}
-              ${s !== 'delivered' ? `<button type="button" data-mark="delivered" class="btn ${s === 'paid' ? 'btn-line' : 'btn-ink'}">Mark as delivered</button>` : ''}
-              ${s !== 'paid' && !sentAt(o, s) ? `<button type="button" data-mark="${s}" class="btn btn-line">Send ${LABEL[s].toLowerCase()} email again</button>` : ''}
+              ${s === 'shipped' && !sentAt(o, 'shipped') ? `<button type="button" data-mark="shipped" class="btn btn-line">Send shipped email again</button>` : ''}
             </div>
           </section>
           <section>
@@ -226,7 +224,6 @@
     function askMark(o, status) {
       pending = o; pendingStatus = status;
       $('#ship-title').textContent = 'Mark as ' + LABEL[status].toLowerCase();
-      $('#ship-what').textContent = status === 'shipped' ? 'that the order is on its way' : 'that the order has been delivered';
       $('#ship-to').textContent = o.customer?.email || 'the customer';
       $('#ship-fields').classList.toggle('hidden', status !== 'shipped');
       $('#courier').value = o.shipping?.courier || ''; $('#tracking').value = o.shipping?.tracking || '';
@@ -277,7 +274,7 @@
         mk('order_SAMPLE0001', 0.2, 'Sample Customer A', 'sample.a@example.com', '9800000001', 'House 1, Sample Street\nJaipur, Rajasthan 302001', [{ name: 'Pachranga Beanie', qty: 1, unitPriceINR: 1050 }], 90, 'captured'),
         mk('order_SAMPLE0002', 1.4, 'Sample Customer B', 'sample.b@example.com', '9800000002', 'Flat 2, Example Apartments\nAjmer, Rajasthan 305001', [{ name: 'Peacock Embroidered Bookmark', qty: 2, unitPriceINR: 200 }, { name: 'Proud Mayoite Keychain', qty: 1, unitPriceINR: 300 }], 70, 'captured'),
         mk('order_SAMPLE0003', 4, 'Sample Customer C', 'sample.c@example.com', '9800000003', '3 Placeholder Road\nNew Delhi 110001', [{ name: 'Mayo Hand-Crossstitched T-Shirt (Size M)', qty: 1, unitPriceINR: 800 }], 70, 'shipped', { statusDates: { paid: d(4), shipped: d(2) }, shipping: { courier: 'India Post', tracking: 'SAMPLE123IN' }, emails: { shipped: { sentAt: d(2) } } }),
-        mk('order_SAMPLE0004', 12, 'Sample Customer D', 'sample.d@example.com', '9800000004', '4 Test Lane\nBengaluru, Karnataka 560001', [{ name: 'Pachranga Crochet Muffler', qty: 1, unitPriceINR: 1500 }, { name: 'Mayo Heritage Diary', qty: 1, unitPriceINR: 650 }], 90, 'delivered', { statusDates: { paid: d(12), shipped: d(10), delivered: d(6) }, shipping: { courier: 'Delhivery' }, emails: { shipped: { sentAt: d(10) }, delivered: { sentAt: d(6) } } }),
+        mk('order_SAMPLE0004', 12, 'Sample Customer D', 'sample.d@example.com', '9800000004', '4 Test Lane\nBengaluru, Karnataka 560001', [{ name: 'Pachranga Crochet Muffler', qty: 1, unitPriceINR: 1500 }, { name: 'Mayo Heritage Diary', qty: 1, unitPriceINR: 650 }], 90, 'shipped', { statusDates: { paid: d(12), shipped: d(10) }, shipping: { courier: 'Delhivery' }, emails: { shipped: { sentAt: d(10) } } }),
       ];
       api = async (action, body) => {
         await new Promise(r => setTimeout(r, 400));
