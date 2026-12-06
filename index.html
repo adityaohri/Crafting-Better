@@ -155,14 +155,14 @@
         </div>
       </div>
 
-      <div class="mt-10 grid grid-cols-3 gap-2 sm:gap-3 md:mt-14 md:h-[420px] xl:h-[500px] md:grid-cols-12 md:grid-rows-2 md:gap-4">
-        <div class="hero-photo aspect-[4/5] md:col-span-7 md:row-span-2 md:aspect-auto">
+      <div class="mt-10 grid grid-cols-2 gap-2 sm:gap-3 md:mt-14 md:h-[420px] xl:h-[500px] md:grid-cols-12 md:grid-rows-2 md:gap-4">
+        <div class="hero-photo col-span-2 aspect-[16/9] md:col-span-7 md:row-span-2 md:aspect-auto">
           <img src="https://lh3.googleusercontent.com/d/1kcRA9117tw-vhp_ekMmiNXuh3z-ullbR" alt="Women crafting handmade goods at a Crafting Better workshop" />
         </div>
-        <div class="hero-photo aspect-[4/5] md:col-span-5 md:aspect-auto">
+        <div class="hero-photo aspect-[4/3] md:col-span-5 md:aspect-auto">
           <img src="https://lh3.googleusercontent.com/d/1w-0CcFDL9_QZOcT2lfn1NILWi2X_yWWc" alt="Crafting Better products on display" />
         </div>
-        <div class="hero-photo aspect-[4/5] md:col-span-5 md:aspect-auto">
+        <div class="hero-photo aspect-[4/3] md:col-span-5 md:aspect-auto">
           <img src="https://lh3.googleusercontent.com/d/1iwpg6u4FZy6wHOFQ6EY3EkhhzLLbWXyg" alt="Handmade Crafting Better products" />
         </div>
       </div>
@@ -357,16 +357,33 @@
       </script>
     </section>
 
-    <section id="our-impact" class="container mx-auto px-4 py-12">
-      <div class="bg-white rounded-2xl p-8 shadow text-center">
-        <h3 class="text-3xl font-helvetica mb-8">Our Impact</h3>
-        <div class="flex flex-col md:flex-row justify-center items-center gap-8 md:gap-16">
-          <div class="counter"><div class="text-5xl font-semibold font-helvetica text-black" data-target="25">0</div><p class="text-black font-helvetica mt-2">Individual Empowered</p></div>
-          <div class="counter"><div class="text-5xl font-semibold font-helvetica text-black" data-target="1150">0</div><p class="text-black font-helvetica mt-2">Products Sold</p></div>
-          <div class="counter"><div class="text-5xl font-semibold font-helvetica text-black" data-target="457113" id="value-generated-counter">0</div><p class="text-black font-helvetica mt-2">Value Generated</p></div>
-        </div>
-        <p class="text-sm text-gray-600 mt-6">We have started selling a month back and still have a long way to go...</p>
+    <section id="our-impact" class="border-t border-line">
+      <div class="mx-auto max-w-[1440px] px-5 py-20 md:px-8 md:py-28">
+        <h2 class="font-serif text-[36px] font-normal leading-[1.1] tracking-[-0.015em] text-ink md:text-[46px]">Our impact</h2>
+        <p class="mt-8 max-w-4xl font-serif text-[28px] font-normal leading-[1.3] tracking-[-0.01em] text-ink md:mt-10 md:text-[40px]">
+          So far we have empowered <span class="ic-num text-golddeep" data-count="30" data-prefix="">30</span> individuals, sold over <span class="ic-num text-golddeep" data-count="2000" data-prefix="">2,000</span> handmade products and generated around <span class="ic-num text-golddeep" data-count="850000" data-prefix="&#8377;">&#8377;8,50,000</span> in value.
+        </p>
       </div>
+      <script>
+      (function () {
+        const els = document.querySelectorAll('#our-impact .ic-num');
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function run(el) {
+          const target = +el.dataset.count, prefix = el.dataset.prefix || '', t0 = performance.now(), D = 1600;
+          function step(now) {
+            const f = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - f, 3);
+            el.innerHTML = prefix + Math.round(target * e).toLocaleString('en-IN');
+            if (f < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        }
+        if (reduce || !('IntersectionObserver' in window)) return;
+        const io = new IntersectionObserver((entries) => entries.forEach(en => {
+          if (en.isIntersecting) { run(en.target); io.unobserve(en.target); }
+        }), { threshold: 0.6 });
+        els.forEach(el => { el.innerHTML = (el.dataset.prefix || '') + '0'; io.observe(el); });
+      })();
+      </script>
     </section>
 
     <section id="our-partners" class="container mx-auto px-4 py-12">
