@@ -51,9 +51,6 @@
     .btn-primary:hover { background:#000; transform: translateY(-1px); }
     .btn-link { display:inline-flex; align-items:center; gap:.4rem; color:#1C1917; font-weight:500; font-size:15px; text-decoration: underline; text-decoration-color:#D4AF37; text-decoration-thickness: 2px; text-underline-offset: 6px; }
     .btn-link:hover { text-decoration-color:#1C1917; }
-    .hero-photo { border-radius: 14px; overflow:hidden; background:#F2EFE6; }
-    .hero-photo img { width:100%; height:100%; object-fit:cover; transition: transform .6s ease; }
-    .hero-photo:hover img { transform: scale(1.03); }
     .font-helvetica { font-family: 'Helvetica', sans-serif; }
     .product-card { transition: transform .3s, box-shadow .3s; }
     .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,.1); }
@@ -246,17 +243,52 @@
         </div>
       </div>
 
-      <div class="mt-10 grid grid-cols-2 gap-2 sm:gap-3 md:mt-14 md:h-[420px] xl:h-[500px] md:grid-cols-12 md:grid-rows-2 md:gap-4">
-        <div class="hero-photo col-span-2 aspect-[16/9] md:col-span-7 md:row-span-2 md:aspect-auto">
-          <img src="https://lh3.googleusercontent.com/d/1kcRA9117tw-vhp_ekMmiNXuh3z-ullbR" alt="Women crafting handmade goods at a Crafting Better workshop" />
-        </div>
-        <div class="hero-photo aspect-[4/3] md:col-span-5 md:aspect-auto">
-          <img src="https://lh3.googleusercontent.com/d/1w-0CcFDL9_QZOcT2lfn1NILWi2X_yWWc" alt="Crafting Better products on display" />
-        </div>
-        <div class="hero-photo aspect-[4/3] md:col-span-5 md:aspect-auto">
-          <img src="https://lh3.googleusercontent.com/d/1iwpg6u4FZy6wHOFQ6EY3EkhhzLLbWXyg" alt="Handmade Crafting Better products" />
+      <div id="hero-reel" class="hero-reel mt-10 md:mt-14" role="region" aria-label="Photos from our workshops and exhibitions">
+        <div class="hero-track">
+          <figure class="hero-item" style="aspect-ratio:1800/1013"><img src="/images/hero/workshop-outdoor.jpg" alt="A cross-stitch workshop" fetchpriority="high" decoding="async" /></figure>
+          <figure class="hero-item" style="aspect-ratio:960/1280"><img src="https://lh3.googleusercontent.com/d/1kcRA9117tw-vhp_ekMmiNXuh3z-ullbR" alt="A Crafting Better workshop" loading="lazy" decoding="async" /></figure>
+          <figure class="hero-item" style="aspect-ratio:3/4"><img src="/images/hero/stall-evening.jpg" alt="Visitors block printing at a Crafting Better stall in the evening" loading="lazy" decoding="async" /></figure>
+          <figure class="hero-item" style="aspect-ratio:1280/960"><img src="https://lh3.googleusercontent.com/d/1iwpg6u4FZy6wHOFQ6EY3EkhhzLLbWXyg" alt="Workshop participants with the pieces they made" loading="lazy" decoding="async" /></figure>
+          <figure class="hero-item" style="aspect-ratio:3/4"><img src="/images/hero/stall-blocks.jpg" alt="Visitors choosing printing blocks at a Crafting Better stall" loading="lazy" decoding="async" /></figure>
+          <figure class="hero-item" style="aspect-ratio:960/1280"><img src="https://lh3.googleusercontent.com/d/1w-0CcFDL9_QZOcT2lfn1NILWi2X_yWWc" alt="A Crafting Better workshop" loading="lazy" decoding="async" /></figure>
+          <figure class="hero-item" style="aspect-ratio:1800/1013"><img src="/images/hero/stall-crowd.jpg" alt="Visitors at a Crafting Better stall" loading="lazy" decoding="async" /></figure>
+          <figure class="hero-item" style="aspect-ratio:3/4"><img src="/images/hero/stall-printing-tote.jpg" alt="Printing a tote bag at a Crafting Better stall" loading="lazy" decoding="async" /></figure>
+          <figure class="hero-item" style="aspect-ratio:1200/1600"><img src="/images/hero/stall-block-print.jpg" alt="Block printing at a Crafting Better stall" loading="lazy" decoding="async" /></figure>
+          <figure class="hero-item" style="aspect-ratio:3/4"><img src="/images/hero/stall-stamping.jpg" alt="Visitors stamping designs at a Crafting Better stall" loading="lazy" decoding="async" /></figure>
+          <figure class="hero-item" style="aspect-ratio:3/4"><img src="/images/hero/stall-friends.jpg" alt="Friends block printing together at a Crafting Better stall" loading="lazy" decoding="async" /></figure>
+          <figure class="hero-item" aria-hidden="true" style="aspect-ratio:1800/1013"><img src="/images/hero/workshop-outdoor.jpg" alt="" loading="lazy" decoding="async" /></figure>
+          <figure class="hero-item" aria-hidden="true" style="aspect-ratio:960/1280"><img src="https://lh3.googleusercontent.com/d/1kcRA9117tw-vhp_ekMmiNXuh3z-ullbR" alt="" loading="lazy" decoding="async" /></figure>
+          <figure class="hero-item" aria-hidden="true" style="aspect-ratio:3/4"><img src="/images/hero/stall-evening.jpg" alt="" loading="lazy" decoding="async" /></figure>
+          <figure class="hero-item" aria-hidden="true" style="aspect-ratio:1280/960"><img src="https://lh3.googleusercontent.com/d/1iwpg6u4FZy6wHOFQ6EY3EkhhzLLbWXyg" alt="" loading="lazy" decoding="async" /></figure>
+          <figure class="hero-item" aria-hidden="true" style="aspect-ratio:3/4"><img src="/images/hero/stall-blocks.jpg" alt="" loading="lazy" decoding="async" /></figure>
+          <figure class="hero-item" aria-hidden="true" style="aspect-ratio:960/1280"><img src="https://lh3.googleusercontent.com/d/1w-0CcFDL9_QZOcT2lfn1NILWi2X_yWWc" alt="" loading="lazy" decoding="async" /></figure>
+          <figure class="hero-item" aria-hidden="true" style="aspect-ratio:1800/1013"><img src="/images/hero/stall-crowd.jpg" alt="" loading="lazy" decoding="async" /></figure>
+          <figure class="hero-item" aria-hidden="true" style="aspect-ratio:3/4"><img src="/images/hero/stall-printing-tote.jpg" alt="" loading="lazy" decoding="async" /></figure>
+          <figure class="hero-item" aria-hidden="true" style="aspect-ratio:1200/1600"><img src="/images/hero/stall-block-print.jpg" alt="" loading="lazy" decoding="async" /></figure>
+          <figure class="hero-item" aria-hidden="true" style="aspect-ratio:3/4"><img src="/images/hero/stall-stamping.jpg" alt="" loading="lazy" decoding="async" /></figure>
+          <figure class="hero-item" aria-hidden="true" style="aspect-ratio:3/4"><img src="/images/hero/stall-friends.jpg" alt="" loading="lazy" decoding="async" /></figure>
         </div>
       </div>
+      <style>
+        .hero-reel { position: relative; overflow: hidden; border-radius: 16px; }
+        /* Two copies of the photos side by side; sliding left by exactly one copy loops without a jump. */
+        .hero-track { display: flex; width: max-content; height: 240px; animation: hero-reel 70s linear infinite; will-change: transform; }
+        @media (min-width: 768px) { .hero-track { height: 340px; } }
+        @media (min-width: 1280px) { .hero-track { height: 380px; } }
+        @keyframes hero-reel { to { transform: translateX(-50%); } }
+        .hero-item { flex: none; height: 100%; margin: 0 12px 0 0; border-radius: 16px; overflow: hidden; background: #E7E3D8; }
+        @media (min-width: 768px) { .hero-item { margin-right: 16px; } }
+        .hero-item img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        @media (prefers-reduced-motion: reduce) { .hero-track { animation: none; } }
+      </style>
+      <script>
+      (function () {
+        // Keep the same gentle speed on every screen size: about 45 pixels a second.
+        var track = document.querySelector('#hero-reel .hero-track');
+        function speed() { var half = track.scrollWidth / 2; if (half > 0) track.style.animationDuration = (half / 45) + 's'; }
+        speed(); addEventListener('resize', speed);
+      })();
+      </script>
       </div>
     </section>
 
