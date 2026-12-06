@@ -22,10 +22,8 @@
     .pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 9999px; padding: 4px 10px; font-size: 13px; font-weight: 500; white-space: nowrap; }
     .pill::before { content: ''; height: 7px; width: 7px; border-radius: 9999px; background: currentColor; }
     .st-paid { background: #FBF3D9; color: #8A6A10; }
-    .st-packed { background: #E8EEF7; color: #2F5487; }
     .st-shipped { background: #E5F2EA; color: #2E6B45; }
     .st-delivered { background: #EFEDE8; color: #57524C; }
-    .st-cancelled { background: #F7E7E4; color: #9A3B2C; }
     .row { cursor: pointer; transition: background .12s; }
     .row:hover { background: #F7F5EF; }
     .row[aria-current="true"] { background: #F2EFE6; }
@@ -104,8 +102,8 @@
     <div id="ship" class="fixed inset-0 z-[60] hidden items-center justify-center bg-ink/50 p-4" role="dialog" aria-modal="true" aria-labelledby="ship-title">
       <form id="ship-form" class="w-full max-w-md rounded-3xl bg-paper p-7">
         <h2 id="ship-title" class="font-serif text-[28px] leading-tight">Mark as shipped</h2>
-        <p class="mt-2 text-[15px] text-muted">We will email <strong id="ship-to" class="font-medium text-ink"></strong> that the order is on its way.</p>
-        <div class="mt-6 space-y-4">
+        <p class="mt-2 text-[15px] text-muted">We will email <strong id="ship-to" class="font-medium text-ink"></strong> <span id="ship-what">that the order is on its way</span>.</p>
+        <div id="ship-fields" class="mt-6 space-y-4">
           <div class="field"><label for="courier">Courier <span class="text-muted">(optional)</span></label><input id="courier" list="couriers" placeholder="For example India Post or Delhivery" /><datalist id="couriers"><option>India Post</option><option>Delhivery</option><option>DTDC</option><option>Blue Dart</option><option>Shiprocket</option></datalist></div>
           <div class="field"><label for="tracking">Tracking number <span class="text-muted">(optional)</span></label><input id="tracking" autocomplete="off" /></div>
         </div>
@@ -121,13 +119,8 @@
     // Filled in once the Firebase web app is registered (see the deploy notes).
     const FIREBASE_CONFIG = null;
     const API = 'https://us-central1-crafting-better.cloudfunctions.net/adminOrders';
-    const STATUSES = [
-      ['paid', 'Paid', 'Payment received, not packed yet'],
-      ['packed', 'Packed', 'Packed and ready to send'],
-      ['shipped', 'Shipped', 'Sent; the customer has been emailed'],
-      ['delivered', 'Delivered', 'Reached the customer'],
-      ['cancelled', 'Cancelled', 'Refunded or not going ahead'],
-    ];
+    const STATUSES = [['paid', 'Paid'], ['shipped', 'Shipped'], ['delivered', 'Delivered']];
+    const RANK = { paid: 0, shipped: 1, delivered: 2 };
     const LABEL = Object.fromEntries(STATUSES.map(s => [s[0], s[1]]));
     const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
     const DEMO = isLocal && new URLSearchParams(location.search).has('demo');
@@ -138,10 +131,11 @@
     const day = iso => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
     const time = iso => new Date(iso).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' });
     const norm = s => (s === 'captured' || !s) ? 'paid' : s;
+    const sentAt = (o, k) => o.emails?.[k]?.sentAt;
     const pill = s => `<span class="pill st-${s}">${LABEL[s] || s}</span>`;
     const itemsText = o => (o.items || []).map(i => `${i.name}${(i.qty || 1) > 1 ? ' × ' + i.qty : ''}`).join(', ');
 
-    let denied = '', orders = [], filter = 'todo', query = '', openId = null, api = null;
+    let denied = '', orders = [], filter = 'paid', query = '', openId = null, api = null;
 
     function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.remove('opacity-0', 'translate-y-4'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.add('opacity-0', 'translate-y-4'), 2600); }
 
@@ -149,15 +143,15 @@
     function draw() {
       const all = orders.map(o => ({ ...o, status: norm(o.status) }));
       const month = new Date().toISOString().slice(0, 7);
-      const toDo = all.filter(o => o.status === 'paid' || o.status === 'packed');
+      const toDo = all.filter(o => o.status === 'paid');
       const stat = (label, value, note) => `<div class="rounded-2xl bg-cream p-5"><p class="text-[13px] text-muted">${label}</p><p class="mt-1 font-serif text-[34px] leading-none">${value}</p>${note ? `<p class="mt-2 text-[13px] text-muted">${note}</p>` : ''}</div>`;
       $('#stats').innerHTML =
-        stat('To send', toDo.length, toDo.length ? 'Paid or packed, not shipped' : 'All caught up') +
+        stat('To send', toDo.length, toDo.length ? 'Paid, not shipped yet' : 'All caught up') +
         stat('Shipped, on the way', all.filter(o => o.status === 'shipped').length) +
-        stat('Sales this month', inr(all.filter(o => o.status !== 'cancelled' && (o.createdAt || '').slice(0, 7) === month).reduce((s, o) => s + (o.amounts?.totalINR || 0), 0))) +
+        stat('Sales this month', inr(all.filter(o => (o.createdAt || '').slice(0, 7) === month).reduce((s, o) => s + (o.amounts?.totalINR || 0), 0))) +
         stat('All orders', all.length);
 
-      const groups = [['todo', 'To send', o => o.status === 'paid' || o.status === 'packed'], ['all', 'All', () => true]].concat(STATUSES.map(([k, l]) => [k, l, o => o.status === k]));
+      const groups = STATUSES.map(([k, l]) => [k, l, o => o.status === k]).concat([['all', 'All', () => true]]);
       $('#chips').innerHTML = groups.map(([k, l, f]) => `<button type="button" role="tab" class="chip" data-f="${k}" aria-selected="${k === filter}">${l}<span>${all.filter(f).length}</span></button>`).join('');
       const test = groups.find(g => g[0] === filter)[2];
       const q = query.toLowerCase();
@@ -180,7 +174,7 @@
     function drawPanel() {
       const o = orders.find(x => x.id === openId); if (!o) return closePanel();
       const s = norm(o.status), c = o.customer || {}, a = o.amounts || {};
-      const idx = STATUSES.findIndex(x => x[0] === s);
+      const idx = RANK[s] ?? 0;
       const when = k => (o.statusDates || {})[k] || (k === 'paid' ? o.createdAt : null);
       const phone = String(c.phone || '').replace(/\D/g, '').replace(/^(?=\d{10}$)/, '91');
       $('#panel').innerHTML = `
@@ -190,10 +184,13 @@
         </div>
         <div class="flex-1 space-y-8 overflow-y-auto px-6 py-6">
           <section>
-            <div class="field"><label for="status">Status</label>
-              <select id="status">${STATUSES.map(([k, l]) => `<option value="${k}" ${k === s ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
-            <ol class="steps mt-5 space-y-3.5 text-[14px]">${STATUSES.slice(0, 4).map(([k, l], i) => `<li class="${i <= idx && s !== 'cancelled' ? 'done' : ''}"><span class="${i <= idx ? 'text-ink' : 'text-muted'}">${l}</span>${when(k) ? `<span class="text-muted"> · ${day(when(k))}</span>` : ''}${k === 'shipped' && o.shipping?.emailSentAt ? `<span class="block text-[13px] text-golddeep">Email sent to the customer${o.shipping.courier ? ' · ' + esc(o.shipping.courier) : ''}${o.shipping.tracking ? ' · ' + esc(o.shipping.tracking) : ''}</span>` : ''}</li>`).join('')}</ol>
-            ${s === 'shipped' && !o.shipping?.emailSentAt ? `<button type="button" data-resend class="btn btn-ink mt-5 h-10 px-4 text-[14px]">Send shipped email</button>` : ''}
+            <div class="flex items-center justify-between gap-3"><h3 class="text-[12px] uppercase tracking-[.12em] text-muted">Status</h3>${pill(s)}</div>
+            <ol class="steps mt-5 space-y-3.5 text-[14px]">${STATUSES.map(([k, l], i) => `<li class="${i <= idx ? 'done' : ''}"><span class="${i <= idx ? 'text-ink' : 'text-muted'}">${l}</span>${i <= idx && when(k) ? `<span class="text-muted"> · ${day(when(k))}</span>` : ''}${k === 'shipped' && i <= idx && (o.shipping?.courier || o.shipping?.tracking) ? `<span class="block text-[13px] text-muted">${esc([o.shipping.courier, o.shipping.tracking].filter(Boolean).join(' · '))}</span>` : ''}${sentAt(o, k) ? `<span class="block text-[13px] text-golddeep">Email sent to the customer</span>` : ''}</li>`).join('')}</ol>
+            <div class="mt-6 flex flex-wrap gap-2">
+              ${s === 'paid' ? `<button type="button" data-mark="shipped" class="btn btn-ink">Mark as shipped</button>` : ''}
+              ${s !== 'delivered' ? `<button type="button" data-mark="delivered" class="btn ${s === 'paid' ? 'btn-line' : 'btn-ink'}">Mark as delivered</button>` : ''}
+              ${s !== 'paid' && !sentAt(o, s) ? `<button type="button" data-mark="${s}" class="btn btn-line">Send ${LABEL[s].toLowerCase()} email again</button>` : ''}
+            </div>
           </section>
           <section>
             <h3 class="text-[12px] uppercase tracking-[.12em] text-muted">Items</h3>
@@ -223,34 +220,34 @@
       try { r = await api('update', { orderId: o.id, status, ...extra }); }
       catch (err) { if (err.order) { orders[orders.findIndex(x => x.id === o.id)] = err.order; draw(); } throw err; }
       const i = orders.findIndex(x => x.id === o.id); orders[i] = r.order; draw();
-      toast(status === 'shipped' && r.emailSent ? `Marked as shipped. Email sent to ${o.customer?.email}.` : `Marked as ${LABEL[status].toLowerCase()}.`);
+      toast(r.emailSent ? `Marked as ${LABEL[status].toLowerCase()}. Email sent to ${o.customer?.email}.` : `Marked as ${LABEL[status].toLowerCase()}.`);
     }
-    let pending = null;
-    function askShip(o) {
-      pending = o; $('#ship-to').textContent = o.customer?.email || 'the customer';
+    let pending = null, pendingStatus = null;
+    function askMark(o, status) {
+      pending = o; pendingStatus = status;
+      $('#ship-title').textContent = 'Mark as ' + LABEL[status].toLowerCase();
+      $('#ship-what').textContent = status === 'shipped' ? 'that the order is on its way' : 'that the order has been delivered';
+      $('#ship-to').textContent = o.customer?.email || 'the customer';
+      $('#ship-fields').classList.toggle('hidden', status !== 'shipped');
       $('#courier').value = o.shipping?.courier || ''; $('#tracking').value = o.shipping?.tracking || '';
-      $('#ship').classList.remove('hidden'); $('#ship').classList.add('flex'); setTimeout(() => $('#courier').focus(), 50);
+      $('#ship').classList.remove('hidden'); $('#ship').classList.add('flex');
+      setTimeout(() => (status === 'shipped' ? $('#courier') : $('#ship-go')).focus(), 50);
     }
     function closeShip() { $('#ship').classList.add('hidden'); $('#ship').classList.remove('flex'); if (openId) drawPanel(); pending = null; }
     $('#ship-cancel').onclick = closeShip;
     $('#ship-form').onsubmit = async e => {
       e.preventDefault(); const b = $('#ship-go'); b.disabled = true; b.innerHTML = '<span class="spinner"></span> Sending';
-      try { await setStatus(pending, 'shipped', { courier: $('#courier').value.trim(), tracking: $('#tracking').value.trim() }); closeShip(); }
-      catch (err) { toast(err.message); }
+      const extra = pendingStatus === 'shipped' ? { courier: $('#courier').value.trim(), tracking: $('#tracking').value.trim() } : {};
+      try { await setStatus(pending, pendingStatus, extra); closeShip(); }
+      catch (err) { toast(err.message); closeShip(); }
       finally { b.disabled = false; b.textContent = 'Send email'; }
     };
 
-    document.addEventListener('change', async e => {
-      if (e.target.id !== 'status') return;
-      const o = orders.find(x => x.id === openId), v = e.target.value;
-      if (v === 'shipped' && !o.shipping?.emailSentAt) return askShip(o);
-      try { await setStatus(o, v); } catch (err) { toast(err.message); drawPanel(); }
-    });
     document.addEventListener('click', e => {
       const r = e.target.closest('[data-id]'); if (r) return openPanel(r.dataset.id);
       if (e.target.closest('[data-close]') || e.target.id === 'shade') return closePanel();
       const f = e.target.closest('[data-f]'); if (f) { filter = f.dataset.f; draw(); }
-      if (e.target.closest('[data-resend]')) return askShip(orders.find(x => x.id === openId));
+      const mk = e.target.closest('[data-mark]'); if (mk) return askMark(orders.find(x => x.id === openId), mk.dataset.mark);
       if (e.target.closest('[data-copy]')) { const c = orders.find(x => x.id === openId).customer || {}; navigator.clipboard.writeText(`${c.name}\n${c.address}\n${c.phone || ''}`.trim()).then(() => toast('Address copied')); }
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#ship').classList.contains('hidden')) closeShip(); else if (openId) closePanel(); } });
@@ -278,18 +275,18 @@
       };
       orders = [
         mk('order_SAMPLE0001', 0.2, 'Sample Customer A', 'sample.a@example.com', '9800000001', 'House 1, Sample Street\nJaipur, Rajasthan 302001', [{ name: 'Pachranga Beanie', qty: 1, unitPriceINR: 1050 }], 90, 'captured'),
-        mk('order_SAMPLE0002', 1.4, 'Sample Customer B', 'sample.b@example.com', '9800000002', 'Flat 2, Example Apartments\nAjmer, Rajasthan 305001', [{ name: 'Peacock Embroidered Bookmark', qty: 2, unitPriceINR: 200 }, { name: 'Proud Mayoite Keychain', qty: 1, unitPriceINR: 300 }], 70, 'packed', { statusDates: { paid: d(1.4), packed: d(0.5) } }),
-        mk('order_SAMPLE0003', 4, 'Sample Customer C', 'sample.c@example.com', '9800000003', '3 Placeholder Road\nNew Delhi 110001', [{ name: 'Mayo Hand-Crossstitched T-Shirt (Size M)', qty: 1, unitPriceINR: 800 }], 70, 'shipped', { statusDates: { paid: d(4), packed: d(3), shipped: d(2) }, shipping: { courier: 'India Post', tracking: 'SAMPLE123IN', emailSentAt: d(2) } }),
-        mk('order_SAMPLE0004', 12, 'Sample Customer D', 'sample.d@example.com', '9800000004', '4 Test Lane\nBengaluru, Karnataka 560001', [{ name: 'Pachranga Crochet Muffler', qty: 1, unitPriceINR: 1500 }, { name: 'Mayo Heritage Diary', qty: 1, unitPriceINR: 650 }], 90, 'delivered', { statusDates: { paid: d(12), packed: d(11), shipped: d(10), delivered: d(6) }, shipping: { courier: 'Delhivery', emailSentAt: d(10) } }),
-        mk('order_SAMPLE0005', 20, 'Sample Customer E', 'sample.e@example.com', '9800000005', '5 Example Nagar\nMumbai 400001', [{ name: 'Clocktower Embroidered Notebook', qty: 1, unitPriceINR: 500 }], 70, 'cancelled', { statusDates: { paid: d(20), cancelled: d(19) } }),
+        mk('order_SAMPLE0002', 1.4, 'Sample Customer B', 'sample.b@example.com', '9800000002', 'Flat 2, Example Apartments\nAjmer, Rajasthan 305001', [{ name: 'Peacock Embroidered Bookmark', qty: 2, unitPriceINR: 200 }, { name: 'Proud Mayoite Keychain', qty: 1, unitPriceINR: 300 }], 70, 'captured'),
+        mk('order_SAMPLE0003', 4, 'Sample Customer C', 'sample.c@example.com', '9800000003', '3 Placeholder Road\nNew Delhi 110001', [{ name: 'Mayo Hand-Crossstitched T-Shirt (Size M)', qty: 1, unitPriceINR: 800 }], 70, 'shipped', { statusDates: { paid: d(4), shipped: d(2) }, shipping: { courier: 'India Post', tracking: 'SAMPLE123IN' }, emails: { shipped: { sentAt: d(2) } } }),
+        mk('order_SAMPLE0004', 12, 'Sample Customer D', 'sample.d@example.com', '9800000004', '4 Test Lane\nBengaluru, Karnataka 560001', [{ name: 'Pachranga Crochet Muffler', qty: 1, unitPriceINR: 1500 }, { name: 'Mayo Heritage Diary', qty: 1, unitPriceINR: 650 }], 90, 'delivered', { statusDates: { paid: d(12), shipped: d(10), delivered: d(6) }, shipping: { courier: 'Delhivery' }, emails: { shipped: { sentAt: d(10) }, delivered: { sentAt: d(6) } } }),
       ];
       api = async (action, body) => {
         await new Promise(r => setTimeout(r, 400));
         if (action === 'list') return { orders };
         const o = orders.find(x => x.id === body.orderId), now = new Date().toISOString();
-        const n = { ...o, status: body.status, statusDates: { ...o.statusDates, [body.status]: now } };
-        let emailSent = false;
-        if (body.status === 'shipped' && !o.shipping?.emailSentAt) { n.shipping = { courier: body.courier, tracking: body.tracking, emailSentAt: now }; emailSent = true; }
+        const n = { ...o, status: body.status, statusDates: { ...o.statusDates, [body.status]: now }, emails: { ...o.emails } };
+        if (body.status === 'shipped') n.shipping = { courier: body.courier, tracking: body.tracking };
+        const emailSent = !o.emails?.[body.status]?.sentAt;
+        if (emailSent) n.emails[body.status] = { sentAt: now };
         return { order: n, emailSent };
       };
       showApp('sample.admin@example.com');
