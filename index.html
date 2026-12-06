@@ -140,7 +140,7 @@
     <section id="top" class="mx-auto max-w-6xl px-5 pb-16 pt-12 md:px-8 md:pb-24 md:pt-20">
       <div class="grid items-end gap-10 md:grid-cols-12 md:gap-12">
         <div class="md:col-span-7">
-          <h1 class="font-serif text-[34px] font-normal leading-[1.12] tracking-[-0.015em] text-ink md:text-[52px]">
+          <h1 class="font-serif text-[30px] font-normal leading-[1.15] tracking-[-0.01em] text-ink md:text-[44px]">
             Promoting mental <span class="whitespace-nowrap">well-being</span> through art while empowering rural communities.
           </h1>
         </div>
@@ -168,15 +168,96 @@
       </div>
     </section>
 
-    <section id="about" class="container mx-auto px-4 py-12">
-      <div class="bg-white rounded-2xl p-8 shadow text-center">
-        <h3 class="text-2xl font-helvetica mb-4">Our Story</h3>
-        <div class="text-gray-700 space-y-4 text-left max-w-3xl mx-auto">
-          <p>Crafting Better is a social initiative by Kripa and Aditya Ohri, students of Mayo, that uses art as a medium to promote mental health and self-expression. Inspired by their mother’s love for art, Kripa combined her passion for psychology with creativity, while Aditya supported her in shaping the platform into a space for empowerment and change.</p>
-          <p>To strengthen her expertise and bring more value to the initiative, Kripa attended specialized programs at Ashoka University, IIT Delhi, IIT Bombay, and NID Ahmedabad, where she gained deeper insights into the connection between art and mental health. These learnings became the foundation of Crafting Better’s approach, blending creativity with psychological awareness.</p>
-          <p>Building on this vision, Crafting Better conducts creative workshops and develops handcrafted products that nurture creativity and empower individuals, especially rural girls, by fostering confidence, independence, and self-expression. As Mayo celebrates 150 years, the initiative proudly presents its first exhibition, showcasing how art and psychology unite to create meaningful change.</p>
+    <section id="about" class="border-t border-line">
+      <style>
+        .sp { flex: 1 1 0; min-width: 0; transition: flex-grow .6s cubic-bezier(.2,.7,.2,1), height .6s cubic-bezier(.2,.7,.2,1); }
+        .sp.is-open { flex-grow: 4; }
+        .sp .sp-body { opacity: 0; transform: translateY(12px); transition: opacity .35s ease, transform .35s ease; pointer-events: none; }
+        .sp.is-open .sp-body { opacity: 1; transform: none; transition-delay: .25s; }
+        .sp.is-open .sp-label { opacity: 0; }
+        .sp .sp-label { transition: opacity .3s ease; }
+        @media (min-width: 768px) {
+          .sp:not(.is-open) .sp-label { writing-mode: vertical-rl; transform: rotate(180deg); top: auto; bottom: 1.25rem; }
+        }
+        @media (max-width: 767px) {
+          .sp { flex: none; height: 72px; }
+          .sp.is-open { height: 460px; }
+        }
+      </style>
+      <div class="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
+        <div class="max-w-2xl">
+          <h2 class="font-serif text-[36px] font-normal leading-[1.1] tracking-[-0.015em] text-ink md:text-[46px]">Our story</h2>
+          <p class="mt-4 text-[17px] leading-relaxed text-muted">How a love for art became a way to support mental health and empower rural girls.</p>
+        </div>
+        <div id="sp-wrap" class="mt-12 flex flex-col gap-3 md:h-[520px] md:flex-row">
+          <button type="button" class="sp relative overflow-hidden rounded-2xl bg-ink text-left is-open" data-i="0" aria-expanded="true">
+            <img src="/images/story-idea.jpg" alt="Crafting Better products on display" class="absolute inset-0 h-full w-full object-cover" style="object-position:center" />
+            <span class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/25"></span>
+            <span class="sp-label absolute left-5 top-5 flex items-center gap-3 text-white">
+              <span class="text-[12px] text-white/70">01</span>
+              <span class="font-serif text-[20px]">The idea</span>
+            </span>
+            <span class="sp-body absolute inset-x-0 bottom-0 block p-6 md:p-8">
+              <p class="text-[13px] font-medium text-gold">December 2024</p>
+              <span class="mt-1 block font-serif text-[30px] leading-tight text-white">The idea</span>
+              <span class="mt-3 block max-w-md text-[15px] leading-relaxed text-white/85">Kripa and Aditya Ohri, students of Mayo, started Crafting Better to use art as a way to support mental health and self-expression. It was inspired by their mother&rsquo;s love for art. Kripa brought together her passion for psychology and creativity. Aditya helped shape it into a space for empowerment and change.</span>
+              
+            </span>
+          </button>
+          <button type="button" class="sp relative overflow-hidden rounded-2xl bg-ink text-left " data-i="1" aria-expanded="false">
+            <img src="/images/story-learning.jpg" alt="Women crafting at a Crafting Better workshop" class="absolute inset-0 h-full w-full object-cover" style="object-position:center" />
+            <span class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/25"></span>
+            <span class="sp-label absolute left-5 top-5 flex items-center gap-3 text-white">
+              <span class="text-[12px] text-white/70">02</span>
+              <span class="font-serif text-[20px]">Learning</span>
+            </span>
+            <span class="sp-body absolute inset-x-0 bottom-0 block p-6 md:p-8">
+              
+              <span class="mt-1 block font-serif text-[30px] leading-tight text-white">Learning</span>
+              <span class="mt-3 block max-w-md text-[15px] leading-relaxed text-white/85">To build her expertise, Kripa attended specialised programmes on the link between art and mental health. What she learned became the base of how Crafting Better works: creativity with psychological awareness.</span>
+              <div class="mt-4 flex flex-wrap gap-2"><span class="rounded-full border border-white/40 text-white px-3 py-1 text-[13px]">Ashoka University</span><span class="rounded-full border border-white/40 text-white px-3 py-1 text-[13px]">IIT Delhi</span><span class="rounded-full border border-white/40 text-white px-3 py-1 text-[13px]">IIT Bombay</span><span class="rounded-full border border-white/40 text-white px-3 py-1 text-[13px]">NID Ahmedabad</span></div>
+            </span>
+          </button>
+          <button type="button" class="sp relative overflow-hidden rounded-2xl bg-ink text-left " data-i="2" aria-expanded="false">
+            <img src="/images/story-work.jpg" alt="Girls at a Crafting Better workshop holding up their work" class="absolute inset-0 h-full w-full object-cover" style="object-position:center" />
+            <span class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/25"></span>
+            <span class="sp-label absolute left-5 top-5 flex items-center gap-3 text-white">
+              <span class="text-[12px] text-white/70">03</span>
+              <span class="font-serif text-[20px]">The work</span>
+            </span>
+            <span class="sp-body absolute inset-x-0 bottom-0 block p-6 md:p-8">
+              
+              <span class="mt-1 block font-serif text-[30px] leading-tight text-white">The work</span>
+              <span class="mt-3 block max-w-md text-[15px] leading-relaxed text-white/85">We run creative workshops and make handcrafted products that nurture creativity and empower people, especially rural girls. The aim is confidence, independence and self-expression.</span>
+              
+            </span>
+          </button>
+          <button type="button" class="sp relative overflow-hidden rounded-2xl bg-ink text-left " data-i="3" aria-expanded="false">
+            <img src="/images/story-exhibition.jpg" onerror="this.remove()" alt="Crafting Better at the Mayo College 150th Celebration Dinner" class="absolute inset-0 h-full w-full object-cover" style="object-position:top" />
+            <span class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/25"></span>
+            <span class="sp-label absolute left-5 top-5 flex items-center gap-3 text-white">
+              <span class="text-[12px] text-white/70">04</span>
+              <span class="font-serif text-[20px]">First exhibition</span>
+            </span>
+            <span class="sp-body absolute inset-x-0 bottom-0 block p-6 md:p-8">
+              <p class="text-[13px] font-medium text-gold">30 August 2025</p>
+              <span class="mt-1 block font-serif text-[30px] leading-tight text-white">First exhibition</span>
+              <span class="mt-3 block max-w-md text-[15px] leading-relaxed text-white/85">As Mayo celebrated 150 years, we showed our products for the first time at the 150th Celebration Dinner of Mayo College. Pratap Mahal, Pushkar.</span>
+              
+            </span>
+          </button>
         </div>
       </div>
+      <script>
+        (function () {
+          const panels = [...document.querySelectorAll('#sp-wrap .sp')];
+          function open(el) { panels.forEach(p => { p.classList.toggle('is-open', p === el); p.setAttribute('aria-expanded', p === el); }); }
+          panels.forEach(p => {
+            p.addEventListener('click', () => open(p));
+            p.addEventListener('mouseenter', () => { if (window.matchMedia('(hover: hover) and (min-width: 768px)').matches) open(p); });
+          });
+        })();
+      </script>
     </section>
 
     <section id="exhibition" class="container mx-auto px-4 py-12">
