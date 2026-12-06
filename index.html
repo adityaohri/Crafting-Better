@@ -104,6 +104,59 @@
 </head>
 
 <body class="bg-paper text-ink">
+  <style>
+    #cb-loader { position: fixed; inset: 0; z-index: 400; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #F2EFE6; transition: opacity .5s ease, visibility .5s; }
+    #cb-loader.is-done { opacity: 0; visibility: hidden; }
+    #cb-loader > div { text-align: center; }
+    #cb-loader p { margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 22px; color: #1C1917; letter-spacing: -.01em; }
+    #cb-loader small { display: block; margin-top: 4px; font-family: 'Inter', sans-serif; font-size: 13px; color: #6B6560; }
+  </style>
+  <div id="cb-loader" role="status" aria-label="Loading">
+    <svg viewBox="40 50 240 150" width="300" height="188" aria-hidden="true" class="cbl-svg">
+  <!-- yarn from the ball, up behind the left hand to the raised index finger -->
+  <path d="M150 186 C 136 160, 88 128, 101 81" fill="none" stroke="#D4AF37" stroke-width="1.6" stroke-linecap="round"/>
+  <g transform="translate(152 190)"><circle r="13" fill="#D4AF37"/><path d="M-9 -6 C -2 -2, 3 5, 6 10 M-12 2 C -4 4, 1 9, 3 13 M-4 -12 C 2 -6, 8 -1, 12 3" fill="none" stroke="#9A7B1C" stroke-width="1.2" stroke-linecap="round"/></g>
+  <!-- the crocheted piece: finished rows and the row being worked -->
+  <g fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M174.6 106.5 L178.0 114.0 L181.4 106.5"/><path d="M166.6 106.5 L170.0 114.0 L173.4 106.5"/><path d="M158.6 106.5 L162.0 114.0 L165.4 106.5"/><path d="M150.6 106.5 L154.0 114.0 L157.4 106.5"/><path d="M142.6 106.5 L146.0 114.0 L149.4 106.5"/><path d="M134.6 106.5 L138.0 114.0 L141.4 106.5"/><path d="M126.6 106.5 L130.0 114.0 L133.4 106.5"/><path d="M174.6 115.5 L178.0 123.0 L181.4 115.5"/><path d="M166.6 115.5 L170.0 123.0 L173.4 115.5"/><path d="M158.6 115.5 L162.0 123.0 L165.4 115.5"/><path d="M150.6 115.5 L154.0 123.0 L157.4 115.5"/><path d="M142.6 115.5 L146.0 123.0 L149.4 115.5"/><path d="M134.6 115.5 L138.0 123.0 L141.4 115.5"/><path d="M126.6 115.5 L130.0 123.0 L133.4 115.5"/><path d="M174.6 124.5 L178.0 132.0 L181.4 124.5"/><path d="M166.6 124.5 L170.0 132.0 L173.4 124.5"/><path d="M158.6 124.5 L162.0 132.0 L165.4 124.5"/><path d="M150.6 124.5 L154.0 132.0 L157.4 124.5"/><path d="M142.6 124.5 L146.0 132.0 L149.4 124.5"/><path d="M134.6 124.5 L138.0 132.0 L141.4 124.5"/><path d="M126.6 124.5 L130.0 132.0 L133.4 124.5"/><path d="M174.6 133.5 L178.0 141.0 L181.4 133.5"/><path d="M166.6 133.5 L170.0 141.0 L173.4 133.5"/><path d="M158.6 133.5 L162.0 141.0 L165.4 133.5"/><path d="M150.6 133.5 L154.0 141.0 L157.4 133.5"/><path d="M142.6 133.5 L146.0 141.0 L149.4 133.5"/><path d="M134.6 133.5 L138.0 141.0 L141.4 133.5"/><path d="M126.6 133.5 L130.0 141.0 L133.4 133.5"/></g>
+  <g fill="none" stroke="#9A7B1C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M174.6 96.5 L178.0 104.0 L181.4 96.5" opacity="0"><animate attributeName="opacity" dur="4.2s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.1029;0.985" values="0;1;0"/></path><path d="M166.6 96.5 L170.0 104.0 L173.4 96.5" opacity="0"><animate attributeName="opacity" dur="4.2s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2457;0.985" values="0;1;0"/></path><path d="M158.6 96.5 L162.0 104.0 L165.4 96.5" opacity="0"><animate attributeName="opacity" dur="4.2s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.3886;0.985" values="0;1;0"/></path><path d="M150.6 96.5 L154.0 104.0 L157.4 96.5" opacity="0"><animate attributeName="opacity" dur="4.2s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.5314;0.985" values="0;1;0"/></path><path d="M142.6 96.5 L146.0 104.0 L149.4 96.5" opacity="0"><animate attributeName="opacity" dur="4.2s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.6743;0.985" values="0;1;0"/></path><path d="M134.6 96.5 L138.0 104.0 L141.4 96.5" opacity="0"><animate attributeName="opacity" dur="4.2s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.8171;0.985" values="0;1;0"/></path><path d="M126.6 96.5 L130.0 104.0 L133.4 96.5" opacity="0"><animate attributeName="opacity" dur="4.2s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.9600;0.985" values="0;1;0"/></path></g>
+  <!-- left hand: holds the piece, index finger raised to carry the yarn -->
+  <path fill="#FBFAF6" stroke="#1C1917" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"
+    d="M30 156 C 50 152, 66 147, 78 140 C 84 132, 88 116, 92 100 C 94 90, 96 83, 100 80 C 105 77, 109 82, 107 90
+       C 104 104, 101 116, 103 125 C 109 122, 118 119, 126 121 C 132 123, 131 130, 124 131 C 116 132, 109 135, 105 141
+       C 111 146, 117 150, 118 156 C 118 162, 110 164, 103 162 C 98 170, 88 176, 76 178 C 58 182, 42 186, 30 188 Z"/>
+  <path d="M103 125 C 104 131, 104 136, 105 141 M96 150 C 100 151, 104 153, 107 156" fill="none" stroke="#1C1917" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>
+  <!-- yarn from the index finger to the hook tip (moves with the hook) -->
+  <path fill="none" stroke="#D4AF37" stroke-width="1.6" stroke-linecap="round" d="M101 81 Q 140.5 73.0 180.0 99.0">
+    <animate attributeName="d" dur="4.2s" repeatCount="indefinite" keyTimes="0.0000;0.0571;0.1029;0.1429;0.2000;0.2457;0.2857;0.3429;0.3886;0.4286;0.4857;0.5314;0.5714;0.6286;0.6743;0.7143;0.7714;0.8171;0.8571;0.9143;0.9600;0.9850;1.0000" values="M101 81 Q 140.5 73.0 180.0 99.0;M101 81 Q 139.5 73.0 178.0 104.0;M101 81 Q 141.0 73.0 181.0 96.0;M101 81 Q 136.5 73.0 172.0 99.0;M101 81 Q 135.5 73.0 170.0 104.0;M101 81 Q 137.0 73.0 173.0 96.0;M101 81 Q 132.5 73.0 164.0 99.0;M101 81 Q 131.5 73.0 162.0 104.0;M101 81 Q 133.0 73.0 165.0 96.0;M101 81 Q 128.5 73.0 156.0 99.0;M101 81 Q 127.5 73.0 154.0 104.0;M101 81 Q 129.0 73.0 157.0 96.0;M101 81 Q 124.5 73.0 148.0 99.0;M101 81 Q 123.5 73.0 146.0 104.0;M101 81 Q 125.0 73.0 149.0 96.0;M101 81 Q 120.5 73.0 140.0 99.0;M101 81 Q 119.5 73.0 138.0 104.0;M101 81 Q 121.0 73.0 141.0 96.0;M101 81 Q 116.5 73.0 132.0 99.0;M101 81 Q 115.5 73.0 130.0 104.0;M101 81 Q 117.0 73.0 133.0 96.0;M101 81 Q 116.5 73.0 132.0 99.0;M101 81 Q 140.5 73.0 180.0 99.0"/>
+  </path>
+  <!-- right hand holding the hook like a pencil -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" dur="4.2s" repeatCount="indefinite" keyTimes="0.0000;0.0571;0.1029;0.1429;0.2000;0.2457;0.2857;0.3429;0.3886;0.4286;0.4857;0.5314;0.5714;0.6286;0.6743;0.7143;0.7714;0.8171;0.8571;0.9143;0.9600;0.9850;1.0000" values="0 0;-2 5;1 -3;-8 0;-10 5;-7 -3;-16 0;-18 5;-15 -3;-24 0;-26 5;-23 -3;-32 0;-34 5;-31 -3;-40 0;-42 5;-39 -3;-48 0;-50 5;-47 -3;-48 0;0 0"/>
+    <path d="M180 99 L 266 160" stroke="#6B6560" stroke-width="3" stroke-linecap="round"/>
+    <path d="M180 99 q -4 -1 -3.4 3.2" fill="none" stroke="#6B6560" stroke-width="2.2" stroke-linecap="round"/>
+    <path fill="#FBFAF6" stroke="#1C1917" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"
+      d="M296 138 C 280 136, 262 134, 250 131 C 238 127, 222 119, 209 112 C 204 110, 201 115, 205 118
+         C 214 124, 224 130, 230 135 C 222 137, 213 135, 207 137 C 202 139, 204 145, 209 145
+         C 220 146, 231 148, 237 152 C 236 160, 244 166, 254 166 C 263 168, 271 172, 283 176 L 296 180 Z"/>
+    <path d="M230 135 C 234 139, 236 145, 237 152 M246 158 C 250 160, 254 161, 258 161" fill="none" stroke="#1C1917" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>
+  </g>
+</svg>
+    <div><p>Crafting Better</p><small>Stitching your page together&hellip;</small></div>
+  </div>
+  <script>
+  (function () {
+    var el = document.getElementById('cb-loader'), t0 = Date.now(), gone = false;
+    try { if (sessionStorage.getItem('cbLoaded')) { el.remove(); return; } } catch (e) {}
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { var s = el.querySelector('svg'); s && s.pauseAnimations && s.pauseAnimations(); }
+    function done() {
+      if (gone) return; gone = true;
+      el.classList.add('is-done'); setTimeout(function () { el.remove(); }, 600);
+      try { sessionStorage.setItem('cbLoaded', '1'); } catch (e) {}
+    }
+    window.addEventListener('load', function () { setTimeout(done, Math.max(0, 900 - (Date.now() - t0))); });
+    setTimeout(done, 4000);
+  })();
+  </script>
   <header id="site-header" class="site-header sticky top-0 z-50">
     <div class="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 md:px-8">
       <a href="#top" class="flex items-center gap-2.5" aria-label="Crafting Better, home">
