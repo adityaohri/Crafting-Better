@@ -410,9 +410,18 @@
     </section>
 
     <div class="bg-white">
-      <div id="products" class="container mx-auto px-4 py-12">
-        <h3 class="text-3xl font-helvetica mb-8 text-center">Our Products</h3>
-        <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+      <div id="products" class="mx-auto max-w-[1440px] px-5 py-20 md:px-8 md:py-28">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <h2 class="font-serif text-[36px] font-normal leading-[1.1] tracking-[-0.015em] text-ink md:text-[46px]">Our products</h2>
+            <p class="mt-4 max-w-xl text-[17px] leading-relaxed text-muted">Each piece is made by hand by the communities we work with.</p>
+          </div>
+        </div>
+        <div class="mt-10 flex items-center justify-between gap-4 md:mt-12">
+          <div id="cb-chips" class="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:px-0" role="tablist" aria-label="Product types"></div>
+          
+        </div>
+        <div id="product-grid"></div>
       </div>
     </div>
   </main>
@@ -850,35 +859,13 @@
       
       if (exhibitionContentDiv) loadExhibition('ajmer', document.querySelector('#exhibition-tabs .tab-button:first-child'));
 
-      const productGrid = document.getElementById('product-grid');
-      productGrid.innerHTML = products.map(renderProduct).join('');
+      // Product cards are drawn by the shop script near the end of the page.
 
       if (document.querySelector('.hero-slider')) new Swiper('.hero-slider', {
         loop: true,
         autoplay: { delay: 3000, disableOnInteraction: false },
         pagination: { el: '.swiper-pagination', clickable: true },
         navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
-      });
-
-      products.filter(p => p.secondaryImage).forEach(product => {
-        const sliderClass = `.swiper-${product.name.replace(/\s/g, '-')}`;
-        new Swiper(sliderClass, {
-          loop: true,
-          pagination: { el: `${sliderClass} .swiper-pagination`, clickable: true },
-          navigation: { nextEl: `${sliderClass} .swiper-button-next`, prevEl: `${sliderClass} .swiper-button-prev` },
-          on: {
-            init: function () {
-              const container = this.el;
-              container.querySelectorAll('.swiper-button-prev, .swiper-button-next').forEach(btn => {
-                btn.style.color = 'white';
-                btn.style.backgroundColor = 'rgba(0, 0, 0, 0.3)';
-                btn.style.borderRadius = '50%';
-                btn.style.width = '36px';
-                btn.style.height = '36px';
-              });
-            },
-          }
-        });
       });
 
       document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -1027,6 +1014,198 @@
         payStatus.classList.add('hidden');
       }
     }
+  </script>
+
+  <style>
+    .cb-chip { white-space: nowrap; border: 1px solid #E7E3D8; border-radius: 9999px; padding: 8px 16px; font-size: 14px; color: #1C1917; background: #fff; transition: background .2s, color .2s, border-color .2s; }
+    .cb-chip:hover { border-color: #1C1917; }
+    .cb-chip[aria-selected="true"] { background: #1C1917; color: #fff; border-color: #1C1917; }
+    .cb-chip span { margin-left: 6px; opacity: .55; font-size: 12px; }
+    .cb-in { animation: cbIn .45s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes cbIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .cb-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; border-radius: 9999px; font-size: 14px; font-weight: 500; transition: background .2s, color .2s, border-color .2s, transform .15s; }
+    .cb-btn:active { transform: scale(.97); }
+    .cb-add { border: 1px solid #1C1917; color: #1C1917; background: #fff; }
+    .cb-add:hover { background: #1C1917; color: #fff; }
+    .cb-buy { background: #1C1917; color: #fff; }
+    .cb-buy:hover { background: #D4AF37; color: #1C1917; }
+    .cb-buy .cb-arrow { transition: transform .2s; }
+    .cb-buy:hover .cb-arrow { transform: translateX(3px); }
+    .cb-off { background: #F2EFE6; color: #6B6560; cursor: not-allowed; }
+    .cb-step { display: flex; align-items: center; justify-content: space-between; height: 44px; border-radius: 9999px; border: 1px solid #D4AF37; background: #FBF6E4; animation: cbPop .35s cubic-bezier(.2,.9,.3,1.3); }
+    .cb-step button { width: 44px; height: 42px; font-size: 18px; color: #1C1917; border-radius: 9999px; }
+    .cb-step button:hover { background: rgba(212,175,55,.25); }
+    .cb-step output { font-size: 14px; font-weight: 500; }
+    @keyframes cbPop { from { transform: scale(.92); opacity: .4; } to { transform: none; opacity: 1; } }
+    #cart-icon-container.cb-bump { animation: cbBump .5s cubic-bezier(.2,.9,.3,1.4); }
+    @keyframes cbBump { 0% { transform: scale(1); } 35% { transform: scale(1.25); } 100% { transform: scale(1); } }
+    #cb-toast { position: fixed; z-index: 120; left: 50%; top: 76px; transform: translate(-50%, -16px); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; width: min(92vw, 420px); }
+    #cb-toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+    @media (min-width: 768px) { #cb-toast { left: auto; right: 32px; top: 84px; transform: translateY(-16px); } #cb-toast.show { transform: none; } }
+    .cb-sold img { filter: grayscale(.6); opacity: .75; }
+    .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { scrollbar-width: none; }
+  </style>
+  <script>
+  (function () {
+
+    const CB_CAT = {
+      'Pachranga Crochet Coaster': 'Home', 'Pachranga Crochet Cup Cover': 'Home', 'Mayo Sipper': 'Home',
+      'Pachranga Bottle Cover Small': 'Home', 'Pachranga Bottle Cover and Bottle': 'Home',
+      'Mayo Utility Cross Stitch Pouch': 'Bags & pouches', 'Mayo Embroidered Pouches': 'Bags & pouches', 'Pachranga Potli Bag': 'Bags & pouches',
+      'Peacock Embroidered Keychain': 'Keychains', 'Proud Mayoite Keychain': 'Keychains', 'Pachranga Embroidered Keychain': 'Keychains',
+      'Peacock Embroidered Bookmark': 'Stationery', 'Clocktower Embroidered Notebook': 'Stationery', 'Mayo Heritage Diary': 'Stationery',
+      'Mayo Hand-Crossstitched T-Shirt': 'Wear', 'Pachranga Beanie': 'Wear', 'Pachranga Double Crochet Muffler': 'Wear',
+      'Pachranga Infinity Blue Scarf': 'Wear', 'Pachranga Infinity Scarf': 'Wear', 'Pachranga Crochet Muffler': 'Wear', 'Pachranga Navy Blue Muffler': 'Wear'
+    };
+    const CB_CATS = ['Wear', 'Bags & pouches', 'Home', 'Keychains', 'Stationery'];
+    const cbCat = p => CB_CAT[p.name] || 'Other';
+    const inr = n => '₹' + Number(n).toLocaleString('en-IN');
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    const byName = n => products.find(p => p.name === n);
+    const qtyOf = n => { const i = cart.find(x => x.name === n); return i ? i.quantity : 0; };
+    // Sold-out pieces go last; otherwise keep the shop's own order.
+    const cbList = () => products.filter(p => !p.soldOut).concat(products.filter(p => p.soldOut));
+
+    // Tell the page whenever the cart changes (the cart code itself is unchanged).
+    const cbOrigUpdate = window.updateCartDisplay;
+    window.updateCartDisplay = function () { cbOrigUpdate.apply(this, arguments); document.dispatchEvent(new CustomEvent('cb:cart')); };
+    document.addEventListener('cb:cart', () => {
+      const ic = document.getElementById('cart-icon-container');
+      ic.classList.remove('cb-bump'); void ic.offsetWidth; ic.classList.add('cb-bump');
+      document.querySelectorAll('[data-actions]').forEach(el => { el.innerHTML = cbActions(byName(el.dataset.actions)); });
+    });
+
+    let cbToastT;
+    function cbToast(p) {
+      let t = document.getElementById('cb-toast');
+      if (!t) { t = document.createElement('div'); t.id = 'cb-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+      t.innerHTML = `<div class="flex items-center gap-3 rounded-2xl border border-line bg-white p-3 shadow-[0_12px_40px_rgba(28,25,23,.14)]">
+        <img src="${p.image}" alt="" class="h-14 w-14 shrink-0 rounded-xl object-cover" />
+        <div class="min-w-0 flex-1"><p class="text-[13px] text-golddeep">Added to cart</p><p class="truncate font-serif text-[17px] text-ink">${esc(p.name)}</p></div>
+        <button type="button" onclick="showCart()" class="shrink-0 rounded-full bg-ink px-4 py-2 text-[13px] font-medium text-white hover:bg-gold hover:text-ink">View cart</button></div>`;
+      t.classList.add('show'); clearTimeout(cbToastT); cbToastT = setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    // Add to cart / Buy now; once a piece is in the cart, Add to cart becomes a - 1 + stepper.
+    function cbActions(p, opts) {
+      const n = esc(p.name);
+      if (p.soldOut) return `<button type="button" class="cb-btn cb-off col-span-2 w-full" disabled>Sold out</button>`;
+      const q = qtyOf(p.name);
+      const left = q > 0
+        ? `<div class="cb-step"><button type="button" data-dec="${n}" aria-label="One fewer">&minus;</button><output aria-live="polite">${q} in cart</output><button type="button" data-inc="${n}" aria-label="One more">+</button></div>`
+        : `<button type="button" class="cb-btn cb-add w-full" data-add="${n}">Add to cart</button>`;
+      return left + `<button type="button" class="cb-btn cb-buy w-full" data-buy="${n}">Buy now <span class="cb-arrow" aria-hidden="true">&rarr;</span></button>`;
+    }
+
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-add],[data-buy],[data-inc],[data-dec]');
+      if (!b) return;
+      if (b.dataset.add) { const p = byName(b.dataset.add); window.cbBeforeAdd && window.cbBeforeAdd(b, p); addToCart(p.name); cbToast(p); }
+      else if (b.dataset.buy) buyNow(b.dataset.buy);
+      else if (b.dataset.inc) updateQuantity(b.dataset.inc, qtyOf(b.dataset.inc) + 1);
+      else if (b.dataset.dec) updateQuantity(b.dataset.dec, qtyOf(b.dataset.dec) - 1);
+    });
+
+    function cbChips(onPick) {
+      const box = document.getElementById('cb-chips');
+      const all = ['All'].concat(CB_CATS);
+      box.innerHTML = all.map((c, i) => `<button type="button" role="tab" class="cb-chip" aria-selected="${i === 0}" data-cat="${esc(c)}">${esc(c)}<span>${c === 'All' ? products.length : products.filter(p => cbCat(p) === c).length}</span></button>`).join('');
+      box.addEventListener('click', e => {
+        const c = e.target.closest('.cb-chip'); if (!c) return;
+        box.querySelectorAll('.cb-chip').forEach(x => x.setAttribute('aria-selected', x === c));
+        onPick(c.dataset.cat);
+      });
+    }
+
+
+    // Whole product always visible: the photo is fitted inside the frame (never cropped),
+    // and a soft, blurred copy of the same photo fills any space around it.
+    function pic(src, alt, extra) {
+      return `<img src="${src}" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 h-full w-full scale-125 object-cover opacity-70 blur-2xl" />
+        <img src="${src}" alt="${alt}" loading="lazy" class="cb-img absolute inset-0 h-full w-full object-contain ${extra || ''}" />`;
+    }
+    function card(p, i) {
+      const two = p.secondaryImage ? `<span class="absolute inset-0 opacity-0 transition duration-500 group-hover:opacity-100">${pic(p.secondaryImage, '')}</span>` : '';
+      const n = esc(p.name);
+      const quick = p.soldOut ? '' : `
+          <button type="button" data-add="${n}" class="cb-quick absolute bottom-3 right-3 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[22px] text-ink shadow-md transition hover:bg-ink hover:text-white md:bottom-4 md:left-4 md:right-4 md:h-11 md:w-auto md:translate-y-3 md:text-[14px] md:font-medium md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100" aria-label="Add ${n} to cart"><span class="md:hidden">+</span><span class="hidden md:inline">Add to cart</span></button>`;
+      return `<article class="cb-in group ${p.soldOut ? 'cb-sold' : ''}" style="animation-delay:${Math.min(i, 8) * 40}ms">
+        <div class="relative aspect-[3/4] overflow-hidden rounded-2xl bg-cream">
+          <button type="button" data-view="${n}" class="absolute inset-0 block h-full w-full overflow-hidden" aria-label="Open ${n}">
+            <span class="absolute inset-0 transition duration-700 group-hover:scale-[1.03]">${pic(p.image, n)}</span>${two}
+          </button>
+          ${p.soldOut ? '<span class="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[12px] font-medium text-ink">Sold out</span>' : ''}${quick}
+        </div>
+        <button type="button" data-view="${n}" class="mt-4 block w-full text-left">
+          <h3 class="font-serif text-[18px] leading-snug text-ink md:text-[20px]">${n}</h3>
+          <p class="mt-1 text-[15px] text-muted">${p.soldOut ? 'Sold out' : inr(p.price)}</p>
+        </button>
+      </article>`;
+    }
+    // Fly a copy of the photo into the cart icon.
+    window.cbBeforeAdd = function (btn, p) {
+      const src = (btn.closest('article') || btn.closest('#cb-qv-box'))?.querySelector('.cb-img');
+      const to = document.getElementById('cart-icon-container');
+      if (!src || !to || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const a = src.getBoundingClientRect(), b = to.getBoundingClientRect();
+      const f = document.createElement('img');
+      f.src = src.src; f.alt = '';
+      Object.assign(f.style, { position: 'fixed', zIndex: 130, left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px', objectFit: 'cover', borderRadius: '16px', pointerEvents: 'none' });
+      document.body.appendChild(f);
+      const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+      f.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${dx}px,${dy}px) scale(.06)`, opacity: .6 }],
+        { duration: 700, easing: 'cubic-bezier(.5,0,.2,1)' }).onfinish = () => f.remove();
+    };
+    // Quick view
+    const qv = document.createElement('div');
+    qv.id = 'cb-qv'; qv.className = 'fixed inset-0 z-[110] hidden items-end justify-center bg-black/50 md:items-center';
+    qv.setAttribute('role', 'dialog'); qv.setAttribute('aria-modal', 'true');
+    let qvQty = 1, qvP = null;
+    function qvDraw(photo) {
+      const p = qvP, n = esc(p.name), pics = [p.image].concat(p.secondaryImage ? [p.secondaryImage] : []);
+      const main = photo || p.image;
+      qv.innerHTML = `<div id="cb-qv-box" class="cb-in relative max-h-[92vh] w-full overflow-y-auto rounded-t-3xl bg-white md:grid md:max-w-4xl md:grid-cols-2 md:rounded-3xl">
+        <button type="button" data-qv-close class="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[22px] text-ink shadow" aria-label="Close">&times;</button>
+        <div class="bg-cream p-3 md:p-4"><div class="relative mx-auto aspect-[3/4] max-h-[62vh] overflow-hidden rounded-2xl md:max-h-[72vh]">${pic(main, n)}</div>
+          ${pics.length > 1 ? `<div class="mt-3 flex gap-2">${pics.map(s => `<button type="button" data-qv-pic="${s}" class="h-16 w-16 overflow-hidden rounded-xl border-2 ${s === main ? 'border-gold' : 'border-transparent'}"><img src="${s}" alt="" class="h-full w-full object-cover" /></button>`).join('')}</div>` : ''}</div>
+        <div class="flex flex-col p-6 md:p-8">
+          <p class="text-[13px] text-golddeep">${esc(cbCat(p))}</p>
+          <h3 class="mt-1 font-serif text-[30px] leading-tight text-ink">${n}</h3>
+          <p class="mt-2 text-[20px] text-ink">${inr(p.price)}</p>
+          <p class="mt-4 text-[15px] leading-relaxed text-muted">${esc(p.description)}</p>
+          <p class="mt-4 text-[13px] text-muted">Handmade, so each piece may differ slightly.</p>
+          <div class="mt-auto pt-8">
+            <div class="flex items-center gap-3">
+              <div class="flex h-11 items-center rounded-full border border-line"><button type="button" data-qv-q="-1" class="h-11 w-11 text-[18px]" aria-label="One fewer">&minus;</button><output class="w-6 text-center text-[15px]">${qvQty}</output><button type="button" data-qv-q="1" class="h-11 w-11 text-[18px]" aria-label="One more">+</button></div>
+              <button type="button" data-qv-add class="cb-btn cb-add flex-1">Add to cart</button>
+            </div>
+            <button type="button" data-buy="${n}" class="cb-btn cb-buy mt-3 w-full">Buy now <span class="cb-arrow" aria-hidden="true">&rarr;</span></button>
+          </div>
+        </div></div>`;
+    }
+    function qvOpen(name) { qvP = byName(name); qvQty = 1; qvDraw(); qv.classList.remove('hidden'); qv.classList.add('flex'); document.body.style.overflow = 'hidden'; }
+    function qvClose() { qv.classList.add('hidden'); qv.classList.remove('flex'); document.body.style.overflow = ''; }
+    qv.addEventListener('click', e => {
+      if (e.target === qv || e.target.closest('[data-qv-close]')) return qvClose();
+      const pic = e.target.closest('[data-qv-pic]'); if (pic) return qvDraw(pic.dataset.qvPic);
+      const q = e.target.closest('[data-qv-q]'); if (q) { qvQty = Math.max(1, qvQty + +q.dataset.qvQ); qv.querySelector('output').textContent = qvQty; return; }
+      if (e.target.closest('[data-qv-add]')) { window.cbBeforeAdd(e.target, qvP); for (let k = 0; k < qvQty; k++) addToCart(qvP.name); cbToast(qvP); qvClose(); }
+      if (e.target.closest('[data-buy]')) { qvClose(); }
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !qv.classList.contains('hidden')) qvClose(); });
+    document.addEventListener('click', e => { const v = e.target.closest('[data-view]'); if (v && !byName(v.dataset.view).soldOut) qvOpen(v.dataset.view); });
+
+    let cat = 'All';
+    function draw() { document.getElementById('product-grid').innerHTML = cbList().filter(p => cat === 'All' || cbCat(p) === cat).map(card).join(''); }
+    document.addEventListener('DOMContentLoaded', () => {
+      document.body.appendChild(qv);
+      const g = document.getElementById('product-grid');
+      g.className = 'mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:mt-10 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4';
+      cbChips(c => { cat = c; draw(); });
+      draw();
+    });
+
+  })();
   </script>
 </body>
 </html>
