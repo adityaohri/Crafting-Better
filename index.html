@@ -262,31 +262,99 @@
       </script>
     </section>
 
-    <section id="exhibition" class="container mx-auto px-4 py-12">
-      <div class="bg-white rounded-2xl p-8 shadow text-center">
-        <h3 class="text-3xl font-helvetica mb-8">Our Exhibition History</h3>
-        
-        <div class="grid grid-cols-3 gap-3 mx-auto max-w-4xl mb-8" id="exhibition-tabs">
-            <button class="tab-button active" onclick="loadExhibition('ajmer', this)">Celebration Dinner, Ajmer Chapter</button>
-            <button class="tab-button" onclick="loadExhibition('jaipur', this)">Celebration Dinner, Jaipur Chapter</button>
-            <button class="tab-button" onclick="loadExhibition('mayogirls', this)">Mayo Girls' Prize Giving</button>
-            <button class="tab-button" onclick="loadExhibition('mayoboys', this)">Mayo Boys' Prize Giving</button>
-        </div>
+    <section id="exhibition" class="border-t border-line">
+      <style>
+        .ex-map .ex-pin { cursor: pointer; outline: none; }
+        .ex-map .ex-dot { fill: #FBFAF6; stroke: #9A7B1C; stroke-width: 3; transition: r .2s, fill .2s; }
+        .ex-map .ex-pin.is-soon .ex-dot { stroke: #B8B0A0; stroke-dasharray: 3 3; }
+        .ex-map .ex-label { font: 500 34px Inter, sans-serif; fill: #6B6560; transition: fill .2s; }
+        .ex-map .ex-count { fill: #9A7B1C; }
+        .ex-map .ex-pulse { fill: #D4AF37; opacity: 0; }
+        .ex-map .ex-pin:hover .ex-label, .ex-map .ex-pin:focus-visible .ex-label { fill: #1C1917; }
+        .ex-map .ex-pin.is-active .ex-dot { fill: #D4AF37; stroke: #1C1917; r: 12; }
+        .ex-map .ex-pin.is-active .ex-label { fill: #1C1917; font-weight: 600; }
+        .ex-map .ex-pin.is-active .ex-pulse { animation: exPulse 1.8s ease-out infinite; }
+        @keyframes exPulse { 0% { r: 10; opacity: .55; } 100% { r: 42; opacity: 0; } }
+        .ex-chip { border: 1px solid #E7E3D8; background: #fff; border-radius: 9999px; padding: 6px 14px; font-size: 14px; color: #6B6560; transition: all .2s; white-space: nowrap; }
+        .ex-chip:hover { color: #1C1917; }
+        .ex-chip.is-active { background: #1C1917; border-color: #1C1917; color: #fff; }
+        .ex-thumb { position: relative; display: block; overflow: hidden; border-radius: 12px; background: #F2EFE6; }
+        .ex-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+        .ex-thumb:hover img { transform: scale(1.05); }
+        .ex-fade { animation: exFade .45s ease; }
+        @keyframes exFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-        <div id="exhibition-content">
-          <p class="text-gray-700 max-w-3xl mx-auto mb-8">We exhibited our products for the first time during the 150th Celebration Dinner of Mayo College on 30th August 2025 at Pratap Mahal, Pushkar.</p>
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div class="aspect-square rounded-lg overflow-hidden shadow-lg"><img src="https://lh3.googleusercontent.com/d/1H3ZJK9kVVwGilKSMJmmyeFfu_P14O_LP" alt="Exhibition Image 6" class="w-full h-full object-cover object-top"></div>
-            <div class="aspect-square rounded-lg overflow-hidden shadow-lg"><img src="https://lh3.googleusercontent.com/d/1i5ZVKPZU4awbCw0cvWd0IRhHv28HF9XZ" alt="Exhibition Image" class="w-full h-full object-cover object-center"></div>
-            <div class="aspect-square rounded-lg overflow-hidden shadow-lg"><img src="https://lh3.googleusercontent.com/d/1uhIgnDV1EXyuwBPF7W1eRRtIgPySWYz0" alt="Exhibition Image" class="w-full h-full object-cover object-center"></div>
-            <div class="aspect-square rounded-lg overflow-hidden shadow-lg"><img src="https://lh3.googleusercontent.com/d/1DyRv_g62HmKzKxf2TjnUW34Auev6ZRzZ" alt="Exhibition Image" class="w-full h-full object-cover object-center"></div>
-            <div class="aspect-square rounded-lg overflow-hidden shadow-lg"><img src="https://lh3.googleusercontent.com/d/1zymfoTCrsE_t-2tj6OkzdyFvjrir2QoT" alt="Exhibition Image 3" class="w-full h-full object-cover object-center"></div>
-            <div class="aspect-square rounded-lg overflow-hidden shadow-lg"><img src="https://lh3.googleusercontent.com/d/1rH0lgvh8gRbTZjjvaNs4im0EG4AypoG4" alt="Exhibition Image" class="w-full h-full object-cover object-center"></div>
-            <div class="aspect-square rounded-lg overflow-hidden shadow-lg"><img src="https://lh3.googleusercontent.com/d/1vNHMlsQP53u08vzQXpYmdzVs5omDphB2" alt="Exhibition Image" class="w-full h-full object-cover object-center"></div>
-            <div class="aspect-square rounded-lg overflow-hidden shadow-lg"><img src="https://lh3.googleusercontent.com/d/19eISRCAf_aBoxw40OU2FDgUmTdsAINmb" alt="Exhibition Image" class="w-full h-full object-cover object-center"></div>
-          </div>
+      </style>
+      <div class="mx-auto max-w-[1440px] px-5 py-20 md:px-8 md:py-28">
+        <div class="max-w-2xl">
+          <h2 class="font-serif text-[36px] font-normal leading-[1.1] tracking-[-0.015em] text-ink md:text-[46px]">Exhibitions</h2>
+          <p class="mt-4 text-[17px] leading-relaxed text-muted">Where we&rsquo;ve shown our work, in the order it happened. Open any exhibition to see its photos.</p>
         </div>
+        <div id="exC" class="mt-12 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3"></div>
       </div>
+    <div id="ex-lb" class="fixed inset-0 z-[200] hidden items-center justify-center bg-black/90" role="dialog" aria-modal="true" aria-label="Exhibition photos">
+      <button type="button" id="ex-lb-close" class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20" aria-label="Close">&times;</button>
+      <button type="button" id="ex-lb-prev" class="absolute left-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-xl text-white hover:bg-white/20 md:flex" aria-label="Previous photo">&larr;</button>
+      <button type="button" id="ex-lb-next" class="absolute right-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-xl text-white hover:bg-white/20 md:flex" aria-label="Next photo">&rarr;</button>
+      <figure class="flex max-h-full w-full flex-col items-center px-4 md:px-20">
+        <img id="ex-lb-img" src="" alt="" class="max-h-[78vh] max-w-full rounded-lg object-contain" />
+        <figcaption class="mt-4 text-center text-white/80"><span id="ex-lb-title" class="font-serif text-[20px] text-white"></span><span id="ex-lb-meta" class="mt-1 block text-[13px]"></span></figcaption>
+      </figure>
+    </div>
+      <script>
+      (function () {
+        const EX = {"events": {"mayoboys": {"title": "Mayo Boys&rsquo; Prize Giving", "date": "27&ndash;29 November 2025", "sort": "2025-11-27", "city": "ajmer", "place": "Mayo College, Ajmer", "text": "A special showcase focused on creative art and mental wellness for the students.", "cover": 3, "photos": [{"f": "/images/exhibitions/mayoboys-1.jpg", "t": "/images/exhibitions/mayoboys-1-t.jpg", "w": 960, "h": 1280}, {"f": "/images/exhibitions/mayoboys-2.jpg", "t": "/images/exhibitions/mayoboys-2-t.jpg", "w": 960, "h": 1280}, {"f": "/images/exhibitions/mayoboys-3.jpg", "t": "/images/exhibitions/mayoboys-3-t.jpg", "w": 960, "h": 1280}, {"f": "/images/exhibitions/mayoboys-4.jpg", "t": "/images/exhibitions/mayoboys-4-t.jpg", "w": 1280, "h": 960}, {"f": "/images/exhibitions/mayoboys-5.jpg", "t": "/images/exhibitions/mayoboys-5-t.jpg", "w": 1280, "h": 960}, {"f": "/images/exhibitions/mayoboys-6.jpg", "t": "/images/exhibitions/mayoboys-6-t.jpg", "w": 960, "h": 1280}, {"f": "/images/exhibitions/mayoboys-7.jpg", "t": "/images/exhibitions/mayoboys-7-t.jpg", "w": 1280, "h": 960}, {"f": "/images/exhibitions/mayoboys-8.jpg", "t": "/images/exhibitions/mayoboys-8-t.jpg", "w": 960, "h": 1280}]}, "mayogirls": {"title": "Mayo Girls&rsquo; Prize Giving", "date": "15&ndash;16 October 2025", "sort": "2025-10-15", "city": "ajmer", "place": "Ajmer", "text": "A special showcase focused on creative art and mental wellness for the students.", "cover": 0, "photos": [{"f": "/images/exhibitions/mayogirls-1.jpg", "t": "/images/exhibitions/mayogirls-1-t.jpg", "w": 1280, "h": 960}, {"f": "/images/exhibitions/mayogirls-2.jpg", "t": "/images/exhibitions/mayogirls-2-t.jpg", "w": 1280, "h": 960}, {"f": "/images/exhibitions/mayogirls-3.jpg", "t": "/images/exhibitions/mayogirls-3-t.jpg", "w": 960, "h": 1280}, {"f": "/images/exhibitions/mayogirls-4.jpg", "t": "/images/exhibitions/mayogirls-4-t.jpg", "w": 960, "h": 1280}]}, "jaipur": {"title": "150th Celebration Dinner, Jaipur Chapter", "date": "12 October 2025", "sort": "2025-10-12", "city": "jaipur", "place": "Hotel Narain Niwas Palace, Jaipur", "text": "We exhibited the full range at the 150th Celebration Dinner of Mayo College.", "cover": 0, "photos": [{"f": "/images/exhibitions/jaipur-1.jpg", "t": "/images/exhibitions/jaipur-1-t.jpg", "w": 1400, "h": 934}, {"f": "/images/exhibitions/jaipur-2.jpg", "t": "/images/exhibitions/jaipur-2-t.jpg", "w": 1400, "h": 934}, {"f": "/images/exhibitions/jaipur-3.jpg", "t": "/images/exhibitions/jaipur-3-t.jpg", "w": 1400, "h": 934}, {"f": "/images/exhibitions/jaipur-4.jpg", "t": "/images/exhibitions/jaipur-4-t.jpg", "w": 1400, "h": 934}, {"f": "/images/exhibitions/jaipur-5.jpg", "t": "/images/exhibitions/jaipur-5-t.jpg", "w": 1400, "h": 934}, {"f": "/images/exhibitions/jaipur-6.jpg", "t": "/images/exhibitions/jaipur-6-t.jpg", "w": 1400, "h": 934}, {"f": "/images/exhibitions/jaipur-7.jpg", "t": "/images/exhibitions/jaipur-7-t.jpg", "w": 1400, "h": 1390}, {"f": "/images/exhibitions/jaipur-8.jpg", "t": "/images/exhibitions/jaipur-8-t.jpg", "w": 1400, "h": 934}]}, "ajmer": {"title": "150th Celebration Dinner, Ajmer Chapter", "date": "30 August 2025", "sort": "2025-08-30", "city": "ajmer", "place": "Pratap Mahal, Pushkar", "text": "Our first exhibition: we showed our products for the first time at the 150th Celebration Dinner of Mayo College.", "cover": 1, "photos": [{"f": "/images/exhibitions/ajmer-1.jpg", "t": "/images/exhibitions/ajmer-1-t.jpg", "w": 1280, "h": 853}, {"f": "/images/exhibitions/ajmer-2.jpg", "t": "/images/exhibitions/ajmer-2-t.jpg", "w": 1280, "h": 855}, {"f": "/images/exhibitions/ajmer-3.jpg", "t": "/images/exhibitions/ajmer-3-t.jpg", "w": 960, "h": 1280}, {"f": "/images/exhibitions/ajmer-4.jpg", "t": "/images/exhibitions/ajmer-4-t.jpg", "w": 1280, "h": 853}, {"f": "/images/exhibitions/ajmer-5.jpg", "t": "/images/exhibitions/ajmer-5-t.jpg", "w": 1400, "h": 1050}, {"f": "/images/exhibitions/ajmer-6.jpg", "t": "/images/exhibitions/ajmer-6-t.jpg", "w": 1050, "h": 1400}, {"f": "/images/exhibitions/ajmer-7.jpg", "t": "/images/exhibitions/ajmer-7-t.jpg", "w": 787, "h": 1400}, {"f": "/images/exhibitions/ajmer-8.jpg", "t": "/images/exhibitions/ajmer-8-t.jpg", "w": 787, "h": 1400}]}}, "cities": [{"key": "ajmer", "name": "Ajmer", "sub": "Ajmer &amp; Pushkar, Rajasthan", "label": "left", "events": ["mayoboys", "mayogirls", "ajmer"]}, {"key": "jaipur", "name": "Jaipur", "sub": "Rajasthan", "label": "right", "events": ["jaipur"]}, {"key": "delhi", "name": "Delhi", "sub": "", "label": "right", "events": []}, {"key": "bangalore", "name": "Bangalore", "sub": "Karnataka", "label": "right", "events": []}], "order": ["mayoboys", "mayogirls", "jaipur", "ajmer"]};
+        // ----- Photo viewer (shared) -----
+        const lb = document.getElementById('ex-lb'), lbImg = document.getElementById('ex-lb-img');
+        let lbEvent = null, lbIndex = 0, touchX = null;
+        function lbShow() {
+          const e = EX.events[lbEvent], p = e.photos[lbIndex];
+          lbImg.src = p.f; lbImg.alt = e.title.replace(/&[^;]+;/g, "'") + ', photo ' + (lbIndex + 1);
+          document.getElementById('ex-lb-title').innerHTML = e.title;
+          document.getElementById('ex-lb-meta').innerHTML = e.date + ' &middot; ' + e.place + ' &middot; ' + (lbIndex + 1) + ' / ' + e.photos.length;
+        }
+        window.exOpen = function (key, i) { lbEvent = key; lbIndex = i || 0; lbShow(); lb.classList.remove('hidden'); lb.classList.add('flex'); document.body.style.overflow = 'hidden'; };
+        function lbClose() { lb.classList.add('hidden'); lb.classList.remove('flex'); document.body.style.overflow = ''; }
+        function lbStep(d) { const n = EX.events[lbEvent].photos.length; lbIndex = (lbIndex + d + n) % n; lbShow(); }
+        document.getElementById('ex-lb-close').onclick = lbClose;
+        document.getElementById('ex-lb-prev').onclick = () => lbStep(-1);
+        document.getElementById('ex-lb-next').onclick = () => lbStep(1);
+        lb.addEventListener('click', (ev) => { if (ev.target === lb) lbClose(); });
+        lb.addEventListener('touchstart', (ev) => { touchX = ev.touches[0].clientX; }, { passive: true });
+        lb.addEventListener('touchend', (ev) => { if (touchX === null) return; const dx = ev.changedTouches[0].clientX - touchX; if (Math.abs(dx) > 40) lbStep(dx < 0 ? 1 : -1); touchX = null; });
+        document.addEventListener('keydown', (ev) => { if (lb.classList.contains('hidden')) return; if (ev.key === 'Escape') lbClose(); if (ev.key === 'ArrowLeft') lbStep(-1); if (ev.key === 'ArrowRight') lbStep(1); });
+        function thumbs(key, max, cls) {
+          const e = EX.events[key], ph = e.photos, shown = ph.slice(0, max);
+          return shown.map((p, i) => {
+            const more = (i === shown.length - 1 && ph.length > max) ? `<span class="absolute inset-0 flex items-center justify-center bg-black/45 text-[18px] font-medium text-white">+${ph.length - max + 1}</span>` : '';
+            return `<button type="button" class="ex-thumb ${cls}" onclick="exOpen('${key}', ${i})" aria-label="Open photo ${i + 1}"><img src="${p.t}" alt="" loading="lazy" />${more}</button>`;
+          }).join('');
+        }
+        function soonBox(city) {
+          return `<div class="ex-fade rounded-2xl border border-dashed border-line bg-white/60 p-8 text-center"><p class="font-serif text-[24px] text-ink">${city.name}</p><p class="mt-2 text-[15px] text-muted">Photos and details from our ${city.name} exhibition are coming soon.</p></div>`;
+        }
+        function bindPins(root, onPick) {
+          root.querySelectorAll('.ex-pin').forEach(pin => {
+            pin.addEventListener('click', () => onPick(pin.dataset.city));
+            pin.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); onPick(pin.dataset.city); } });
+          });
+        }
+        function markPins(root, key) { root.querySelectorAll('.ex-pin').forEach(p => p.classList.toggle('is-active', p.dataset.city === key)); }
+
+        const root = document.getElementById('exC');
+        root.innerHTML = [...EX.order].reverse().map(k => { const e = EX.events[k], city = EX.cities.find(c => c.key === e.city), p = e.photos[e.cover]; return `
+          <button type="button" class="group text-left" onclick="exOpen('${k}', ${e.cover})">
+            <span class="ex-thumb block aspect-[4/3]"><img src="${p.t}" alt="" loading="lazy" />
+              <span class="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[12px] font-medium text-ink">${e.photos.length} photos</span></span>
+            <span class="mt-4 block text-[13px] text-muted">${e.date} &middot; ${city.name}</span>
+            <span class="mt-1 block font-serif text-[23px] leading-snug text-ink">${e.title}</span>
+            <span class="mt-1 block text-[14px] text-muted">${e.place}</span>
+          </button>`; }).join('') +
+          EX.cities.filter(c => !c.events.length).map(c => `
+          <div><div class="flex aspect-[4/3] items-center justify-center rounded-xl border border-dashed border-line bg-white/60"><span class="text-[14px] text-muted">Photos coming soon</span></div>
+            <p class="mt-4 text-[13px] text-muted">${c.name}</p><p class="mt-1 font-serif text-[23px] leading-snug text-ink">${c.name} exhibition</p></div>`).join('');
+      })();
+      </script>
     </section>
 
     <section id="our-impact" class="container mx-auto px-4 py-12">
