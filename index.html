@@ -9,7 +9,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -43,6 +43,10 @@
     .site-header.is-scrolled { border-bottom-color: #E7E3D8; }
     .nav-link { color:#6B6560; transition: color .15s; }
     .nav-link:hover { color:#1C1917; }
+    .nav-link { position:relative; }
+    .nav-link::after { content:''; position:absolute; left:0; right:0; bottom:-6px; height:2px; border-radius:2px; background:#D4AF37; transform:scaleX(0); transition:transform .25s ease; }
+    .nav-link.is-active { color:#1C1917; }
+    .nav-link.is-active::after { transform:scaleX(1); }
     .btn-primary { display:inline-flex; align-items:center; gap:.5rem; background:#1C1917; color:#FBFAF6; padding:.7rem 1.25rem; border-radius:9999px; font-weight:500; font-size:15px; transition: background .15s, transform .15s; }
     .btn-primary:hover { background:#000; transform: translateY(-1px); }
     .btn-link { display:inline-flex; align-items:center; gap:.4rem; color:#1C1917; font-weight:500; font-size:15px; text-decoration: underline; text-decoration-color:#D4AF37; text-decoration-thickness: 2px; text-underline-offset: 6px; }
@@ -62,8 +66,7 @@
     .spinner { border:4px solid #eee; border-top:4px solid #d4af37; border-radius:50%; width:26px; height:26px; animation:spin 1s linear infinite; display:inline-block; vertical-align:middle; }
     @keyframes spin { 100% { transform: rotate(360deg); } }
     .counter { text-align: center; }
-    .animate-bounce-chat { animation: bounce-chat 2.5s infinite ease-in-out; }
-    @keyframes bounce-chat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        @keyframes bounce-chat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
     #cart-modal { justify-content: flex-end; }
     .cart-item { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
     .cart-item img { width: 60px; height: 60px; object-cover; border-radius: 8px; }
@@ -192,10 +195,12 @@
         <span class="font-serif text-[21px] tracking-tight text-ink">Crafting Better</span>
       </a>
       <div class="flex items-center gap-7">
-        <nav class="hidden items-center gap-7 text-[15px] md:flex" aria-label="Main">
+        <nav class="hidden items-center gap-6 text-[15px] lg:flex xl:gap-7" aria-label="Main">
           <a class="nav-link" href="#about">Our story</a>
-          <a class="nav-link" href="#our-impact">Impact</a>
           <a class="nav-link" href="#exhibition">Exhibitions</a>
+          <a class="nav-link" href="#our-impact">Impact</a>
+          <a class="nav-link" href="#our-artisans">Artisans</a>
+          <a class="nav-link" href="#our-partners">Partners</a>
           <a class="nav-link" href="#products">Shop</a>
           <a class="nav-link" href="#contact">Contact</a>
         </nav>
@@ -203,15 +208,17 @@
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 12H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
           <span id="cart-count" class="hidden">0</span>
         </button>
-        <button id="menu-btn" type="button" class="flex items-center text-ink md:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <button id="menu-btn" type="button" class="flex items-center text-ink lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
         </button>
       </div>
     </div>
-    <nav id="mobile-menu" class="hidden border-t border-line px-5 pb-4 md:hidden" aria-label="Main">
+    <nav id="mobile-menu" class="hidden border-t border-line px-5 pb-4 md:px-8 lg:hidden" aria-label="Main">
       <a class="block border-b border-line py-3 text-[17px] text-ink" href="#about">Our story</a>
-      <a class="block border-b border-line py-3 text-[17px] text-ink" href="#our-impact">Impact</a>
       <a class="block border-b border-line py-3 text-[17px] text-ink" href="#exhibition">Exhibitions</a>
+      <a class="block border-b border-line py-3 text-[17px] text-ink" href="#our-impact">Impact</a>
+      <a class="block border-b border-line py-3 text-[17px] text-ink" href="#our-artisans">Artisans</a>
+      <a class="block border-b border-line py-3 text-[17px] text-ink" href="#our-partners">Partners</a>
       <a class="block border-b border-line py-3 text-[17px] text-ink" href="#products">Shop</a>
       <a class="block py-3 text-[17px] text-ink" href="#contact">Contact</a>
     </nav>
@@ -566,10 +573,80 @@
     </div>
   </main>
 
-  <a href="https://wa.me/919872012508" target="_blank" class="fixed bottom-8 right-8 z-50 flex flex-col items-center space-y-2 animate-bounce-chat" aria-label="Chat on WhatsApp">
-    <img src="https://lh3.googleusercontent.com/d/14qNtNhVPPLTIEU0DD7oahwhwQxG95F6W" alt="Peacock Chat Icon" class="w-16 h-16 object-contain" />
-    <span class="text-xs font-semibold text-black">Chat on WhatsApp</span>
-  </a>
+  <div id="wa" class="wa" data-open="false">
+    <div id="wa-panel" class="wa-panel" role="dialog" aria-label="Chat with Crafting Better on WhatsApp" aria-hidden="true">
+      <div class="flex items-start gap-3 border-b border-line bg-cream px-5 py-4">
+        <span class="wa-av"><img src="/images/peacock.png" alt="" /></span>
+        <div class="min-w-0 flex-1"><p class="font-serif text-[19px] leading-tight text-ink">Crafting Better</p><p class="text-[13px] text-muted">Chat with us on WhatsApp</p></div>
+        <button type="button" data-wa-close class="-mr-1 flex h-9 w-9 items-center justify-center rounded-full text-[22px] text-muted hover:bg-white hover:text-ink" aria-label="Close">&times;</button>
+      </div>
+      <div class="px-5 py-5">
+        <p class="wa-msg">Namaste! What can we help you with? Pick one below or just say hello.</p>
+        <div class="mt-4 flex flex-col gap-2">
+          <a class="wa-opt" target="_blank" rel="noopener" data-wa-text="Hi Crafting Better, I have a question about my order.">A question about my order <span aria-hidden="true">&rarr;</span></a>
+          <a class="wa-opt" target="_blank" rel="noopener" data-wa-text="Hi Crafting Better, I'd like to ask about a gifting or bulk order.">Gifting or bulk orders <span aria-hidden="true">&rarr;</span></a>
+          <a class="wa-opt" target="_blank" rel="noopener" data-wa-text="Hi Crafting Better, I'd like to talk about partnering with you.">Partnering with us <span aria-hidden="true">&rarr;</span></a>
+          <a class="wa-opt" target="_blank" rel="noopener" data-wa-text="Hi Crafting Better!">Something else <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </div>
+    <div id="wa-hint" class="wa-hint" aria-hidden="true"><button type="button" data-wa-hint-close class="wa-hint-x" aria-label="Dismiss">&times;</button>Questions about a piece? <span class="text-golddeep">Chat with us.</span></div>
+    <button type="button" id="wa-btn" class="wa-btn" aria-expanded="false" aria-controls="wa-panel" aria-label="Chat with us on WhatsApp">
+      <span class="wa-label">Chat with us</span>
+      <span class="wa-bird"><img src="/images/peacock.png" alt="" /></span>
+    </button>
+  </div>
+  <style>
+    .wa { position: fixed; right: 20px; bottom: 20px; z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; font-family: Inter, sans-serif; }
+    @media (min-width: 768px) { .wa { right: 32px; bottom: 32px; } }
+    .wa.wa-away { opacity: 0; pointer-events: none; transform: translateY(12px); }
+    .wa { transition: opacity .25s, transform .25s; }
+    .wa-btn { display: flex; align-items: center; gap: 0; border-radius: 999px; background: #fff; padding: 5px; box-shadow: 0 10px 30px rgba(28,25,23,.16), 0 0 0 1px #E7E3D8; transition: gap .3s ease, padding .3s ease, box-shadow .2s; }
+    .wa-btn:hover, .wa-btn:focus-visible, .wa[data-open="true"] .wa-btn { gap: 10px; padding-left: 18px; box-shadow: 0 14px 36px rgba(28,25,23,.2), 0 0 0 1px #D4AF37; }
+    .wa-label { max-width: 0; overflow: hidden; white-space: nowrap; font-size: 14px; font-weight: 500; color: #1C1917; transition: max-width .3s ease; }
+    .wa-btn:hover .wa-label, .wa-btn:focus-visible .wa-label, .wa[data-open="true"] .wa-label { max-width: 120px; }
+    .wa-bird { position: relative; display: flex; height: 54px; width: 54px; align-items: center; justify-content: center; border-radius: 999px; background: #F2EFE6; box-shadow: inset 0 0 0 2px #D4AF37; }
+    .wa-bird img { width: 40px; height: 40px; object-fit: contain; transform-origin: 50% 85%; transition: transform .45s cubic-bezier(.34,1.56,.64,1); }
+    .wa-btn:hover .wa-bird img, .wa[data-open="true"] .wa-bird img { transform: scale(1.14) rotate(-4deg); }
+    .wa-bird::before { content: ''; position: absolute; inset: -2px; border-radius: 999px; box-shadow: 0 0 0 0 rgba(212,175,55,.55); animation: wa-ring 3.2s ease-out 2s 3; }
+    @keyframes wa-ring { 0% { box-shadow: 0 0 0 0 rgba(212,175,55,.55); } 70%, 100% { box-shadow: 0 0 0 14px rgba(212,175,55,0); } }
+    .wa-panel { width: min(88vw, 340px); overflow: hidden; border-radius: 20px; background: #fff; box-shadow: 0 24px 60px rgba(28,25,23,.22), 0 0 0 1px #E7E3D8; transform-origin: bottom right; opacity: 0; transform: translateY(10px) scale(.96); pointer-events: none; transition: opacity .22s ease, transform .22s ease; position: absolute; right: 0; bottom: 76px; }
+    .wa[data-open="true"] .wa-panel { opacity: 1; transform: none; pointer-events: auto; }
+    .wa-av { display: flex; height: 42px; width: 42px; flex: none; align-items: center; justify-content: center; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1.5px #D4AF37; }
+    .wa-av img { width: 30px; height: 30px; object-fit: contain; }
+    .wa-msg { display: inline-block; border-radius: 4px 16px 16px 16px; background: #F2EFE6; padding: 10px 14px; font-size: 15px; line-height: 1.45; color: #1C1917; }
+    .wa-opt { display: flex; align-items: center; justify-content: space-between; border-radius: 12px; border: 1px solid #E7E3D8; padding: 11px 14px; font-size: 15px; color: #1C1917; transition: border-color .15s, background .15s; }
+    .wa-opt span { color: #9A7B1C; transition: transform .15s; }
+    .wa-opt:hover, .wa-opt:focus-visible { border-color: #D4AF37; background: #FBFAF6; outline: none; }
+    .wa-btn:focus-visible { outline: none; }
+    .wa-opt:hover span { transform: translateX(3px); }
+    .wa-hint { position: relative; max-width: 230px; border-radius: 16px 16px 4px 16px; background: #fff; padding: 12px 34px 12px 14px; font-size: 14px; line-height: 1.4; color: #1C1917; box-shadow: 0 10px 30px rgba(28,25,23,.14), 0 0 0 1px #E7E3D8; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .3s, transform .3s; }
+    .wa-hint.show { opacity: 1; transform: none; pointer-events: auto; }
+    .wa[data-open="true"] .wa-hint { display: none; }
+    .wa-hint-x { position: absolute; right: 6px; top: 6px; height: 24px; width: 24px; border-radius: 999px; color: #6B6560; font-size: 16px; line-height: 1; }
+    .wa-hint-x:hover { background: #F2EFE6; color: #1C1917; }
+    @media (prefers-reduced-motion: reduce) { .wa-bird::before { animation: none; } .wa-bird img, .wa-panel, .wa-hint, .wa-label { transition: none; } }
+  </style>
+  <script>
+  (function () {
+    var NUM = '919872012508', wa = document.getElementById('wa'), btn = document.getElementById('wa-btn'), panel = document.getElementById('wa-panel'), hint = document.getElementById('wa-hint');
+    wa.querySelectorAll('[data-wa-text]').forEach(function (a) { a.href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(a.dataset.waText); });
+    function setOpen(o, kb) { wa.dataset.open = o; btn.setAttribute('aria-expanded', o); panel.setAttribute('aria-hidden', !o); if (o) { hideHint(); if (kb) { var f = panel.querySelector('.wa-opt'); f && f.focus({ preventScroll: true }); } } }
+    function hideHint() { hint.classList.remove('show'); try { sessionStorage.setItem('cbWaHint', '1'); } catch (e) {} }
+    btn.addEventListener('click', function (e) { setOpen(wa.dataset.open !== 'true', e.detail === 0); });
+    wa.querySelector('[data-wa-close]').addEventListener('click', function () { setOpen(false); btn.focus(); });
+    wa.querySelector('[data-wa-hint-close]').addEventListener('click', hideHint);
+    hint.addEventListener('click', function (e) { if (!e.target.closest('[data-wa-hint-close]')) setOpen(true); });
+    wa.querySelectorAll('.wa-opt').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && wa.dataset.open === 'true') { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', function (e) { if (wa.dataset.open === 'true' && !wa.contains(e.target)) setOpen(false); });
+    // A one-time nudge, once per visit, after the visitor has looked around.
+    var seen = false; try { seen = sessionStorage.getItem('cbWaHint'); } catch (e) {}
+    if (!seen) setTimeout(function () { if (wa.dataset.open !== 'true' && !wa.classList.contains('wa-away')) { hint.classList.add('show'); setTimeout(hideHint, 9000); } }, 12000);
+    // Step aside while the cart, a product or a photo is open (they lock page scrolling).
+    new MutationObserver(function () { var away = document.body.style.overflow === 'hidden'; wa.classList.toggle('wa-away', away); if (away) setOpen(false); }).observe(document.body, { attributes: true, attributeFilter: ['style'] });
+  })();
+  </script>
 
   <section id="checkout-section" class="hidden min-h-screen bg-paper">
     <div class="mx-auto w-full max-w-[1180px] px-5 pb-24 pt-8 md:px-8 md:pt-12">
@@ -643,13 +720,63 @@
         <ul class="flex flex-wrap gap-x-7 gap-y-3 text-[15px] text-muted"><li><a href="#about" class="hover:text-ink">Our story</a></li><li><a href="#exhibition" class="hover:text-ink">Exhibitions</a></li><li><a href="#our-impact" class="hover:text-ink">Our impact</a></li><li><a href="#our-artisans" class="hover:text-ink">Artisans</a></li><li><a href="#our-partners" class="hover:text-ink">Partners</a></li><li><a href="#products" class="hover:text-ink">Shop</a></li></ul>
         <p class="text-[13px] text-muted">Secure payments by Razorpay</p>
       </div>
-      <p aria-hidden="true" class="select-none whitespace-nowrap text-center font-serif text-[15vw] leading-[.8] tracking-[-0.04em] text-ink/[.07] md:text-[13.5vw] 2xl:text-[190px]">Crafting Better</p>
-      <div class="flex flex-col gap-2 pb-28 pt-6 text-[13px] text-muted md:flex-row md:justify-between md:pb-6">
-        <p>&copy; <span class="cb-year">2026</span> Crafting Better. A sister&ndash;brother initiative by Kripa and Aditya Ohri.</p>
+      <svg id="cb-yarn" class="mx-auto mt-2 block h-auto w-full max-w-[1440px] select-none" viewBox="0 0 1440 250" aria-hidden="true" focusable="false">
+        <defs>
+          <!-- One knit stitch: two slanted loops make a "V"; rows of them make the fabric. -->
+          <pattern id="cb-st" width="13" height="11" patternUnits="userSpaceOnUse">
+            <rect width="13" height="11" fill="#E3D9C2" />
+            <ellipse cx="3.9" cy="5.5" rx="2.5" ry="5" transform="rotate(-27 3.9 5.5)" fill="#D6C8A8" stroke="#C3B18A" stroke-width=".7" />
+            <ellipse cx="9.1" cy="5.5" rx="2.5" ry="5" transform="rotate(27 9.1 5.5)" fill="#D9CCAD" stroke="#C3B18A" stroke-width=".7" />
+            <path d="M3 2.2c.7 1.6 1.2 3.4 1.4 5.6M10 2.2c-.7 1.6-1.2 3.4-1.4 5.6" stroke="#EFE8D8" stroke-width=".8" fill="none" stroke-linecap="round" />
+          </pattern>
+          <filter id="cb-soft" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#1C1917" flood-opacity=".12" /></filter>
+          <clipPath id="cb-hook"><rect id="cb-hook-r" x="0" y="0" width="1440" height="250" /></clipPath>
+        </defs>
+        <g clip-path="url(#cb-hook)">
+          <g font-family="Newsreader, Georgia, serif" font-weight="700" font-size="212" letter-spacing="-4">
+            <text x="20" y="182" textLength="1360" lengthAdjust="spacingAndGlyphs" fill="url(#cb-st)" filter="url(#cb-soft)">Crafting Better</text>
+            <text x="20" y="182" textLength="1360" lengthAdjust="spacingAndGlyphs" fill="none" stroke="#B39C66" stroke-width="2" stroke-dasharray="7 6" stroke-linecap="round" opacity=".75">Crafting Better</text>
+          </g>
+          <!-- the loose end of the yarn -->
+          <path d="M1378 150c16 1 24 13 19 25-5 12-21 10-20-1 1-10 19-12 26 0 4 8 4 14 10 18" fill="none" stroke="#C3B18A" stroke-width="3.2" stroke-linecap="round" />
+        </g>
+      </svg>
+      <script>
+      (function () {
+        var svg = document.getElementById('cb-yarn'), r = document.getElementById('cb-hook-r');
+        if (!svg || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        r.setAttribute('width', 0);
+        var io = new IntersectionObserver(function (es) {
+          if (!es[0].isIntersecting) return; io.disconnect(); svg.dataset.seen = '1';
+          var t0 = null, D = 2600;
+          setTimeout(function () { r.setAttribute('width', 1440); }, D + 600); // never leave it half-made
+          (function step(t) { t0 = t0 || t; var k = Math.min(1, (t - t0) / D);
+            // row by row: stitches go on in small jumps, like a hook working along
+            var w = Math.round(1440 * (1 - Math.pow(1 - k, 2.2)) / 13) * 13;
+            r.setAttribute('width', k < 1 ? w : 1440); if (k < 1) requestAnimationFrame(step); })(performance.now());
+        }, { threshold: .4 });
+        io.observe(svg);
+      })();
+      </script>
+      <div class="flex flex-col gap-2 pb-28 pt-6 text-[13px] text-muted md:flex-row md:justify-between md:pb-8 md:pr-28">
+        <p>&copy; <span class="cb-year">2026</span> Crafting Better. An initiative by Kripa and Aditya Ohri.</p>
         <p class="font-serif text-[15px] text-golddeep">मन की ओर</p>
       </div>
     </div>
   </footer>
+  <script>
+  (function () {
+    var links = [].slice.call(document.querySelectorAll('#site-header .nav-link'));
+    var map = {}; links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    var vis = {};
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { vis[e.target.id] = e.isIntersecting; });
+      var cur = null; Object.keys(map).forEach(function (id) { if (vis[id]) cur = cur || id; });
+      links.forEach(function (a) { a.classList.toggle('is-active', a === map[cur]); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(map).forEach(function (id) { var el = document.getElementById(id); el && io.observe(el); });
+  })();
+  </script>
   <script>document.querySelectorAll('.cb-year').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
 
   <div id="payment-status-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="payment-status-title">
@@ -686,7 +813,7 @@
       { name: 'Pachranga Embroidered Keychain', price: 650, image: 'https://lh3.googleusercontent.com/d/1blrLUJuB9Z6CYZA3MiWYflm3LSiO19L5', description: 'Carry your pride everywhere – a handcrafted brass keychain with school flag embroidery', soldOut: true },
       { name: 'Mayo Hand-Crossstitched T-Shirt', sizes: ['S', 'M', 'L', 'XL'], price: 800, image: '/images/products/mayo-hand-crossstitched-t-shirt.jpg', fullImage: 'https://lh3.googleusercontent.com/d/10FzNIwAGPHAOppfIX8KFLwXQqj1LEA0p', description: 'A perfect fusion of heritage and style, “MAYO” beautifully hand cross-stitched on the back.', soldOut: true },
       { name: 'Pachranga Bottle Cover and Bottle', price: 800, image: '/images/products/pachranga-bottle-cover-and-bottle.jpg', fullImage: 'https://lh3.googleusercontent.com/d/14qke3Ojpt8AbbpijPUM0LO-qyda4fHJ-', description: 'Handcrafted with love, this Pachranga bottle cover carries the colors of heritage and the warmth of handmade.', soldOut: true },
-      { name: 'Clocktower Embroidered Notebook', price: 1000, image: 'https://lh3.googleusercontent.com/d/1W8JT6nl26MFX1W1NTVGwgF_M2K6tBzlw', description: 'Carry the heritage of Mayo with every note you write.' },
+      { name: 'Clocktower Embroidered Notebook', price: 800, image: 'https://lh3.googleusercontent.com/d/1W8JT6nl26MFX1W1NTVGwgF_M2K6tBzlw', description: 'Carry the heritage of Mayo with every note you write.' },
       { name: 'Pachranga Beanie', price: 1050, image: 'https://lh3.googleusercontent.com/d/1DEREiSstIy4a9Q-bFjy2L6ZcjDLqZ29O', description: 'Hand-knitted with love, this Pachranga Beanie celebrates the iconic five colors of the Mayo flag.' },
       { name: 'Pachranga Double Crochet Muffler', price: 1450, image: '/images/products/pachranga-double-crochet-muffler.jpg', fullImage: 'https://lh3.googleusercontent.com/d/1PYCTlo2b0rqvsvtvYRTU1hpBLyL4i7bd', description: 'A cosy blend of style and spirit, this vibrant handcrafted scarf made with Vardhman wool celebrates heritage with every weave – inspired by our pachranga flag.', soldOut: true },
       { name: 'Pachranga Infinity Blue Scarf', price: 1500, image: 'https://lh3.googleusercontent.com/d/1asCtUNHu32Lg9coG0aLN97I3RHaE2tZT', description: 'A cosy blend of style and spirit, this Pachranga Scarf embodies the bold spirit of Mayoites.' },
@@ -697,7 +824,11 @@
         secondaryImage: 'https://lh3.googleusercontent.com/d/1lanpdRAtJ1XqIxhETq8b5blaJttQWSzL', 
         description: 'A celebration of colour, comfort, and craftsmanship - this hand-knitted muffler is soft, warm, and the perfect winter essential', soldOut: true },
       { name: 'Pachranga Crochet Muffler', price: 2000, image: '/images/products/pachranga-crochet-muffler.jpg', fullImage: 'https://lh3.googleusercontent.com/d/1mQFk2sD06fnt73XXf4JcN-Xg9skE56EA', description: 'A cosy blend of style and spirit, this vibrant handcrafted muffler made with Vardhman wool celebrates heritage with every weave – inspired by our pachranga flag.' },
-      { name: 'Pachranga Navy Blue Muffler', price: 2000, image: 'https://lh3.googleusercontent.com/d/1XEEyi8TC1uG0C8iObJLvngZU-x60W-44', description: 'A cosy blend of style and spirit, this vibrant handcrafted scarf celebrates heritage with every weave – inspired by our pachranga flag.' },
+      { name: 'Pachranga Navy Blue Muffler', price: 1450, sizes: ['Regular', 'Large'], sizePrices: { Regular: 1450, Large: 2000 }, image: '/images/products/pachranga-navy-blue-muffler.jpg', description: 'Hand-knitted in deep navy, with three bands in the colours of our pachranga flag and a fringed finish. Understated enough for every day, proud enough for Founders. Made in two lengths: Regular and Large.' },
+      { name: 'Pachranga Muffler', price: 1450, sizes: ['Regular', 'Large'], sizePrices: { Regular: 1450, Large: 2000 }, image: '/images/products/pachranga-muffler.jpg', description: 'Hand-knitted in broad bands of all five pachranga colours and finished with a fringe – the school flag, made to wear through winter. Made in two lengths: Regular and Large.' },
+      { name: 'Mayo Monthly Planner', price: 200, image: '/images/products/mayo-monthly-planner.jpg?v=2', description: 'A mindful approach to everyday planning.' },
+      { name: 'Mayo Coin Pouch', price: 250, image: '/images/products/mayo-coin-pouch.jpg', description: 'A little space for the things you love.' },
+      { name: 'Mayo Tote Bag', price: 300, image: '/images/products/mayo-tote-bag.jpg', description: 'Carry your pride, carry sustainability.' },
       { name: 'Mayo Heritage Diary', price: 4000, image: 'https://lh3.googleusercontent.com/d/1l8ykU3RN5pAGTaUzrRUt6pCqYsME3aqS', description: 'A beautifully handcrafted diary featuring the iconic hand-embroidered peacock, the proud symbol of Mayo College' }
     ];
 
@@ -825,19 +956,21 @@
 
     // A product with sizes goes into the cart once per size, e.g. "T-Shirt (Size M)".
     // The size is part of the item name, so it reaches the order email unchanged.
+    // Some sizes cost more (e.g. a Large muffler); sizePrices holds those prices.
+    const sizePrice = (p, size) => (p.sizePrices && p.sizePrices[size]) || p.price;
     function addSizedToCart(productName, size, qty) {
       const product = products.find(p => p.name === productName);
       if (!product || product.soldOut || !size) return;
       const lineName = `${productName} (Size ${size})`;
       const existing = cart.find(i => i.name === lineName);
       if (existing) existing.quantity += (qty || 1);
-      else cart.push({ ...product, name: lineName, base: productName, size, quantity: qty || 1 });
+      else cart.push({ ...product, price: sizePrice(product, size), name: lineName, base: productName, size, quantity: qty || 1 });
       updateCartDisplay();
     }
     function buyNowSized(productName, size, qty) {
       const product = products.find(p => p.name === productName);
       if (!product || product.soldOut || !size) return;
-      cart = [{ ...product, name: `${productName} (Size ${size})`, base: productName, size, quantity: qty || 1 }];
+      cart = [{ ...product, price: sizePrice(product, size), name: `${productName} (Size ${size})`, base: productName, size, quantity: qty || 1 }];
       showCheckout();
     }
 
@@ -1252,7 +1385,8 @@
       'Peacock Embroidered Keychain': 'Keychains', 'Proud Mayoite Keychain': 'Keychains', 'Pachranga Embroidered Keychain': 'Keychains',
       'Peacock Embroidered Bookmark': 'Stationery', 'Clocktower Embroidered Notebook': 'Stationery', 'Mayo Heritage Diary': 'Stationery',
       'Mayo Hand-Crossstitched T-Shirt': 'Wear', 'Pachranga Beanie': 'Wear', 'Pachranga Double Crochet Muffler': 'Wear',
-      'Pachranga Infinity Blue Scarf': 'Wear', 'Pachranga Infinity Scarf': 'Wear', 'Pachranga Crochet Muffler': 'Wear', 'Pachranga Navy Blue Muffler': 'Wear'
+      'Pachranga Infinity Blue Scarf': 'Wear', 'Pachranga Infinity Scarf': 'Wear', 'Pachranga Crochet Muffler': 'Wear', 'Pachranga Navy Blue Muffler': 'Wear', 'Pachranga Muffler': 'Wear',
+      'Mayo Monthly Planner': 'Stationery', 'Mayo Coin Pouch': 'Bags & pouches', 'Mayo Tote Bag': 'Bags & pouches'
     };
     const CB_CATS = ['Wear', 'Bags & pouches', 'Home', 'Keychains', 'Stationery'];
     const cbCat = p => CB_CAT[p.name] || 'Other';
@@ -1338,7 +1472,7 @@
         </div>
         <button type="button" data-view="${n}" class="mt-4 block w-full text-left">
           <h3 class="font-serif text-[18px] leading-snug text-ink md:text-[20px]">${n}</h3>
-          <p class="mt-1 text-[15px] text-muted">${p.soldOut ? 'Sold out' : inr(p.price)}</p>
+          <p class="mt-1 text-[15px] text-muted">${p.soldOut ? 'Sold out' : (p.sizePrices ? 'From ' : '') + inr(p.price)}</p>
         </button>
       </article>`;
     }
@@ -1371,9 +1505,9 @@
         <div class="flex flex-col p-6 md:p-8">
           <p class="text-[13px] text-golddeep">${esc(cbCat(p))}</p>
           <h3 class="mt-1 font-serif text-[30px] leading-tight text-ink">${n}</h3>
-          <p class="mt-2 text-[20px] text-ink">${inr(p.price)}</p>
+          <p class="mt-2 text-[20px] text-ink">${qvSize ? inr(sizePrice(p, qvSize)) : (p.sizePrices ? 'From ' : '') + inr(p.price)}</p>
           <p class="mt-4 text-[15px] leading-relaxed text-muted">${esc(p.description)}</p>
-          ${p.sizes ? `<div class="mt-6" data-qv-sizes><p class="text-[13px] text-muted">Size${qvSize ? ': <span class="text-ink">' + qvSize + '</span>' : ''}</p><div class="mt-2 flex flex-wrap gap-2">${p.sizes.map(s => `<button type="button" class="ck-size" data-qv-size="${s}" aria-pressed="${s === qvSize}">${s}</button>`).join('')}</div><p data-qv-hint class="mt-2 hidden text-[13px] text-golddeep">Please choose a size first.</p></div>` : ''}
+          ${p.sizes ? `<div class="mt-6" data-qv-sizes><p class="text-[13px] text-muted">Size${qvSize ? ': <span class="text-ink">' + qvSize + '</span>' : ''}</p><div class="mt-2 flex flex-wrap gap-2">${p.sizes.map(s => `<button type="button" class="ck-size" data-qv-size="${s}" aria-pressed="${s === qvSize}">${s}${p.sizePrices ? ' &middot; ' + inr(sizePrice(p, s)) : ''}</button>`).join('')}</div><p data-qv-hint class="mt-2 hidden text-[13px] text-golddeep">Please choose a size first.</p></div>` : ''}
           <p class="mt-4 text-[13px] text-muted">Handmade, so each piece may differ slightly.</p>
           <div class="mt-auto pt-8">
             <div class="flex items-center gap-3">
