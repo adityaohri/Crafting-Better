@@ -196,6 +196,7 @@
       <div class="flex items-center gap-7">
         <nav class="hidden items-center gap-6 text-[15px] lg:flex xl:gap-7" aria-label="Main">
           <a class="nav-link" href="#about">Our story</a>
+          <a class="nav-link" href="#workshops">Workshops</a>
           <a class="nav-link" href="#exhibition">Exhibitions</a>
           <a class="nav-link" href="#our-impact">Impact</a>
           <a class="nav-link" href="#our-artisans">Artisans</a>
@@ -214,6 +215,7 @@
     </div>
     <nav id="mobile-menu" class="hidden border-t border-line px-5 pb-4 md:px-8 lg:hidden" aria-label="Main">
       <a class="block border-b border-line py-3 text-[17px] text-ink" href="#about">Our story</a>
+      <a class="block border-b border-line py-3 text-[17px] text-ink" href="#workshops">Workshops</a>
       <a class="block border-b border-line py-3 text-[17px] text-ink" href="#exhibition">Exhibitions</a>
       <a class="block border-b border-line py-3 text-[17px] text-ink" href="#our-impact">Impact</a>
       <a class="block border-b border-line py-3 text-[17px] text-ink" href="#our-artisans">Artisans</a>
@@ -386,7 +388,52 @@
       </script>
     </section>
 
-    <section id="exhibition" class="bg-cream">
+    <section id="workshops" class="bg-cream">
+      <style>
+        .ws-card { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+        .ws-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px -14px rgba(28,25,23,.22); border-color: #D4AF37; }
+        .ws-logo { display: flex; height: 88px; align-items: center; justify-content: center; }
+        .ws-logo img { height: 100%; width: auto; max-width: 100%; object-fit: contain; }
+      </style>
+      <div class="mx-auto max-w-[1440px] px-5 py-20 md:px-8 md:py-28">
+        <div class="max-w-2xl">
+          <h2 class="font-serif text-[36px] font-normal leading-[1.1] tracking-[-0.015em] text-ink md:text-[46px]">Workshops</h2>
+          <p class="mt-4 text-[17px] leading-relaxed text-muted">Where we&rsquo;ve held our workshops, from a day care centre to college campuses.</p>
+        </div>
+        <ul class="mt-12 grid grid-cols-2 gap-4 md:mt-16 md:gap-5 lg:grid-cols-5">
+          <li class="ws-card min-w-0 flex flex-col rounded-xl border border-line bg-white p-5 md:p-6">
+            <div class="ws-logo"><img src="/images/partners/balgram-creche.png" alt="Balgram Day Care Centre logo" loading="lazy" /></div>
+            <p class="mt-5 font-serif text-[17px] leading-snug text-ink md:text-[19px]">Balgram Day Care Centre</p>
+            <p class="mt-1 text-[14px] text-muted">Jaipur</p>
+          </li>
+          <li class="ws-card min-w-0 flex flex-col rounded-xl border border-line bg-white p-5 md:p-6">
+            <div class="ws-logo" aria-hidden="true"></div>
+            <p class="mt-5 font-serif text-[17px] leading-snug text-ink md:text-[19px]">Arya Girls Senior Secondary School</p>
+            <p class="mt-1 text-[14px] text-muted">Mukerian</p>
+          </li>
+          <li class="ws-card min-w-0 flex flex-col rounded-xl border border-line bg-white p-5 md:p-6">
+            <div class="ws-logo"><img src="/images/workshops/srcc.png" alt="Shri Ram College of Commerce logo" loading="lazy" /></div>
+            <p class="mt-5 font-serif text-[17px] leading-snug text-ink md:text-[19px]">Shri Ram College of Commerce</p>
+            <p class="mt-1 text-[14px] text-muted">Delhi</p>
+          </li>
+          <li class="ws-card min-w-0 flex flex-col rounded-xl border border-line bg-white p-5 md:p-6">
+            <div class="ws-logo"><img src="/images/workshops/ashoka-university.png" alt="Ashoka University logo" loading="lazy" /></div>
+            <p class="mt-5 font-serif text-[17px] leading-snug text-ink md:text-[19px]">Ashoka University</p>
+            <p class="mt-1 text-[14px] text-muted">Sonipat</p>
+          </li>
+          <li class="ws-card col-span-2 min-w-0 flex flex-col rounded-xl border border-line bg-white p-5 md:p-6 lg:col-span-1">
+            <div class="ws-logo"><img src="/images/workshops/prestige-group.svg" alt="Prestige Group logo" loading="lazy" /></div>
+            <p class="mt-5 font-serif text-[17px] leading-snug text-ink md:text-[19px]">Prestige St John&rsquo;s Wood</p>
+            <p class="mt-1 text-[14px] text-muted">Bangalore</p>
+          </li>
+        </ul>
+        <div class="mt-10 max-w-3xl md:mt-14">
+          <p class="text-[16px] leading-relaxed text-muted md:text-[17px]"><span class="font-serif text-[18px] text-ink md:text-[19px]">Our workshops are offered free of charge.</span> Where a host institution is able to, we ask only that it cover the cost of materials and travel, so that the workshop can take place. We do not accept any fee for teaching or for our time.</p>
+          <p class="mt-5 text-[16px] text-muted md:text-[17px]">To invite us for a workshop, <a href="https://wa.me/919872012508?text=Hi%2C%20I%E2%80%99d%20like%20to%20know%20more%20about%20your%20workshops." target="_blank" rel="noopener" class="text-ink underline decoration-gold decoration-2 underline-offset-4 hover:decoration-ink">contact us on WhatsApp</a>.</p>
+        </div>
+      </div>
+    </section>
+    <section id="exhibition" class="bg-white">
       <style>
         .ex-map .ex-pin { cursor: pointer; outline: none; }
         .ex-map .ex-dot { fill: #FBFAF6; stroke: #9A7B1C; stroke-width: 3; transition: r .2s, fill .2s; }
@@ -478,7 +525,7 @@
       </script>
     </section>
 
-    <section id="our-impact" class="bg-white">
+    <section id="our-impact" class="bg-cream">
       <div class="mx-auto max-w-[1440px] px-5 py-20 md:px-8 md:py-28">
         <h2 class="font-serif text-[36px] font-normal leading-[1.1] tracking-[-0.015em] text-ink md:text-[46px]">Our impact</h2>
         <p class="mt-8 max-w-4xl font-serif text-[28px] font-normal leading-[1.3] tracking-[-0.01em] text-ink md:mt-10 md:text-[40px]">
@@ -508,7 +555,7 @@
     </section>
 
 
-    <section id="our-artisans" class="bg-cream">
+    <section id="our-artisans" class="bg-white">
       <style>
         .ar-rise { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
         .ar-rise.in { opacity: 1; transform: none; }
@@ -569,12 +616,12 @@
       </script>
     </section>
 
-    <section id="our-partners" class="bg-white">
+    <section id="our-partners" class="bg-cream">
       <style>
         .pt-track { animation: ptScroll 32s linear infinite; }
         .pt-strip:hover .pt-track { animation-play-state: paused; }
         @keyframes ptScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-        .pt-logo { filter: grayscale(1); opacity: .65; transition: filter .3s, opacity .3s; }
+        .pt-logo { mix-blend-mode: multiply; filter: grayscale(1); opacity: .65; transition: filter .3s, opacity .3s; }
         .pt-logo:hover { filter: none; opacity: 1; }
         @media (prefers-reduced-motion: reduce) { .pt-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; } .pt-track li[aria-hidden] { display: none; } }
       </style>
@@ -590,7 +637,7 @@
       </div>
     </section>
 
-    <div class="bg-cream">
+    <div class="bg-white">
       <div id="products" class="mx-auto max-w-[1440px] px-5 py-20 md:px-8 md:py-28">
         <div class="flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -733,7 +780,7 @@
     </div>
   </div>
 
-  <section id="contact" class="bg-white">
+  <section id="contact" class="bg-cream">
     <div class="mx-auto max-w-[1440px] px-5 pt-20 md:px-8 md:pt-28">
       <div class="grid gap-12 md:grid-cols-12 md:gap-16">
         <div class="md:col-span-5">
@@ -748,10 +795,10 @@
       </div>
     </div>
   </section>
-  <footer class="bg-cream pt-20 text-ink md:pt-24">
+  <footer class="bg-white pt-20 text-ink md:pt-24">
     <div class="mx-auto max-w-[1440px] px-5 md:px-8">
       <div class="flex flex-col gap-6 border-t border-ink/15 py-8 md:flex-row md:items-center md:justify-between">
-        <ul class="flex flex-wrap gap-x-7 gap-y-3 text-[15px] text-muted"><li><a href="#about" class="hover:text-ink">Our story</a></li><li><a href="#exhibition" class="hover:text-ink">Exhibitions</a></li><li><a href="#our-impact" class="hover:text-ink">Our impact</a></li><li><a href="#our-artisans" class="hover:text-ink">Artisans</a></li><li><a href="#our-partners" class="hover:text-ink">Partners</a></li><li><a href="#products" class="hover:text-ink">Shop</a></li><li><a href="/acknowledgements" class="hover:text-ink">Acknowledgements</a></li></ul>
+        <ul class="flex flex-wrap gap-x-7 gap-y-3 text-[15px] text-muted"><li><a href="#about" class="hover:text-ink">Our story</a></li><li><a href="#workshops" class="hover:text-ink">Workshops</a></li><li><a href="#exhibition" class="hover:text-ink">Exhibitions</a></li><li><a href="#our-impact" class="hover:text-ink">Our impact</a></li><li><a href="#our-artisans" class="hover:text-ink">Artisans</a></li><li><a href="#our-partners" class="hover:text-ink">Partners</a></li><li><a href="#products" class="hover:text-ink">Shop</a></li><li><a href="/acknowledgements" class="hover:text-ink">Acknowledgements</a></li></ul>
         <p class="text-[13px] text-muted">Secure payments by Razorpay</p>
       </div>
       <svg id="cb-yarn" class="mx-auto mt-2 block h-auto w-full max-w-[1440px] select-none" viewBox="0 0 1440 250" aria-hidden="true" focusable="false">
